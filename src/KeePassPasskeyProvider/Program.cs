@@ -103,9 +103,10 @@ internal static class Program
 
 		RefreshSettingsFromKeePass();
 
-		// EnsureRegistered is a cheap no-op when already registered; the cache APIs require the
-		// authenticator to be known to the platform.
-		PluginRegistration.EnsureRegistered();
+		// The cache APIs require the authenticator to be known to the platform. This is cheap when it
+		// is registered with the current details; after an update that changed them (e.g. new
+		// algorithms) it pushes them once, since KeePass starts this sync on every launch.
+		PluginRegistration.EnsureRegisteredAndCurrent();
 		AuthenticatorIdentity.RestoreDefaultIfSpoofingDisallowed();
 		CredentialCache.Refresh(PluginConstants.KeePassPasskeyProviderClsid);
 		return 0;

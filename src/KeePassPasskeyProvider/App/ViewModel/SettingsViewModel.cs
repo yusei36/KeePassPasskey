@@ -194,7 +194,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 				return;
 			}
 
-			AuthenticatorSettingsStore.Save(new AuthenticatorSettingsStore { SpoofAaguid = normalized });
+			AuthenticatorSettingsStore.Update(s => s.SpoofAaguid = normalized);
 			_storedSpoofAaguid = normalized;
 			SpoofAaguid = normalized ?? "";
 			SpoofAaguidStatus = normalized == null ? Strings.App_Settings_Aaguid_DefaultApplied : Strings.App_Settings_Aaguid_SpoofApplied;

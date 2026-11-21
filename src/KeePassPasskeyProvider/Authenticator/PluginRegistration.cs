@@ -1,6 +1,7 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
 using KeePassPasskeyProvider.Authenticator.Native;
+using KeePassPasskeyProvider.Util;
 using KeePassPasskeyShared;
 using PeterO.Cbor;
 
@@ -23,6 +24,26 @@ internal static unsafe class PluginRegistration
 		int hr = Register();
 		if (hr < HResults.S_OK) Log.Error($"Auto-registration failed hr=0x{hr:X8}");
 		return hr >= HResults.S_OK;
+	}
+
+	/// <summary>
+	/// Like <see cref="EnsureRegistered"/>, and also pushes the details again when they differ from
+	/// what was last pushed. Windows keeps a registration across app updates, so without this a
+	/// version that adds algorithms would stay registered with the old list, and Windows would not
+	/// offer it to a website that asks only for the new ones. Runs once per change.
+	/// </summary>
+	public static bool EnsureRegisteredAndCurrent()
+	{
+		if (!EnsureRegistered()) return false;
+
+		Guid aaguid = AuthenticatorIdentity.EffectiveAaguid;
+		string current = DetailsFingerprint(BuildAuthenticatorInfoCbor(PluginConstants.AaguidToRfc4122Bytes(aaguid)));
+		if (current == AuthenticatorSettingsStore.Load().RegisteredDetailsFingerprint) return true;
+
+		Log.Info("Registered details are outdated or unknown; pushing them again");
+		int hr = UpdateDetails(aaguid);
+		if (hr < HResults.S_OK) Log.Warn($"Pushing the current details failed hr=0x{hr:X8}");
+		return true;
 	}
 
 	/// <summary>Registers the plugin with the Windows passkey platform.</summary>
@@ -73,6 +94,7 @@ internal static unsafe class PluginRegistration
 			WebAuthnPluginApi.WebAuthNPluginFreeAddAuthenticatorResponse(pResponse);
 		}
 
+		RecordPushedDetails(authenticatorInfo);
 		Log.Info("Succeeded");
 		return HResults.S_OK;
 	}
@@ -129,8 +151,28 @@ internal static unsafe class PluginRegistration
 			}
 		}
 
+		RecordPushedDetails(authenticatorInfo);
 		Log.Info("Succeeded");
 		return HResults.S_OK;
+	}
+
+	private static void RecordPushedDetails(byte[] authenticatorInfo)
+	{
+		string fingerprint = DetailsFingerprint(authenticatorInfo);
+		AuthenticatorSettingsStore.Update(s => s.RegisteredDetailsFingerprint = fingerprint);
+	}
+
+	// Covers everything Register/UpdateDetails send that can change between versions.
+	private static string DetailsFingerprint(byte[] authenticatorInfo)
+	{
+		using var sha = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+		foreach (string s in new[] { PluginConstants.PluginName, LogoResources.LightThemeSvg, LogoResources.DarkThemeSvg })
+		{
+			sha.AppendData(System.Text.Encoding.UTF8.GetBytes(s));
+			sha.AppendData(new byte[] { 0 });
+		}
+		sha.AppendData(authenticatorInfo);
+		return Convert.ToHexString(sha.GetHashAndReset());
 	}
 
 	/// <summary>Unregisters the plugin from the Windows passkey platform.</summary>
