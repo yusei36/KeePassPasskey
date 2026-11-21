@@ -16,6 +16,9 @@ public class AlgorithmSelectorTests
 	private const int EdDSA = (int)PasskeyAlgorithm.EdDSA;
 	private const int RS256 = (int)PasskeyAlgorithm.RS256;
 	private const int ES384 = -35;
+	private const PasskeyAlgorithm MLDSA44 = PasskeyAlgorithm.MLDSA44;
+	private const PasskeyAlgorithm MLDSA65 = PasskeyAlgorithm.MLDSA65;
+	private const PasskeyAlgorithm MLDSA87 = PasskeyAlgorithm.MLDSA87;
 
 	private static List<AlgorithmPreference> Defaults => AlgorithmPreference.CreateDefaults();
 
@@ -85,14 +88,57 @@ public class AlgorithmSelectorTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.RS256, false), (PasskeyAlgorithm.RS256, true), ((PasskeyAlgorithm)ES384, true), (PasskeyAlgorithm.EdDSA, true));
 		var result = AlgorithmPreference.Normalize(stored);
-		Assert.Equal(new[] { PasskeyAlgorithm.RS256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256 }, result.ConvertAll(p => p.Algorithm));
-		Assert.Equal(new[] { false, true, true }, result.ConvertAll(p => p.Enabled));
+		Assert.Equal(new[] { PasskeyAlgorithm.RS256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256, MLDSA65, MLDSA87, MLDSA44 }, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { false, true, true, true, true, true }, result.ConvertAll(p => p.Enabled));
+	}
+
+	// A list saved before ML-DSA existed: ML-DSA is appended, enabled; the user's own order and switches stay.
+	[Fact]
+	public void Normalize_ListFromOlderVersion_AppendsMLDsa()
+	{
+		var stored = Prefs((PasskeyAlgorithm.RS256, true), (PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.EdDSA, true));
+		var result = AlgorithmPreference.Normalize(stored);
+		Assert.Equal(new[] { PasskeyAlgorithm.RS256, PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, MLDSA65, MLDSA87, MLDSA44 }, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { true, false, true, true, true, true }, result.ConvertAll(p => p.Enabled));
+	}
+
+	// A list that already holds ML-DSA keeps the user's placement of it.
+	[Fact]
+	public void Normalize_KeepsStoredMLDsaPlacement()
+	{
+		var stored = Prefs((PasskeyAlgorithm.ES256, true), (MLDSA65, false), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true), (MLDSA44, true), (MLDSA87, true));
+		var result = AlgorithmPreference.Normalize(stored);
+		Assert.Equal(stored.ConvertAll(p => p.Algorithm), result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(stored.ConvertAll(p => p.Enabled), result.ConvertAll(p => p.Enabled));
+	}
+
+	// By default ML-DSA is used only when the website offers nothing else this plugin supports.
+	[Fact]
+	public void PreferenceOrder_Default_UsesMLDsaOnlyAsLastChoice()
+	{
+		Assert.Equal(PasskeyAlgorithm.ES256,
+			AlgorithmSelector.Select(new[] { (int)MLDSA65, ES256 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+		Assert.Equal(MLDSA65,
+			AlgorithmSelector.Select(new[] { (int)MLDSA44, (int)MLDSA87, (int)MLDSA65 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+		Assert.Equal(MLDSA87,
+			AlgorithmSelector.Select(new[] { (int)MLDSA44, (int)MLDSA87 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+	}
+
+	[Fact]
+	public void Settings_MLDsaUsesCoseNameInJson()
+	{
+		var settings = new KeePassPasskeySettings();
+		string json = JsonConvert.SerializeObject(settings);
+		Assert.Contains("\"algorithm\":\"ML-DSA-44\"", json);
+		var back = JsonConvert.DeserializeObject<KeePassPasskeySettings>(json)!;
+		Assert.Equal(AlgorithmPreference.DefaultOrder, back.AlgorithmPreferences.ConvertAll(p => p.Algorithm));
 	}
 
 	[Fact]
 	public void Normalize_AllDisabled_FallsBackToDefaults()
 	{
-		var stored = Prefs((PasskeyAlgorithm.EdDSA, false), (PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.RS256, false));
+		var stored = Prefs((PasskeyAlgorithm.EdDSA, false), (PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.RS256, false),
+			(MLDSA87, false), (MLDSA65, false), (MLDSA44, false));
 		var result = AlgorithmPreference.Normalize(stored);
 		Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
 		Assert.All(result, p => Assert.True(p.Enabled));
