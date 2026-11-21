@@ -37,7 +37,7 @@ public class Application : Avalonia.Application, IDisposable
 		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
 		{
 			SettingsViewModel.ApplyTheme(AppSettings.Current.Theme);
-			bool autoRegisterSucceeded = PluginRegistration.EnsureRegistered();
+			bool autoRegisterSucceeded = PluginRegistration.EnsureRegisteredAndCurrent();
 			var vm = new MainWindowViewModel(autoRegisterSucceeded);
 			_window = new MainWindow(vm);
 
