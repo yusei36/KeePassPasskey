@@ -8,13 +8,17 @@ using System.Text;
 using KeePassLib.Security;
 using KeePassPasskey.Passkey;
 using KeePassPasskeyShared.Passkey;
+using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.Nist;
+using Org.BouncyCastle.Asn1.Pkcs;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto.Signers;
 using Org.BouncyCastle.Math;
 using Org.BouncyCastle.OpenSsl;
+using Org.BouncyCastle.Pkcs;
+using PeterO.Cbor;
 using Xunit;
 
 namespace KeePassPasskeyPlugin.Tests;
@@ -34,6 +38,16 @@ public class PasskeyKeyHelperTests
 		PasskeyAlgorithm.ES256,
 		PasskeyAlgorithm.EdDSA,
 		PasskeyAlgorithm.RS256,
+		PasskeyAlgorithm.MLDSA44,
+		PasskeyAlgorithm.MLDSA65,
+		PasskeyAlgorithm.MLDSA87,
+	};
+
+	public static TheoryData<PasskeyAlgorithm> MLDsaAlgorithms => new()
+	{
+		PasskeyAlgorithm.MLDSA44,
+		PasskeyAlgorithm.MLDSA65,
+		PasskeyAlgorithm.MLDSA87,
 	};
 
 	// Also proves ProtectedString copies its input, since the export zeroes the buffer it passed in.
@@ -61,15 +75,74 @@ public class PasskeyKeyHelperTests
 		Assert.All(pem.Split(new[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries), line => Assert.True(line.Length <= 64));
 	}
 
-	// All three schemes sign deterministically, so equal signatures mean the same key was loaded.
+	// Verifies against the original public key, since hedged ML-DSA signatures differ on every call.
 	[Theory]
 	[MemberData(nameof(Algorithms))]
 	public void Sign_LfLineEndingsWithoutTrailingNewline_LoadsSameKey(PasskeyAlgorithm alg)
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
 		var relaxed = new ProtectedString(true, privateKey.ReadString().Replace("\r\n", "\n").TrimEnd());
 
-		Assert.Equal(PasskeyKeyHelper.Sign(privateKey, Data), PasskeyKeyHelper.Sign(relaxed, Data));
+		Assert.True(Verify(alg, pub, Data, PasskeyKeyHelper.Sign(relaxed, Data)));
+	}
+
+	[Theory]
+	[MemberData(nameof(MLDsaAlgorithms))]
+	public void BuildCoseKey_MLDsa_IsAkpKeyWithPublicKeyOnly(PasskeyAlgorithm alg)
+	{
+		var (_, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+
+		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.BuildCoseKey(alg, pub));
+
+		Assert.Equal(3, map.Count);
+		Assert.Equal(7, map[CBORObject.FromObject(1)].AsInt32());          // kty: AKP
+		Assert.Equal((int)alg, map[CBORObject.FromObject(3)].AsInt32());
+		Assert.Equal(pub.MLDsaPublicKey, map[CBORObject.FromObject(-1)].GetByteString());
+		Assert.Equal(MLDsaPublicKeyLength(alg), pub.MLDsaPublicKey.Length);
+	}
+
+	// RFC 9881 seed-only: SEQUENCE { 0, AlgorithmIdentifier { OID }, OCTET STRING { [0] 32-byte seed } }.
+	[Theory]
+	[MemberData(nameof(MLDsaAlgorithms))]
+	public void GenerateKeyPair_MLDsa_StoresSeedOnlyPkcs8(PasskeyAlgorithm alg)
+	{
+		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(alg);
+
+		var info = PrivateKeyInfo.GetInstance(PasskeyKeyHelper.DecodePem(privateKey.ReadUtf8(), "PRIVATE KEY"));
+
+		Assert.Equal(MLDsaOid(alg), info.PrivateKeyAlgorithm.Algorithm.Id);
+		var seed = Asn1TaggedObject.GetInstance(info.ParsePrivateKey());
+		Assert.Equal(0, seed.TagNo);
+		Assert.Equal(32, Asn1OctetString.GetInstance(seed, false).GetOctets().Length);
+	}
+
+	[Theory]
+	[MemberData(nameof(MLDsaAlgorithms))]
+	public void Sign_MLDsa_IsHedged(PasskeyAlgorithm alg)
+	{
+		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+
+		byte[] first = PasskeyKeyHelper.Sign(privateKey, Data);
+		byte[] second = PasskeyKeyHelper.Sign(privateKey, Data);
+
+		Assert.NotEqual(first, second);
+		Assert.Equal(MLDsaSignatureLength(alg), first.Length);
+		Assert.True(Verify(alg, pub, Data, second));
+	}
+
+	// Keys written by other tools in the other two RFC 9881 forms must load too.
+	[Theory]
+	[InlineData(PasskeyAlgorithm.MLDSA44, MLDsaPrivateKeyParameters.Format.EncodingOnly)]
+	[InlineData(PasskeyAlgorithm.MLDSA65, MLDsaPrivateKeyParameters.Format.SeedAndEncoding)]
+	[InlineData(PasskeyAlgorithm.MLDSA87, MLDsaPrivateKeyParameters.Format.EncodingOnly)]
+	public void Sign_ForeignMLDsaPkcs8Forms_VerifiesWithPublicKey(PasskeyAlgorithm alg, MLDsaPrivateKeyParameters.Format format)
+	{
+		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var key = ((MLDsaPrivateKeyParameters)ReadPem(privateKey.ReadString())).WithPreferredFormat(format);
+		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
+		var foreign = new ProtectedString(true, PasskeyKeyHelper.EncodePem(der, "PRIVATE KEY"));
+
+		Assert.True(Verify(alg, pub, Data, PasskeyKeyHelper.Sign(foreign, Data)));
 	}
 
 	[Fact]
@@ -180,6 +253,13 @@ public class PasskeyKeyHelperTests
 				key = new RsaKeyParameters(false, new BigInteger(1, pub.N), new BigInteger(1, pub.E));
 				verifier = new RsaDigestSigner(new Sha256Digest());
 				break;
+			case PasskeyAlgorithm.MLDSA44:
+			case PasskeyAlgorithm.MLDSA65:
+			case PasskeyAlgorithm.MLDSA87:
+				var parameters = MLDsaParametersFor(alg);
+				key = MLDsaPublicKeyParameters.FromEncoding(parameters, pub.MLDsaPublicKey);
+				verifier = new MLDsaSigner(parameters, true);
+				break;
 			default:
 				throw new ArgumentOutOfRangeException(nameof(alg));
 		}
@@ -187,4 +267,22 @@ public class PasskeyKeyHelperTests
 		verifier.BlockUpdate(data, 0, data.Length);
 		return verifier.VerifySignature(signature);
 	}
+
+	private static MLDsaParameters MLDsaParametersFor(PasskeyAlgorithm alg) => alg switch
+	{
+		PasskeyAlgorithm.MLDSA44 => MLDsaParameters.ml_dsa_44,
+		PasskeyAlgorithm.MLDSA65 => MLDsaParameters.ml_dsa_65,
+		PasskeyAlgorithm.MLDSA87 => MLDsaParameters.ml_dsa_87,
+		_ => throw new ArgumentOutOfRangeException(nameof(alg)),
+	};
+
+	// FIPS 204 table 2 sizes and the NIST OIDs (id-ml-dsa-44/65/87), written out independently of BouncyCastle.
+	private static int MLDsaPublicKeyLength(PasskeyAlgorithm alg) =>
+		alg switch { PasskeyAlgorithm.MLDSA44 => 1312, PasskeyAlgorithm.MLDSA65 => 1952, _ => 2592 };
+
+	private static int MLDsaSignatureLength(PasskeyAlgorithm alg) =>
+		alg switch { PasskeyAlgorithm.MLDSA44 => 2420, PasskeyAlgorithm.MLDSA65 => 3309, _ => 4627 };
+
+	private static string MLDsaOid(PasskeyAlgorithm alg) =>
+		alg switch { PasskeyAlgorithm.MLDSA44 => "2.16.840.1.101.3.4.3.17", PasskeyAlgorithm.MLDSA65 => "2.16.840.1.101.3.4.3.18", _ => "2.16.840.1.101.3.4.3.19" };
 }
