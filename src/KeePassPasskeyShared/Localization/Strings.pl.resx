@@ -448,7 +448,7 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
     <value>Język</value>
   </data>
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
-    <value>To tłumaczenie zostało utworzone automatycznie i nie zostało jeszcze sprawdzone przez rodzimego użytkownika języka polskiego.</value>
+    <value>To tłumaczenie zostało utworzone automatycznie i nie zostało jeszcze sprawdzone przez rodzimego użytkownika tego języka.</value>
   </data>
   <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
     <value>{0} (jeszcze nie sprawdzono)</value>
