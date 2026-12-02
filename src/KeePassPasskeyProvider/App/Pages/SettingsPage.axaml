@@ -91,10 +91,25 @@
 										<ui:FASettingsExpanderItem.Footer>
 												<ComboBox SelectedItem="{Binding SelectedLanguage}"
 																	ItemsSource="{Binding Languages}"
+																	HorizontalContentAlignment="Stretch"
 																	MinWidth="160">
+														<ComboBox.Styles>
+																<Style Selector="ComboBoxItem">
+																		<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+																</Style>
+														</ComboBox.Styles>
 														<ComboBox.ItemTemplate>
 																<DataTemplate x:DataType="vm:LanguageOption">
-																		<TextBlock Text="{Binding DisplayName}" />
+																		<Grid ColumnDefinitions="*,Auto">
+																				<TextBlock Text="{Binding DisplayName}" />
+																				<PathIcon Grid.Column="1" Width="16" Height="16" Margin="12 0 0 0"
+																									Data="{x:Static utils:FluentIcons.TranslateAuto}"
+																									Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+																									Background="Transparent"
+																									IsVisible="{Binding IsUnreviewed}"
+																									ToolTip.Tip="{x:Static loc:Strings.App_Settings_Language_NotReviewed}"
+																									AutomationProperties.Name="{x:Static loc:Strings.App_Settings_Language_NotReviewed}" />
+																		</Grid>
 																</DataTemplate>
 														</ComboBox.ItemTemplate>
 												</ComboBox>
@@ -103,9 +118,14 @@
 
 								<ui:FASettingsExpanderItem IsVisible="{Binding IsLanguageNotReviewed}">
 										<ui:FASettingsExpanderItem.Content>
-												<TextBlock TextWrapping="Wrap"
-																	 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-																	 Text="{x:Static loc:Strings.App_Settings_Language_NotReviewed}" />
+												<Grid ColumnDefinitions="Auto,*">
+														<PathIcon Width="16" Height="16" Margin="0 0 8 0" VerticalAlignment="Center"
+																			Data="{x:Static utils:FluentIcons.TranslateAuto}"
+																			Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+														<TextBlock Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center"
+																			 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+																			 Text="{x:Static loc:Strings.App_Settings_Language_NotReviewed}" />
+												</Grid>
 										</ui:FASettingsExpanderItem.Content>
 										<ui:FASettingsExpanderItem.Footer>
 												<Button Command="{Binding OpenUrlCommand}"
