@@ -35,6 +35,14 @@ public static class SupportedLanguages
 	{
 		new SupportedLanguage("en", "en", reviewed: true),
 		new SupportedLanguage("de", "de", reviewed: true),
+		new SupportedLanguage("es", "es", reviewed: false),
+		new SupportedLanguage("fr", "fr", reviewed: false),
+		new SupportedLanguage("it", "it", reviewed: true),
+		new SupportedLanguage("ja", "ja", reviewed: false),
+		new SupportedLanguage("nl", "nl", reviewed: true),
+		new SupportedLanguage("pl", "pl", reviewed: true),
+		new SupportedLanguage("pt-BR", "pt-BR", reviewed: true),
+		new SupportedLanguage("ru", "ru", reviewed: false),
 		new SupportedLanguage("zh-Hans", "zh", reviewed: true),
 	};
 
