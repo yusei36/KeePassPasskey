@@ -447,6 +447,9 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
   <data name="App_Settings_Language_Header" xml:space="preserve">
     <value>Sprache</value>
   </data>
+  <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
+    <value>Diese Übersetzung wurde automatisch erstellt und noch nicht von einem Muttersprachler geprüft.</value>
+  </data>
   <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
     <value>{0} (noch nicht geprüft)</value>
   </data>
