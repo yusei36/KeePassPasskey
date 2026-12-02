@@ -1002,7 +1002,7 @@ Wil je het opnieuw proberen?</value>
     <value>Aanmelden</value>
   </data>
   <data name="Prompt_SignIn_Headline" xml:space="preserve">
-    <value>{0} wil dat je je aanmeldt</value>
+    <value>{0} vraagt je om je aan te melden</value>
   </data>
   <data name="Prompt_SignIn_Title" xml:space="preserve">
     <value>Aanmelden met een wachtwoordsleutel</value>
