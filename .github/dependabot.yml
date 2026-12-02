@@ -54,3 +54,8 @@ updates:
       timezone: Europe/Berlin
     commit-message:
       prefix: deps
+    ignore:
+      # Stay on the LTS SDK line; a major move is a deliberate decision
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
