@@ -166,7 +166,7 @@
 																			 IsVisible="{Binding IsKeePassSelected}"
 																			 ToolTip.Tip="{x:Static loc:Strings.Prompt_Register_SelectedInKeePassTooltip}"
 																			 Fill="{DynamicResource AccentFillColorDefaultBrush}" />
-															<PathIcon Data="{x:Static utils:PromptIcons.KeyFilled}"
+															<PathIcon Data="{x:Static utils:FluentIcons.KeyFilled}"
 																				Width="12" Height="12" VerticalAlignment="Center"
 																				IsVisible="{Binding HasPasskey}"
 																				ToolTip.Tip="{x:Static loc:Strings.Prompt_Register_HasPasskeyTooltip}"

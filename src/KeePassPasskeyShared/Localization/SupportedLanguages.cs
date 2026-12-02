@@ -35,6 +35,7 @@ public static class SupportedLanguages
 	{
 		new SupportedLanguage("en", "en", reviewed: true),
 		new SupportedLanguage("de", "de", reviewed: true),
+		new SupportedLanguage("es", "es", reviewed: false),
 		new SupportedLanguage("fr", "fr", reviewed: false),
 	};
 
