@@ -47,9 +47,9 @@ public sealed partial class RegistrationPromptViewModel : PromptViewModelBase
 
 	public Geometry FilterIcon => Filter switch
 	{
-		PasskeyFilter.WithPasskey => PromptIcons.KeyFilled,
-		PasskeyFilter.WithoutPasskey => PromptIcons.KeyOutline,
-		_ => PromptIcons.Funnel,
+		PasskeyFilter.WithPasskey => FluentIcons.KeyFilled,
+		PasskeyFilter.WithoutPasskey => FluentIcons.KeyOutline,
+		_ => FluentIcons.Funnel,
 	};
 
 	public string FilterTooltip => Filter switch
