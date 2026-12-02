@@ -260,7 +260,7 @@
     <value>De standaard-AAGUID wordt gebruikt.</value>
   </data>
   <data name="App_Settings_Aaguid_Description" xml:space="preserve">
-    <value>Vervangt de authenticator-id (AAGUID) die websites zien wanneer je een wachtwoordsleutel maakt. Laat het veld leeg om de standaardwaarde te gebruiken. Bij het toepassen wordt de authenticator opnieuw bij Windows geregistreerd.</value>
+    <value>Stel een afwijkende authenticator-id (AAGUID) in die websites zien wanneer je een wachtwoordsleutel maakt. Laat het veld leeg om de standaardwaarde te gebruiken. Bij Toepassen wordt de authenticator opnieuw bij Windows geregistreerd.</value>
   </data>
   <data name="App_Settings_Aaguid_Header" xml:space="preserve">
     <value>AAGUID nabootsen</value>
@@ -372,7 +372,7 @@ Als een website geen van de ingeschakelde algoritmen accepteert, kan die geen wa
     <value>Time-out voor bevestiging</value>
   </data>
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
-    <value>Bij Aan wordt aan websites doorgegeven dat van een nieuwe wachtwoordsleutel een back-up mag worden gemaakt en met je andere apparaten mag worden gesynchroniseerd. Bij Uit wordt doorgegeven dat de wachtwoordsleutel op maar één apparaat wordt opgeslagen.</value>
+    <value>Bij Aan wordt aan websites doorgegeven dat van een nieuwe wachtwoordsleutel een back-up mag worden gemaakt en mag worden gesynchroniseerd met je andere apparaten. Bij Uit wordt doorgegeven dat de wachtwoordsleutel op maar één apparaat wordt opgeslagen.</value>
   </data>
   <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
     <value>Geschikt voor back-up (BE, Backup Eligibility)</value>
@@ -547,7 +547,7 @@ Groep kiezen: selecteer de groep in KeePass bij het maken van de wachtwoordsleut
     <value>De bevestigingsmelding en Windows Hello zijn allebei uitgeschakeld. Wachtwoordsleutels worden daarom gebruikt om je aan te melden zonder dat er iets wordt gevraagd.</value>
   </data>
   <data name="App_Settings_SkipHelloAfterUnlock_Description" xml:space="preserve">
-    <value>Vraag niet opnieuw om Windows Hello als je KeePass zojuist voor dezelfde bewerking hebt ontgrendeld. Werkt alleen als de bevestigingsmelding is ingeschakeld.</value>
+    <value>Vraag niet opnieuw om Windows Hello als je KeePass zojuist voor dezelfde bewerking hebt ontgrendeld. Werkt alleen als een bevestigingsmelding is ingeschakeld.</value>
   </data>
   <data name="App_Settings_SkipHelloAfterUnlock_Header" xml:space="preserve">
     <value>Windows Hello overslaan na ontgrendelen van KeePass</value>
