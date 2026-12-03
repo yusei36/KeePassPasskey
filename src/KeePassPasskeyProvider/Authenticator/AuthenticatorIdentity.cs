@@ -45,7 +45,7 @@ internal static class AuthenticatorIdentity
 			Log.Warn($"AAGUID spoofing is disabled, but restoring the default AAGUID failed: 0x{hr:X8}");
 			return;
 		}
-		AuthenticatorSettingsStore.Save(new AuthenticatorSettingsStore());
+		AuthenticatorSettingsStore.Update(s => s.SpoofAaguid = null);
 		Log.Info("AAGUID spoofing is disabled; restored the default AAGUID");
 	}
 

@@ -84,12 +84,32 @@ internal static class PasskeyKeyHelper
 				};
 				break;
 			}
+			case PasskeyAlgorithm.MLDSA44:
+			case PasskeyAlgorithm.MLDSA65:
+			case PasskeyAlgorithm.MLDSA87:
+			{
+				var gen = new MLDsaKeyPairGenerator();
+				gen.Init(new MLDsaKeyGenerationParameters(Rng, MLDsaParametersFor(alg)));
+				keyPair = gen.GenerateKeyPair();
+				var mlPub = (MLDsaPublicKeyParameters)keyPair.Public;
+				pub = new PublicKeyComponents { MLDsaPublicKey = mlPub.GetEncoded() };
+				break;
+			}
 			default:
 				throw new ArgumentOutOfRangeException(nameof(alg), alg, null);
 		}
 
 		return (ExportPrivateKey(keyPair.Private), pub);
 	}
+
+	// The pure parameter sets: COSE defines no identifiers for HashML-DSA.
+	private static MLDsaParameters MLDsaParametersFor(PasskeyAlgorithm alg) => alg switch
+	{
+		PasskeyAlgorithm.MLDSA44 => MLDsaParameters.ml_dsa_44,
+		PasskeyAlgorithm.MLDSA65 => MLDsaParameters.ml_dsa_65,
+		PasskeyAlgorithm.MLDSA87 => MLDsaParameters.ml_dsa_87,
+		_ => throw new ArgumentOutOfRangeException(nameof(alg), alg, null),
+	};
 
 	internal static byte[] BuildCoseKey(PasskeyAlgorithm alg, PublicKeyComponents pub)
 	{
@@ -116,6 +136,13 @@ internal static class PasskeyKeyHelper
 				map.Add(3, -257);   // alg: RS256
 				map.Add(-1, pub.N); // modulus
 				map.Add(-2, pub.E); // exponent
+				break;
+			case PasskeyAlgorithm.MLDSA44:
+			case PasskeyAlgorithm.MLDSA65:
+			case PasskeyAlgorithm.MLDSA87:
+				map.Add(1, 7);                      // kty: AKP
+				map.Add(3, (int)alg);               // alg: ML-DSA-44/65/87 (-48/-49/-50)
+				map.Add(-1, pub.MLDsaPublicKey);    // pub: encoded public key
 				break;
 			default:
 				throw new ArgumentOutOfRangeException(nameof(alg), alg, null);
@@ -151,6 +178,15 @@ internal static class PasskeyKeyHelper
 			{
 				var signer = new RsaDigestSigner(new Sha256Digest());
 				signer.Init(true, rsaKey);
+				signer.BlockUpdate(dataToSign, 0, dataToSign.Length);
+				return signer.GenerateSignature();
+			}
+			case MLDsaPrivateKeyParameters mlKey when !mlKey.Parameters.IsPreHash:
+			{
+				// Pure ML-DSA with an empty context, as COSE requires; hedged (fresh randomness),
+				// the FIPS 204 default.
+				var signer = new MLDsaSigner(mlKey.Parameters, false);
+				signer.Init(true, new ParametersWithRandom(mlKey, Rng));
 				signer.BlockUpdate(dataToSign, 0, dataToSign.Length);
 				return signer.GenerateSignature();
 			}
@@ -273,6 +309,13 @@ internal static class PasskeyKeyHelper
 				null);                                  // no [0] - curve OID is in AlgorithmIdentifier
 			var algId = new AlgorithmIdentifier(X9ObjectIdentifiers.IdECPublicKey, P256Oid);
 			return new PrivateKeyInfo(algId, ecStruct.ToAsn1Object());
+		}
+		if (privateKey is MLDsaPrivateKeyParameters mlKey)
+		{
+			// RFC 9881 seed-only form ([0] 32-byte seed), the form that RFC recommends. Loading
+			// accepts the expanded and both-forms encodings too.
+			var seedOnly = mlKey.WithPreferredFormat(MLDsaPrivateKeyParameters.Format.SeedOnly);
+			return PrivateKeyInfoFactory.CreatePrivateKeyInfo(seedOnly);
 		}
 		return PrivateKeyInfoFactory.CreatePrivateKeyInfo(privateKey);
 	}

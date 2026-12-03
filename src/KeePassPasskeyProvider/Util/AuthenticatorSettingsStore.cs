@@ -20,6 +20,21 @@ internal sealed class AuthenticatorSettingsStore
 	[JsonProperty("spoofAaguid")]
 	public string? SpoofAaguid { get; set; }
 
+	/// <summary>
+	/// Fingerprint of the details last pushed to Windows (name, logos, authenticatorGetInfo), so a
+	/// version that changes them (e.g. new algorithms) can push them again. Null when unknown.
+	/// </summary>
+	[JsonProperty("registeredDetailsFingerprint")]
+	public string? RegisteredDetailsFingerprint { get; set; }
+
+	/// <summary>Loads the store, applies a change and saves it, keeping the fields the change does not touch.</summary>
+	public static void Update(Action<AuthenticatorSettingsStore> change)
+	{
+		var store = Load();
+		change(store);
+		Save(store);
+	}
+
 	[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "TrimMode=partial keeps our types intact; IsTrimmable=false keeps Json.NET intact.")]
 	public static AuthenticatorSettingsStore Load()
 	{
