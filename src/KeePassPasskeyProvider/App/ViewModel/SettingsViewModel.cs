@@ -186,7 +186,14 @@ public sealed partial class SettingsViewModel : ObservableObject
 
 			// Apply to Windows first; only persist the AAGUID once the update succeeds, so the store
 			// never holds a value Windows did not register.
-			int hr = await Task.Run(() => Authenticator.PluginRegistration.UpdateDetails(aaguidToApply));
+			int hr = await Task.Run(() =>
+			{
+				using var registrationLock = Authenticator.RegistrationLock.Acquire();
+				int updateHr = Authenticator.PluginRegistration.UpdateDetails(aaguidToApply);
+				if (updateHr >= Authenticator.Native.HResults.S_OK)
+					AuthenticatorSettingsStore.Update(s => s.SpoofAaguid = normalized);
+				return updateHr;
+			});
 			if (hr < Authenticator.Native.HResults.S_OK)
 			{
 				await DialogService.ShowErrorAsync(Strings.App_Settings_Aaguid_ApplyFailedTitle,
@@ -194,7 +201,6 @@ public sealed partial class SettingsViewModel : ObservableObject
 				return;
 			}
 
-			AuthenticatorSettingsStore.Update(s => s.SpoofAaguid = normalized);
 			_storedSpoofAaguid = normalized;
 			SpoofAaguid = normalized ?? "";
 			SpoofAaguidStatus = normalized == null ? Strings.App_Settings_Aaguid_DefaultApplied : Strings.App_Settings_Aaguid_SpoofApplied;

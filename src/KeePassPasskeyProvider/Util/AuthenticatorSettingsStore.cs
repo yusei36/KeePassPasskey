@@ -30,6 +30,7 @@ internal sealed class AuthenticatorSettingsStore
 	/// <summary>Loads the store, applies a change and saves it, keeping the fields the change does not touch.</summary>
 	public static void Update(Action<AuthenticatorSettingsStore> change)
 	{
+		using var registrationLock = Authenticator.RegistrationLock.Acquire();
 		var store = Load();
 		change(store);
 		Save(store);

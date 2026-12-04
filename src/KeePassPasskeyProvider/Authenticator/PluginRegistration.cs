@@ -34,6 +34,7 @@ internal static unsafe class PluginRegistration
 	/// </summary>
 	public static bool EnsureRegisteredAndCurrent()
 	{
+		using var registrationLock = RegistrationLock.Acquire();
 		if (!EnsureRegistered()) return false;
 
 		Guid aaguid = AuthenticatorIdentity.EffectiveAaguid;

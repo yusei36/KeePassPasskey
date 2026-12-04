@@ -37,6 +37,7 @@ internal static class AuthenticatorIdentity
 	public static void RestoreDefaultIfSpoofingDisallowed()
 	{
 		if (KeePassPasskeySettings.Current.AllowAaguidSpoofing) return;
+		using var registrationLock = RegistrationLock.Acquire();
 		if (!TryParseStoredAaguid(AuthenticatorSettingsStore.Load().SpoofAaguid, out _)) return;
 
 		int hr = PluginRegistration.UpdateDetails(DefaultAaguid);

@@ -97,6 +97,7 @@ internal static class PluginConstants
 	public static readonly string ManagementUiMutexName = SyncObjectBase + "_UI";
 	/// <summary>Cross-process lock serializing Windows credential-cache writes.</summary>
 	public static readonly string CacheSyncMutexName = SyncObjectBase + "_CacheSync";
+	public static readonly string RegistrationMutexName = SyncObjectBase + "_Registration";
 	/// <summary>Event signalling the running management app to show its window.</summary>
 	public static readonly string ShowEventName = SyncObjectBase + "_Show";
 	/// <summary>Same, but landing on the Settings page (KeePass's Tools menu opens it there).</summary>
