@@ -12,7 +12,7 @@
 	<Grid Height="40" ColumnDefinitions="Auto,*,Auto,Auto" Background="Transparent">
 		<Image Grid.Column="0" Margin="12 0 0 0" Width="22" Height="22"
 					 VerticalAlignment="Center"
-					 Source="avares://KeePassPasskeyProvider/Resources/app-icon.png" />
+					 Source="avares://KeePassPasskeyProvider/Resources/app-icon-small.png" />
 
 		<TextBlock Grid.Column="1" Margin="10 0 8 0" VerticalAlignment="Center"
 							 Text="{Binding WindowTitle}" FontSize="12" FontWeight="SemiBold"

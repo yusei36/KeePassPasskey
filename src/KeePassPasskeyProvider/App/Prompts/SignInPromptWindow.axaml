@@ -9,7 +9,7 @@
 											x:Class="KeePassPasskeyProvider.App.Prompts.SignInPromptWindow"
 											x:DataType="vm:SignInPromptViewModel"
 											Title="{Binding WindowTitle}"
-											Icon="avares://KeePassPasskeyProvider/Resources/app-icon.png"
+											Icon="avares://KeePassPasskeyProvider/Resources/app-icon.ico"
 											Width="380"
 											Background="Transparent"
 											SizeToContent="Height"

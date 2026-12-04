@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using FluentAvalonia.UI.Controls;
 using FluentAvalonia.UI.Windowing;
@@ -27,6 +28,9 @@ public partial class MainWindow : FAAppWindow
 	public MainWindow(MainWindowViewModel viewModel)
 	{
 		InitializeComponent();
+		// FAAppWindow.Icon (the title bar image) replaces the window icon with one bitmap; give Windows the multi-size .ico back.
+		using (var ico = AssetLoader.Open(new Uri("avares://KeePassPasskeyProvider/Resources/app-icon.ico")))
+			((Window)this).Icon = new WindowIcon(ico);
 		DataContext = viewModel;
 		viewModel.PropertyChanged += OnViewModelPropertyChanged;
 		NavView.SelectionChanged += NavView_SelectionChanged;

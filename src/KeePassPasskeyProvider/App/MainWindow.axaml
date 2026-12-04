@@ -9,7 +9,7 @@
 							x:Class="KeePassPasskeyProvider.App.MainWindow"
 							x:DataType="vm:MainWindowViewModel"
 							Title="{Binding WindowTitle}"
-							Icon="avares://KeePassPasskeyProvider/Resources/app-icon.png"
+							Icon="avares://KeePassPasskeyProvider/Resources/app-icon-small.png"
 							Width="800" Height="680"
 							CanResize="False"
 							CanMaximize="False"

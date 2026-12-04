@@ -48,7 +48,7 @@ runs:
         done
         cp -r docs/images build/static/docs/images
         cp docs/images/favicon.ico build/static/favicon.ico
-        cp src/KeePassPasskeyProvider/Resources/logo-dark.svg build/static/favicon.svg
+        cp src/KeePassPasskeyProvider/Resources/logo-small.svg build/static/favicon.svg
         python3 << 'PYEOF'
         import struct
         with open('docs/images/favicon.ico', 'rb') as f:

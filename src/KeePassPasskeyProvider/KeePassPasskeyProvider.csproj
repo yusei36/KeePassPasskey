@@ -48,17 +48,19 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<EmbeddedResource Include="Resources\logo-dark.svg" />
+		<EmbeddedResource Include="Resources\logo.svg" />
 		<EmbeddedResource Include="Resources\logo-light.svg" />
-		<EmbeddedResource Include="Resources\logo-store-dark.svg" />
+		<EmbeddedResource Include="Resources\logo-store.svg" />
 		<EmbeddedResource Include="Resources\logo-store-light.svg" />
 	</ItemGroup>
 
-	<!-- Store builds badge the window/tray icon; Link keeps the avares path stable
-	     (avares://.../Resources/app-icon.png) so no runtime code needs to change. -->
+	<!-- Store builds badge the window/tray icons; Link keeps the avares paths stable
+	     (avares://.../Resources/app-icon.*) so no runtime code needs to change. -->
 	<ItemGroup>
-		<AvaloniaResource Include="Resources\app-icon.png" Condition="'$(Store)' != 'true'" />
-		<AvaloniaResource Include="Resources\app-icon-store.png" Link="Resources\app-icon.png" Condition="'$(Store)' == 'true'" />
+		<AvaloniaResource Include="Resources\app-icon.ico" Condition="'$(Store)' != 'true'" />
+		<AvaloniaResource Include="Resources\app-icon-store.ico" Link="Resources\app-icon.ico" Condition="'$(Store)' == 'true'" />
+		<AvaloniaResource Include="Resources\app-icon-small.png" Condition="'$(Store)' != 'true'" />
+		<AvaloniaResource Include="Resources\app-icon-small-store.png" Link="Resources\app-icon-small.png" Condition="'$(Store)' == 'true'" />
 	</ItemGroup>
 
 	<ItemGroup>

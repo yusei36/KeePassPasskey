@@ -115,7 +115,7 @@ internal sealed class TrayIconService : IDisposable
 		};
 
 		_baseIcon ??= new Bitmap(AssetLoader.Open(
-			new Uri("avares://KeePassPasskeyProvider/Resources/app-icon.png")));
+			new Uri("avares://KeePassPasskeyProvider/Resources/app-icon-small.png")));
 
 		const int size = 32;
 		using var rtb = new RenderTargetBitmap(new PixelSize(size, size), new Vector(96, 96));

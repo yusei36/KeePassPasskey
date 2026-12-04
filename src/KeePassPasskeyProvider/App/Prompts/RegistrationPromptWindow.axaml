@@ -11,7 +11,7 @@
 											x:Class="KeePassPasskeyProvider.App.Prompts.RegistrationPromptWindow"
 											x:DataType="vm:RegistrationPromptViewModel"
 											Title="{Binding WindowTitle}"
-											Icon="avares://KeePassPasskeyProvider/Resources/app-icon.png"
+											Icon="avares://KeePassPasskeyProvider/Resources/app-icon.ico"
 											Width="480"
 											Background="Transparent"
 											SizeToContent="Height"
