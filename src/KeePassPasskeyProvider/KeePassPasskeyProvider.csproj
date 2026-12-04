@@ -17,8 +17,9 @@
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<OutputPath>..\..\build\$(Configuration)\KeePassPasskeyProvider\</OutputPath>
 		<SelfContained>true</SelfContained>
-		<ApplicationIcon Condition="'$(Store)' != 'true'">Resources\app-icon.ico</ApplicationIcon>
-		<ApplicationIcon Condition="'$(Store)' == 'true'">Resources\app-icon-store.ico</ApplicationIcon>
+		<ApplicationIcon Condition="'$(Configuration)' != 'Debug' and '$(Store)' != 'true'">Resources\app-icon.ico</ApplicationIcon>
+		<ApplicationIcon Condition="'$(Configuration)' != 'Debug' and '$(Store)' == 'true'">Resources\app-icon-store.ico</ApplicationIcon>
+		<ApplicationIcon Condition="'$(Configuration)' == 'Debug'">Resources\app-icon-dev.ico</ApplicationIcon>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 	</PropertyGroup>
 
@@ -54,13 +55,17 @@
 		<EmbeddedResource Include="Resources\logo-store-light.svg" />
 	</ItemGroup>
 
-	<!-- Store builds badge the window/tray icons; Link keeps the avares paths stable
-	     (avares://.../Resources/app-icon.*) so no runtime code needs to change. -->
-	<ItemGroup>
+	<!-- Store builds badge the window/tray icons, Debug builds use the light logo; Link keeps the
+	     avares paths stable (avares://.../Resources/app-icon.*) so no runtime code needs to change. -->
+	<ItemGroup Condition="'$(Configuration)' != 'Debug'">
 		<AvaloniaResource Include="Resources\app-icon.ico" Condition="'$(Store)' != 'true'" />
 		<AvaloniaResource Include="Resources\app-icon-store.ico" Link="Resources\app-icon.ico" Condition="'$(Store)' == 'true'" />
 		<AvaloniaResource Include="Resources\app-icon-small.png" Condition="'$(Store)' != 'true'" />
 		<AvaloniaResource Include="Resources\app-icon-small-store.png" Link="Resources\app-icon-small.png" Condition="'$(Store)' == 'true'" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
+		<AvaloniaResource Include="Resources\app-icon-dev.ico" Link="Resources\app-icon.ico" />
+		<AvaloniaResource Include="Resources\app-icon-small-dev.png" Link="Resources\app-icon-small.png" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -145,17 +145,19 @@ function Invoke-BuildWapproj {
 	}
 	[IO.File]::WriteAllText($manifest, $patchedContent)
 
-	# Store builds swap the badged tile/logo assets in over the GitHub-channel ones for the
-	# duration of the build (restored in finally, mirroring the manifest patch above). The badged
-	# PNGs live in Assets.Store, alongside the plain ones.
-	$assetsDir      = "$RepoRoot\src\KeePassPasskeyProvider.Package\Assets"
-	$storeAssetsDir = "$RepoRoot\src\KeePassPasskeyProvider.Package\Assets.Store"
-	$assetBackup    = $null
-	if ($Store) {
-		if (-not (Test-Path $storeAssetsDir)) { throw "Store assets not found: $storeAssetsDir" }
+	# Debug builds swap the light-logo assets (Assets.Dev), Store builds the badged ones
+	# (Assets.Store) in over the GitHub-channel ones for the duration of the build (restored in
+	# finally, mirroring the manifest patch above). Debug wins, like the identity patch.
+	$assetsDir   = "$RepoRoot\src\KeePassPasskeyProvider.Package\Assets"
+	$overlayDir  = if ($Configuration -eq 'Debug') { "$RepoRoot\src\KeePassPasskeyProvider.Package\Assets.Dev" }
+	               elseif ($Store) { "$RepoRoot\src\KeePassPasskeyProvider.Package\Assets.Store" }
+	               else { $null }
+	$assetBackup = $null
+	if ($overlayDir) {
+		if (-not (Test-Path $overlayDir)) { throw "Assets not found: $overlayDir" }
 		$assetBackup = Join-Path ([IO.Path]::GetTempPath()) ("kpp-assets-" + [Guid]::NewGuid().ToString('N'))
 		New-Item $assetBackup -ItemType Directory | Out-Null
-		foreach ($png in Get-ChildItem $storeAssetsDir -Filter *.png) {
+		foreach ($png in Get-ChildItem $overlayDir -Filter *.png) {
 			$target = Join-Path $assetsDir $png.Name
 			if (Test-Path $target) { Copy-Item $target (Join-Path $assetBackup $png.Name) -Force }
 			Copy-Item $png.FullName $target -Force

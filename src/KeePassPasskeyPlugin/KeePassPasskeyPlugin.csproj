@@ -42,7 +42,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<EmbeddedResource Include="Resources\plugin-icon.png" />
+		<EmbeddedResource Include="Resources\plugin-icon.png" Condition="'$(Configuration)' != 'Debug'" />
+		<EmbeddedResource Include="Resources\plugin-icon-dev.png" Link="Resources\plugin-icon.png" Condition="'$(Configuration)' == 'Debug'" />
 	</ItemGroup>
 
 	<!-- A running KeePass locks the plugin DLLs this build copies into its plugins folder; close it
