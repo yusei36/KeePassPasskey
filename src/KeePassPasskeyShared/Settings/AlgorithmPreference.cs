@@ -37,10 +37,12 @@ public sealed class AlgorithmPreference
 	public static List<AlgorithmPreference> CreateDefaults() =>
 		DefaultOrder.Select(a => new AlgorithmPreference(a)).ToList();
 
-	// Repairs a stored list: drops unknown and repeated algorithms, appends supported ones it lacks
-	// (enabled, so an algorithm added in a later version is not silently off), and falls back to the
-	// defaults when nothing is enabled, since that would fail every registration.
-	public static List<AlgorithmPreference> Normalize(IEnumerable<AlgorithmPreference> stored)
+	// Repairs a stored list: drops unknown and repeated algorithms, appends supported ones it lacks,
+	// and falls back to the defaults when nothing is enabled, since that would fail every registration.
+	// The appended ones (added by a later version) are on only when nothing in the list is switched
+	// off. Once the user has turned an algorithm off, the list is a restriction, so they are added off,
+	// and so they are for every enforced list.
+	public static List<AlgorithmPreference> Normalize(IEnumerable<AlgorithmPreference> stored, bool enforced = false)
 	{
 		var result = new List<AlgorithmPreference>();
 		foreach (var p in stored ?? Enumerable.Empty<AlgorithmPreference>())
@@ -49,10 +51,11 @@ public sealed class AlgorithmPreference
 				continue;
 			result.Add(new AlgorithmPreference(p.Algorithm, p.Enabled));
 		}
+		bool appendEnabled = !enforced && result.All(r => r.Enabled);
 		foreach (var a in DefaultOrder)
 		{
 			if (!result.Any(r => r.Algorithm == a))
-				result.Add(new AlgorithmPreference(a));
+				result.Add(new AlgorithmPreference(a, appendEnabled));
 		}
 		return result.Any(r => r.Enabled) ? result : CreateDefaults();
 	}
