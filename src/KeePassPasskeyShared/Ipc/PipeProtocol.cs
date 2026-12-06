@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System;
 using System.Collections.Generic;
+using KeePassPasskeyShared.Passkey;
 using KeePassPasskeyShared.Settings;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -118,6 +119,12 @@ public sealed class GetAssertionRequest : PipeRequestBase
 
 	[JsonProperty("allowCredentials", NullValueHandling = NullValueHandling.Ignore)]
 	public List<string> AllowCredentials { get; set; }
+
+	[JsonProperty("prfEval", NullValueHandling = NullValueHandling.Ignore)]
+	public PrfSaltsDto PrfEval { get; set; }
+
+	[JsonProperty("prfEvalByCredential", NullValueHandling = NullValueHandling.Ignore)]
+	public Dictionary<string, PrfSaltsDto> PrfEvalByCredential { get; set; }
 }
 
 public sealed class GetSettingsRequest : PipeRequestBase
@@ -233,6 +240,9 @@ public sealed class MakeCredentialResponse : PipeResponseBase
 
 	[JsonProperty("backupState")]
 	public bool BackupState { get; set; } = true;
+
+	[JsonProperty("prfEnabled", NullValueHandling = NullValueHandling.Ignore)]
+	public bool? PrfEnabled { get; set; }
 }
 
 public sealed class GetAssertionResponse : PipeResponseBase
@@ -256,6 +266,12 @@ public sealed class GetAssertionResponse : PipeResponseBase
 
 	[JsonProperty("userDisplayName")]
 	public string UserDisplayName { get; set; }
+
+	[JsonProperty("prfOutput1", NullValueHandling = NullValueHandling.Ignore)]
+	public string PrfOutput1 { get; set; }
+
+	[JsonProperty("prfOutput2", NullValueHandling = NullValueHandling.Ignore)]
+	public string PrfOutput2 { get; set; }
 }
 
 public sealed class GetSettingsResponse : PipeResponseBase
@@ -360,6 +376,42 @@ public sealed class EntryTargetInfo
 
 	[JsonProperty("databaseId")]
 	public string DatabaseId { get; set; }
+}
+
+public sealed class PrfSaltsDto
+{
+	[JsonProperty("salt1", NullValueHandling = NullValueHandling.Ignore)]
+	public string Salt1 { get; set; }
+
+	[JsonProperty("salt2", NullValueHandling = NullValueHandling.Ignore)]
+	public string Salt2 { get; set; }
+
+	[JsonProperty("invalid", DefaultValueHandling = DefaultValueHandling.Ignore)]
+	public bool Invalid { get; set; }
+
+	public static PrfSaltsDto From(PrfSalts salts)
+	{
+		if (salts == null) return null;
+		if (!salts.IsValid) return new PrfSaltsDto { Invalid = true };
+		return new PrfSaltsDto
+		{
+			Salt1 = Base64Url.Encode(salts.First),
+			Salt2 = salts.Second != null ? Base64Url.Encode(salts.Second) : null,
+		};
+	}
+
+	public PrfSalts ToSalts()
+	{
+		if (Invalid || Salt1 == null) return PrfSalts.Invalid;
+		try
+		{
+			return PrfSalts.Create(Base64Url.Decode(Salt1), Salt2 != null ? Base64Url.Decode(Salt2) : null);
+		}
+		catch (FormatException)
+		{
+			return PrfSalts.Invalid;
+		}
+	}
 }
 
 
