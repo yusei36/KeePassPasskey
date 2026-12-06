@@ -18,4 +18,5 @@ internal sealed class PasskeyCredential
 	internal string Origin { get; set; }
 	internal bool BackupEligible { get; set; } = true;
 	internal bool BackupState { get; set; } = true;
+	internal ProtectedString PrfSecret { get; set; }
 }

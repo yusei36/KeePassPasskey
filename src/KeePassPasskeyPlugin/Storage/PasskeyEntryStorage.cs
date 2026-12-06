@@ -31,6 +31,7 @@ internal sealed class PasskeyEntryStorage
 	private const string FieldUsername = "KPEX_PASSKEY_USERNAME";
 	private const string FieldFlagBe = "KPEX_PASSKEY_FLAG_BE";
 	private const string FieldFlagBs = "KPEX_PASSKEY_FLAG_BS";
+	private const string FieldPrf = "KPEX_PASSKEY_PRF";
 
 	private readonly IPluginHost _host;
 	private readonly SettingsStorage _settingsStorage;
@@ -203,7 +204,7 @@ internal sealed class PasskeyEntryStorage
 			&& !string.IsNullOrEmpty(entry.Strings.ReadSafe(FieldCredentialId));
 	}
 
-	private static void RemovePasskeyFields(PwEntry entry)
+	internal static void RemovePasskeyFields(PwEntry entry)
 	{
 		entry.Strings.Remove(FieldCredentialId);
 		entry.Strings.Remove(FieldPrivateKey);
@@ -212,6 +213,7 @@ internal sealed class PasskeyEntryStorage
 		entry.Strings.Remove(FieldUsername);
 		entry.Strings.Remove(FieldFlagBe);
 		entry.Strings.Remove(FieldFlagBs);
+		entry.Strings.Remove(FieldPrf);
 	}
 
 	// Sets the KPEX_PASSKEY_* fields (and BE/BS flags) on an entry. Shared by new-entry
@@ -228,6 +230,12 @@ internal sealed class PasskeyEntryStorage
 		bool bs = credential.BackupState && be; // BS implies BE.
 		entry.Strings.Set(FieldFlagBe, new ProtectedString(false, be ? "1" : "0"));
 		entry.Strings.Set(FieldFlagBs, new ProtectedString(false, bs ? "1" : "0"));
+
+		// Removed when absent, so a new passkey never inherits the secret of the one it replaces.
+		if (credential.PrfSecret != null && !credential.PrfSecret.IsEmpty)
+			entry.Strings.Set(FieldPrf, credential.PrfSecret.WithProtection(true));
+		else
+			entry.Strings.Remove(FieldPrf);
 	}
 
 	// Refreshes the UI and (when auto-save is on) saves each affected database.
@@ -579,6 +587,7 @@ internal sealed class PasskeyEntryStorage
 	{
 		var credential = ExtractCredentialMetadata(entry, db);
 		credential.PrivateKey = entry.Strings.Get(FieldPrivateKey);
+		credential.PrfSecret = entry.Strings.Get(FieldPrf);
 		return credential;
 	}
 

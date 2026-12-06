@@ -84,6 +84,9 @@ public class KeePassPasskeySettings
 	[JsonProperty("newPasskeyBackupState")]
 	public bool NewPasskeyBackupState { get; set; } = true;
 
+	[JsonProperty("createPrfSecret")]
+	public bool CreatePrfSecret { get; set; } = true;
+
 	[JsonProperty("allowAaguidSpoofing")]
 	public bool AllowAaguidSpoofing { get; set; } = true;
 

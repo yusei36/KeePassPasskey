@@ -160,7 +160,7 @@ public class PasskeyKeyHelperTests
 		return obj is AsymmetricCipherKeyPair pair ? pair.Private : (AsymmetricKeyParameter)obj;
 	}
 
-	private static bool Verify(PasskeyAlgorithm alg, PublicKeyComponents pub, byte[] data, byte[] signature)
+	internal static bool Verify(PasskeyAlgorithm alg, PublicKeyComponents pub, byte[] data, byte[] signature)
 	{
 		ISigner verifier;
 		ICipherParameters key;

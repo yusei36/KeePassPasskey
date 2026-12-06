@@ -225,6 +225,7 @@ internal sealed class RequestHandler
 			Origin = string.IsNullOrEmpty(req.RpId) ? "" : "https://" + req.RpId,
 			BackupEligible = backupEligible,
 			BackupState = backupState,
+			PrfSecret = settings.CreatePrfSecret ? PrfSecret.Generate() : null,
 		};
 
 		bool saved = req.TargetEntry != null
@@ -239,6 +240,7 @@ internal sealed class RequestHandler
 			CoseKey = Base64Url.Encode(coseKeyBytes),
 			BackupEligible = backupEligible,
 			BackupState = backupState,
+			PrfEnabled = credential.PrfSecret != null,
 		};
 	}
 
@@ -263,8 +265,11 @@ internal sealed class RequestHandler
 		if (candidates.Count == 0)
 			return new GetAssertionResponse { ErrorCode = PipeErrorCode.NotFound, ErrorMessage = "No matching credential found for rpId: " + req.RpId };
 
-		var credential = candidates[0];
+		return BuildAssertionResponse(req, candidates[0]);
+	}
 
+	internal static GetAssertionResponse BuildAssertionResponse(GetAssertionRequest req, PasskeyCredential credential)
+	{
 		var authData = AuthenticatorData.BuildForAuthentication(req.RpId, 0, credential.BackupEligible, credential.BackupState);
 
 		var clientDataHashBytes = Convert.FromBase64String(req.ClientDataHash);
@@ -275,7 +280,7 @@ internal sealed class RequestHandler
 		// Sign with private key
 		var signature = PasskeyKeyHelper.Sign(credential.PrivateKey, dataToSign);
 
-		return new GetAssertionResponse
+		var response = new GetAssertionResponse
 		{
 			CredentialId = credential.CredentialId,
 			AuthenticatorData = Convert.ToBase64String(authData),
@@ -284,6 +289,37 @@ internal sealed class RequestHandler
 			UserName = credential.Username ?? "",
 			UserDisplayName = string.IsNullOrEmpty(credential.Title) ? (credential.Username ?? "") : credential.Title
 		};
+		AddPrfOutputs(req, credential, response);
+		return response;
+	}
+
+	// An evalByCredential entry for this passkey wins over eval, and an invalid one never falls back to it.
+	private static void AddPrfOutputs(GetAssertionRequest req, PasskeyCredential credential, GetAssertionResponse response)
+	{
+		PrfSaltsDto chosen = null;
+		if (req.PrfEvalByCredential != null && credential.CredentialId != null)
+			req.PrfEvalByCredential.TryGetValue(credential.CredentialId, out chosen);
+		chosen ??= req.PrfEval;
+		if (chosen == null) return;
+
+		var salts = chosen.ToSalts();
+		if (!salts.IsValid)
+		{
+			Log.Warn($"PRF eval for {req.RpId} is malformed, no PRF result");
+			return;
+		}
+		if (credential.PrfSecret == null || credential.PrfSecret.IsEmpty)
+		{
+			Log.Info($"PRF requested for {req.RpId}, passkey has no PRF secret");
+			return;
+		}
+		if (!PrfSecret.TryEvaluate(credential.PrfSecret, salts, out var output1, out var output2, out string error))
+		{
+			Log.Warn($"PRF secret of the passkey for {req.RpId} is invalid ({error}), no PRF result");
+			return;
+		}
+		response.PrfOutput1 = Base64Url.Encode(output1);
+		response.PrfOutput2 = output2 != null ? Base64Url.Encode(output2) : null;
 	}
 
 	private GetSettingsResponse HandleGetSettings(GetSettingsRequest req)
