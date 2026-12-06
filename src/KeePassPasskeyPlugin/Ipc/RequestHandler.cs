@@ -150,11 +150,11 @@ internal sealed class RequestHandler
 			var info = MakeDatabaseInfo(doc.Database);
 			if (databases.Any(d => d.Id == info.Id && d.Name == info.Name))
 			{
-				Log.Warn($"Database '{info.Name}' (UUID {info.Id}) is open more than once");
+				Log.Warn($"Database {LogRedaction.Text(info.Name)} (UUID {LogRedaction.Id(info.Id)}) is open more than once");
 				continue;
 			}
 			if (databases.Any(d => d.Id == info.Id))
-				Log.Warn($"Two open databases share root group UUID {info.Id}; disambiguating by name");
+				Log.Warn($"Two open databases share root group UUID {LogRedaction.Id(info.Id)}; disambiguating by name");
 			databases.Add(info);
 		}
 		if (databases.Count == 0 && _host.Database?.IsOpen == true)

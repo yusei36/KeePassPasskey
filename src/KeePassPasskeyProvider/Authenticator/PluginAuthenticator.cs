@@ -128,7 +128,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 					new RegistrationVerification((nint)pRequest, pRequest->transactionId, rpIdUtf8,
 						userNameStr, databases, candidates, enterpriseAttestation),
 					unlockedNow, cts.Token);
-				Log.Info($"UserVerification hr=0x{hrUv:X8} selectedDb={targetDatabase?.Id ?? "(none)"} targetEntry={targetEntry?.EntryUuid ?? "(none)"}");
+				Log.Info($"UserVerification hr=0x{hrUv:X8} selectedDb={LogRedaction.Id(targetDatabase?.Id)} targetEntry={LogRedaction.Id(targetEntry?.EntryUuid)}");
 				if (hrUv < 0) return hrUv;
 
 				var pubKeyCredParams = ExtractPubKeyCredParams(pDecoded->WebAuthNCredentialParameters);
@@ -248,7 +248,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 				// 4. User verification
 				var entry = LookupCredential(rpIdUtf8, allowList);
 				string uvUsername = entry?.UserName ?? string.Empty;
-				Log.Info($"Credential lookup userName={uvUsername} title={entry?.Title ?? "(none)"}");
+				Log.Info($"Credential lookup userName={LogRedaction.Text(uvUsername)} title={LogRedaction.Text(entry?.Title)}");
 
 				int hrUv = UserVerifierDispatcher.VerifyForSignIn(
 					new SignInVerification((nint)pRequest, pRequest->transactionId, rpIdUtf8, uvUsername,

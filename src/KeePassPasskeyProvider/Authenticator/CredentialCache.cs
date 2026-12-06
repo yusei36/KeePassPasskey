@@ -419,27 +419,8 @@ internal static unsafe class CredentialCache
 		&& a.UserId.AsSpan().SequenceEqual(b.UserId);
 
 	private static string Describe(ManagedCredentialDetails c) =>
-		$"credId={ShortId(c.CredentialId)} rpId={c.RpId} rpName={c.RpName} " +
-		$"userName={Pii(c.UserName)} displayName={Pii(c.UserDisplayName)} userId={ShortId(c.UserId)}";
-
-	// Length plus a prefix is enough to line two entries up.
-	private static string ShortId(byte[] bytes) => bytes.Length == 0
-		? "<empty>"
-		: $"[{bytes.Length}]{Convert.ToHexString(bytes, 0, Math.Min(4, bytes.Length))}";
-
-	// Debug: the value. Release: length plus a short hash, so shared logs carry no usernames but
-	// stay comparable.
-	private static string Pii(string value)
-	{
-		if (value.Length == 0) return "<empty>";
-#if DEBUG
-		return value;
-#else
-		byte[] hash = System.Security.Cryptography.SHA256.HashData(
-			System.Text.Encoding.UTF8.GetBytes(value));
-		return $"<len={value.Length},h={Convert.ToHexString(hash, 0, 2)}>";
-#endif
-	}
+		$"credId={LogRedaction.Id(c.CredentialId)} rpId={c.RpId} rpName={c.RpName} " +
+		$"userName={LogRedaction.Text(c.UserName)} displayName={LogRedaction.Text(c.UserDisplayName)} userId={LogRedaction.Id(c.UserId)}";
 
 	// Managed mirror of WebAuthnPluginCredentialDetails for diffing
 	private sealed record ManagedCredentialDetails(

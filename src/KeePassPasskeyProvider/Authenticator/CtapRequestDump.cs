@@ -11,7 +11,7 @@ namespace KeePassPasskeyProvider.Authenticator;
 
 /// <summary>
 /// Logs a decoded CTAP-CBOR request as one Debug-log line.
-/// Debug builds show full buffers and PII; Release redacts to lengths (see DumpBytes/DumpPii).
+/// Values go through <see cref="LogRedaction"/>: ids and personal data as the build allows, other buffers as their length.
 /// </summary>
 internal static unsafe class CtapRequestDump
 {
@@ -38,7 +38,7 @@ internal static unsafe class CtapRequestDump
 		if (p->pUserInformation != null)
 		{
 			var u = p->pUserInformation;
-			user = $"{{id={DumpBytes(u->pbId, u->cbId)},name={DumpPii(u->pwszName)},display={DumpPii(u->pwszDisplayName)}}}";
+			user = $"{{id={DumpId(u->pbId, u->cbId)},name={DumpPii(u->pwszName)},display={DumpPii(u->pwszDisplayName)}}}";
 		}
 
 		var algs = new List<int>();
@@ -67,7 +67,7 @@ internal static unsafe class CtapRequestDump
 		for (uint i = 0; i < p->CredentialList.cCredentials; i++)
 		{
 			var c = p->CredentialList.ppCredentials[i];
-			allow.Add(DumpBytes(c->pbId, c->cbId));
+			allow.Add(DumpId(c->pbId, c->cbId));
 		}
 
 		string opts = p->pAuthenticatorOptions == null ? "<null>"
@@ -85,26 +85,10 @@ internal static unsafe class CtapRequestDump
 			$" credLargeBlobOrigSize={p->dwCredLargeBlobOriginalSize} jsonExt={DumpBytes(p->pbJsonExt, p->cbJsonExt)}";
 	}
 
-	// Debug: full hex. Release: length only, so shared logs carry no raw crypto/extension bytes.
-	private static string DumpBytes(byte* pb, uint cb)
-	{
-		if (pb == null) return "<null>";
-#if DEBUG
-		return $"[{cb}]{Convert.ToHexString(new ReadOnlySpan<byte>(pb, (int)cb))}";
-#else
-		return $"[{cb}]";
-#endif
-	}
+	private static string DumpBytes(byte* pb, uint cb) => pb == null ? "<null>" : LogRedaction.Bytes((int)cb);
 
-	// Debug: the value. Release: length only, so usernames/emails never land in a shared log.
-	private static string DumpPii(char* s)
-	{
-		if (s == null) return "<null>";
-#if DEBUG
-		return new string(s);
-#else
-		int len = new string(s).Length;
-		return len == 0 ? "<empty>" : $"<redacted,len={len}>";
-#endif
-	}
+	private static string DumpId(byte* pb, uint cb) =>
+		pb == null ? "<null>" : LogRedaction.Id(new ReadOnlySpan<byte>(pb, (int)cb).ToArray());
+
+	private static string DumpPii(char* s) => s == null ? "<null>" : LogRedaction.Text(new string(s));
 }

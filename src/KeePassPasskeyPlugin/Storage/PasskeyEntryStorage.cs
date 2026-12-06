@@ -102,7 +102,7 @@ internal sealed class PasskeyEntryStorage
 
 		if (entry == null || db == null || !db.IsOpen)
 		{
-			Log.Warn($"Target entry {target.EntryUuid} not found for saving the passkey", nameof(AddPasskeyToExistingEntry));
+			Log.Warn($"Target entry {LogRedaction.Id(target.EntryUuid)} not found for saving the passkey", nameof(AddPasskeyToExistingEntry));
 			return false;
 		}
 
@@ -471,7 +471,7 @@ internal sealed class PasskeyEntryStorage
 		}
 		catch (Exception ex)
 		{
-			Log.Warn($"Couldn't parse entry UUID '{hex}': {ex.Message}", nameof(ParseEntryUuid));
+			Log.Warn($"Couldn't parse entry UUID {LogRedaction.Id(hex)}: {ex.Message}", nameof(ParseEntryUuid));
 			return null;
 		}
 	}
@@ -731,7 +731,7 @@ internal sealed class PasskeyEntryStorage
 
 		if (firstMatch != null) return firstMatch;
 
-		Log.Warn($"Target database {target.Id} not found, falling back to the active database", callerName);
+		Log.Warn($"Target database {LogRedaction.Id(target.Id)} not found, falling back to the active database", callerName);
 		return _host.Database;
 	}
 }

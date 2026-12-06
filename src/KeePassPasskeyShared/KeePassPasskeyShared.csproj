@@ -16,6 +16,10 @@
 		<PackageReference Include="PeterO.Cbor" Version="4.5.5" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="KeePassPasskeyPlugin.Tests" />
+	</ItemGroup>
+
 	<!-- UI strings of app and plugin: Localization\Strings.resx (English) plus Strings.<lang>.resx per
 	     language. Every language is embedded in this assembly instead of satellites, which the plugin's
 	     ILRepack merge would drop; EmbeddedResourceManager reads them. -->

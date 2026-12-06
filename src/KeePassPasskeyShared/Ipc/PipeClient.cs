@@ -77,12 +77,12 @@ public sealed class PipeClient
 
 				string requestJson = JsonConvert.SerializeObject(request);
 				byte[] requestBytes = Encoding.UTF8.GetBytes(requestJson);
-				_logger?.Invoke($">> {requestJson}");
+				_logger?.Invoke($">> {LogRedaction.Json(requestJson)}");
 				WriteMessage(pipe, requestBytes);
 
 				byte[] responseBytes = ReadMessage(pipe);
 				string responseJson = Encoding.UTF8.GetString(responseBytes);
-				_logger?.Invoke($"<< {responseJson}");
+				_logger?.Invoke($"<< {LogRedaction.Json(responseJson)}");
 				return JsonConvert.DeserializeObject<TResponse>(responseJson);
 			}
 		}

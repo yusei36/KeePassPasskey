@@ -38,7 +38,7 @@ internal sealed class WindowsHelloUserVerifier : IUserVerifier
 	{
 		var ptr = (WebAuthnPluginOperationRequest*)pRequest;
 		nint hwnd = ptr->hWnd != 0 ? ptr->hWnd : Win32Native.GetForegroundWindow();
-		Log.Info($"hWnd=0x{hwnd:X} username={username} displayHint={displayHint}");
+		Log.Info($"hWnd=0x{hwnd:X} username={LogRedaction.Text(username)} displayHint={LogRedaction.Text(displayHint)}");
 
 		byte[]? uvKey = SignatureVerifier.GetUserVerificationPublicKey();
 		if (uvKey == null)
