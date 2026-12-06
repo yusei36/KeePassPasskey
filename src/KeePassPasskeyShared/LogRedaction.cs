@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -54,6 +55,7 @@ public static class LogRedaction
 	internal static string Text(string value, bool full) =>
 		value == null ? "<null>" : value.Length == 0 ? "<empty>" : full ? value : $"<redacted,len={value.Length}>";
 
+#pragma warning disable CA1850 // SHA256.HashData is net5+; this project also targets net48.
 	internal static string Id(string value, bool full)
 	{
 		if (value == null) return "<null>";
@@ -61,8 +63,9 @@ public static class LogRedaction
 		if (full) return value;
 		using var sha = SHA256.Create();
 		byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(value));
-		return "#" + string.Concat(hash.Take(4).Select(b => b.ToString("x2")));
+		return "#" + string.Concat(hash.Take(4).Select(b => b.ToString("x2", CultureInfo.InvariantCulture)));
 	}
+#pragma warning restore CA1850
 
 	internal static string Json(string json, bool full)
 	{
