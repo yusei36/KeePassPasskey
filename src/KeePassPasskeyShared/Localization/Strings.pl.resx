@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Brak połączenia</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>Rozszerzenie PRF</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Wymaga aktualizacji systemu Windows (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Obsługiwane</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Otwórz Ustawienia systemu Windows, aby włączyć lub wyłączyć dostawcę kluczy dostępu</value>
   </data>
@@ -498,6 +507,12 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Sprawdzaj dostępność aktualizacji wtyczki</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Gdy opcja jest włączona, każdy nowy klucz dostępu otrzymuje sekret dla rozszerzenia PRF, za pomocą którego witryny wyprowadzają klucz szyfrowania, na przykład aby odblokować sejf. System Windows nie informuje aplikacji, czy witryna zażądała tego rozszerzenia. Gdy opcja jest wyłączona, nowe klucze dostępu nie otrzymują sekretu. Klucze dostępu, które już mają sekret, zachowują go.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>Sekret PRF dla nowych kluczy dostępu</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Jak często aplikacja sprawdza stan dostawcy</value>
   </data>
@@ -932,8 +947,14 @@ Czy spróbować ponownie?</value>
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Żaden z algorytmów podpisu akceptowanych przez tę witrynę nie jest włączony w ustawieniach.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>Witryna {0} zażądała rozszerzenia PRF, które wymaga aktualizacji systemu Windows z października 2026 r. (KB5127648) lub nowszej. Logowanie działa, ale bez PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Nie można utworzyć klucza dostępu</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF wymaga aktualizacji systemu Windows</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>Nie można się zalogować</value>

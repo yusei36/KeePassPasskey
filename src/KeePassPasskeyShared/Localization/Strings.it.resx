@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Non connesso</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>Estensione PRF</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Richiede un aggiornamento di Windows (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Supportata</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Apri le Impostazioni di Windows per attivare o disattivare il provider di passkey</value>
   </data>
@@ -498,6 +507,12 @@ Gruppo selezionato: il gruppo selezionato in KeePass al momento della creazione 
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Controlla gli aggiornamenti del plugin</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Se l'opzione è attivata, ogni nuova passkey riceve un segreto per l'estensione PRF, che i siti web usano per derivare una chiave di crittografia, ad esempio per sbloccare una cassaforte. Windows non comunica all'app se un sito web ha richiesto questa estensione. Se è disattivata, le nuove passkey non ne ricevono. Le passkey che ne hanno già uno lo mantengono.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>Segreto PRF per le nuove passkey</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Ogni quanto l'app controlla lo stato del provider</value>
   </data>
@@ -932,8 +947,14 @@ Vuoi riprovare?</value>
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Nessuno degli algoritmi di firma accettati da questo sito web è attivato nelle impostazioni.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} ha richiesto l'estensione PRF, che necessita dell'aggiornamento di Windows di ottobre 2026 (KB5127648) o successivo. L'accesso funziona, ma senza PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Creazione della passkey non riuscita</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF richiede un aggiornamento di Windows</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>Accesso non riuscito</value>

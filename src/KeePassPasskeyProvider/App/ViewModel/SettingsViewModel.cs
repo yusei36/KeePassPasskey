@@ -48,6 +48,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 	[ObservableProperty] public partial double StatusRefreshIntervalSeconds { get; set; }
 	[ObservableProperty] public partial bool NewPasskeyBackupEligible { get; set; }
 	[ObservableProperty] public partial bool NewPasskeyBackupState { get; set; }
+	[ObservableProperty] public partial bool CreatePrfSecret { get; set; }
 	public bool IsSaveToExistingEntryAvailable => RegistrationVerification.HasFlag(UserVerificationMode.Notification);
 
 	// One toggle per flag, with the enum staying the stored value.
@@ -347,6 +348,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 		StatusRefreshIntervalMilliseconds = (int)StatusRefreshIntervalSeconds * 1000,
 		NewPasskeyBackupEligible = NewPasskeyBackupEligible,
 		NewPasskeyBackupState = NewPasskeyBackupState && NewPasskeyBackupEligible, // BS implies BE
+		CreatePrfSecret = CreatePrfSecret,
 	});
 
 	public static PasskeyEntryGroupMode[] GroupModes { get; } = Enum.GetValues<PasskeyEntryGroupMode>();
@@ -536,6 +538,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 		StatusRefreshIntervalSeconds = c.StatusRefreshIntervalMilliseconds / 1000;
 		NewPasskeyBackupEligible = c.NewPasskeyBackupEligible;
 		NewPasskeyBackupState = c.NewPasskeyBackupState && c.NewPasskeyBackupEligible;
+		CreatePrfSecret = c.CreatePrfSecret;
 		_isLoading = false;
 		CheckForUnsavedChanges();
 	}

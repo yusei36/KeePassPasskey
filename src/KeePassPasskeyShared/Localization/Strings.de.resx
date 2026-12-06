@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Nicht verbunden</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>PRF-Erweiterung</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Windows-Update erforderlich (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Unterstützt</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Windows Einstellungen öffnen, um den Passkey Provider ein- oder auszuschalten</value>
   </data>
@@ -495,6 +504,12 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Nach Plugin Updates suchen</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Eingeschaltet erhält jeder neue Passkey ein Geheimnis für die PRF-Erweiterung, mit der Websites einen Verschlüsselungsschlüssel ableiten, zum Beispiel um einen Tresor zu entsperren. Windows teilt der App nicht mit, ob eine Website danach gefragt hat. Ausgeschaltet erhalten neue Passkeys keines. Passkeys, die bereits eines haben, behalten es.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>PRF-Geheimnis für neue Passkeys</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Wie oft die App den Status des Providers abfragt</value>
   </data>
@@ -929,8 +944,14 @@ Erneut versuchen?</value>
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Keiner der Signaturalgorithmen, die diese Website akzeptiert, ist in den Einstellungen eingeschaltet.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} hat die PRF-Erweiterung angefordert, die das Windows-Update von Oktober 2026 (KB5127648) oder neuer erfordert. Die Anmeldung funktioniert, aber ohne PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Erstellen des Passkeys fehlgeschlagen</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF erfordert ein Windows-Update</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>Anmeldung fehlgeschlagen</value>

@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>未接続</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>PRF 拡張機能</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Windows の更新が必要 (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>サポートされています</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Windows の設定を開いて、パスキー プロバイダーのオン/オフを切り替える</value>
   </data>
@@ -498,6 +507,12 @@
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>プラグインの更新を確認する</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>オンの場合、新しいパスキーごとに PRF 拡張機能用のシークレットが付与されます。PRF 拡張機能は、Web サイトが暗号化キーを導出するために使用するもので、たとえば保管庫のロック解除に使われます。Web サイトがこの拡張機能を要求したかどうかは、Windows からアプリに通知されません。オフの場合、新しいパスキーにはシークレットが付与されません。既にシークレットがあるパスキーは、そのシークレットを保持します。</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>新しいパスキーの PRF シークレット</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>アプリがプロバイダーの状態を確認する頻度</value>
   </data>
@@ -932,8 +947,14 @@
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>この Web サイトが受け付ける署名アルゴリズムは、いずれも設定でオンになっていません。</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} が PRF 拡張機能を要求しましたが、これには 2026 年 10 月の Windows 更新プログラム (KB5127648) 以降が必要です。サインインはできますが、PRF は使用できません。</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>パスキーを作成できませんでした</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF には Windows の更新が必要です</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>サインインできませんでした</value>

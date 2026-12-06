@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Não conectado</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>Extensão PRF</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Requer uma atualização do Windows (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Compatível</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Abrir as Configurações do Windows para ativar ou desativar o provedor de chaves de acesso</value>
   </data>
@@ -498,6 +507,12 @@ Grupo selecionado: o grupo selecionado no KeePass ao criar a chave de acesso.</v
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Verificar atualizações do plug-in</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Se a opção estiver ativada, cada nova chave de acesso recebe um segredo para a extensão PRF, que os sites usam para derivar uma chave de criptografia, por exemplo, para desbloquear um cofre. O Windows não informa ao aplicativo se um site solicitou essa extensão. Se estiver desativada, as novas chaves de acesso não recebem nenhum segredo. As chaves de acesso que já têm um o mantêm.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>Segredo PRF para novas chaves de acesso</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Com que frequência o aplicativo verifica o status do provedor</value>
   </data>
@@ -932,8 +947,14 @@ Deseja tentar novamente?</value>
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Nenhum dos algoritmos de assinatura que este site aceita está ativado nas configurações.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} solicitou a extensão PRF, que requer a atualização do Windows de outubro de 2026 (KB5127648) ou posterior. O login funciona, mas sem PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Falha ao criar a chave de acesso</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF requer uma atualização do Windows</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>Falha no login</value>

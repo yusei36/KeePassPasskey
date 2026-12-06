@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Не подключен</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>Расширение PRF</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Требуется обновление Windows (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Поддерживается</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Открыть Параметры Windows, чтобы включить или отключить поставщика ключей доступа</value>
   </data>
@@ -498,6 +507,12 @@
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Проверять наличие обновлений плагина</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Если параметр включен, каждый новый ключ доступа получает секрет для расширения PRF, с помощью которого сайты формируют ключ шифрования, например чтобы разблокировать хранилище. Windows не сообщает приложению, запрашивал ли сайт это расширение. Если параметр отключен, новые ключи доступа секрет не получают. Ключи доступа, у которых он уже есть, сохраняют его.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>Секрет PRF для новых ключей доступа</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Как часто приложение проверяет состояние поставщика</value>
   </data>
@@ -932,8 +947,14 @@
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Ни один из алгоритмов подписи, которые принимает этот сайт, не включен в настройках.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>Сайт {0} запросил расширение PRF, для которого требуется обновление Windows за октябрь 2026 г. (KB5127648) или более позднее. Вход выполняется, но без PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Не удалось создать ключ доступа</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>Для PRF требуется обновление Windows</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>Не удалось войти</value>

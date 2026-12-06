@@ -50,6 +50,16 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Not connected</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>PRF extension</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Needs a Windows update (webauthn.dll {0})</value>
+    <comment>{0} = file version of webauthn.dll, e.g. 10.0.26100.9818</comment>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Supported</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Open Windows Settings to turn the passkey provider on or off</value>
   </data>
@@ -508,6 +518,12 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
   </data>
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Check for plugin updates</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>When on, every new passkey gets a secret for the PRF extension, which websites use to derive an encryption key, for example to unlock a vault. Windows doesn't tell the app whether a website asked for it. When off, new passkeys get none. Passkeys that already have one keep it.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>PRF secret for new passkeys</value>
   </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>How often the app checks the provider status</value>
@@ -976,8 +992,16 @@ Try again?</value>
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>None of the signing algorithms this website accepts is turned on in the settings.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} asked for the PRF extension, which needs the October 2026 Windows update (KB5127648) or later. Signing in works, but without PRF.</value>
+    <comment>{0} = website (relying party id)</comment>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Passkey creation failed</value>
+    <comment>Notification title</comment>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF needs a Windows update</value>
     <comment>Notification title</comment>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">

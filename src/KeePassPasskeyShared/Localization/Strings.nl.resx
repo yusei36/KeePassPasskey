@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>Niet verbonden</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>PRF-extensie</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Windows-update vereist (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Ondersteund</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Windows-instellingen openen om de wachtwoordsleutelbeheerder in of uit te schakelen</value>
   </data>
@@ -498,6 +507,12 @@ Groep kiezen: selecteer de groep in KeePass bij het maken van de wachtwoordsleut
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Controleer op updates voor de plug-in</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Bij Aan krijgt elke nieuwe wachtwoordsleutel een geheim voor de PRF-extensie, waarmee websites een versleutelingssleutel afleiden, bijvoorbeeld om een kluis te ontgrendelen. Windows laat de app niet weten of een website erom heeft gevraagd. Bij Uit krijgen nieuwe wachtwoordsleutels er geen. Wachtwoordsleutels die er al een hebben, houden het.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>PRF-geheim voor nieuwe wachtwoordsleutels</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Hoe vaak de app de status van de wachtwoordsleutelbeheerder controleert</value>
   </data>
@@ -932,8 +947,14 @@ Wil je het opnieuw proberen?</value>
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Geen van de handtekeningalgoritmen die deze website accepteert, is ingeschakeld in de instellingen.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} heeft om de PRF-extensie gevraagd, waarvoor de Windows-update van oktober 2026 (KB5127648) of later nodig is. Aanmelden werkt, maar zonder PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>Maken van wachtwoordsleutel mislukt</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF vereist een Windows-update</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>Aanmelden mislukt</value>

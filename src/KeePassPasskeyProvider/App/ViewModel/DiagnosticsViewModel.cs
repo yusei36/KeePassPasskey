@@ -42,6 +42,10 @@ public sealed partial class DiagnosticsViewModel : ObservableObject, IDisposable
 	public static string ClientVersionShort => ShortenVersion(_appVersion);
 	public static string ClientVersionWithChannel => $"{ClientVersion} ({Authenticator.PluginConstants.ChannelDisplayName})";
 
+	public static string PrfStatus => Authenticator.PrfSupport.IsPlatformReady
+		? Strings.App_Diagnostics_Prf_Supported
+		: Localizer.Format(Strings.App_Diagnostics_Prf_NeedsUpdate, Authenticator.PrfSupport.WebAuthnVersion);
+
 	partial void OnServerVersionChanged(string? value)
 	{
 		OnPropertyChanged(nameof(ServerVersionShort));

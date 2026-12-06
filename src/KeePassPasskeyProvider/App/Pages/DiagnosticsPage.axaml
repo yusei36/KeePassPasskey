@@ -111,6 +111,23 @@
 																</Button>
 														</Grid>
 
+														<!-- PRF support row -->
+														<Grid ColumnDefinitions="180,*,28" ColumnSpacing="12" VerticalAlignment="Center">
+																<TextBlock Grid.Column="0"
+																					 Text="{x:Static loc:Strings.App_Diagnostics_Prf_Label}"
+																					 FontFamily="Consolas,Courier New,monospace"
+																					 FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap"
+																					 VerticalAlignment="Center" />
+																<Border Grid.Column="1"
+																				Background="{DynamicResource ControlFillColorSecondaryBrush}"
+																				BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+																				BorderThickness="1" CornerRadius="4" Padding="8 4">
+																		<SelectableTextBlock Text="{Binding PrfStatus}"
+																											 FontFamily="Consolas,Courier New,monospace"
+																											 FontSize="11.5" Opacity="0.7" TextWrapping="Wrap" />
+																</Border>
+														</Grid>
+
 														<!-- COM Server actions -->
 														<Grid ColumnDefinitions="180,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
 																<TextBlock Grid.Column="0"

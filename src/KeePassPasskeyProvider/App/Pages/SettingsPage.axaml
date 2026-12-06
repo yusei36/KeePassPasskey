@@ -422,6 +422,16 @@
 										</ui:FASettingsExpanderItem.Footer>
 								</ui:FASettingsExpanderItem>
 
+								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}" Content="{x:Static loc:Strings.App_Settings_PrfSecret_Header}"
+																				 Description="{x:Static loc:Strings.App_Settings_PrfSecret_Description}">
+										<ui:FASettingsExpanderItem.Footer>
+												<ToggleSwitch IsChecked="{Binding CreatePrfSecret}"
+																			OnContent="{x:Static loc:Strings.App_Settings_ToggleOn}"
+																			OffContent="{x:Static loc:Strings.App_Settings_ToggleOff}"
+																			Margin="0 0 4 0" />
+										</ui:FASettingsExpanderItem.Footer>
+								</ui:FASettingsExpanderItem>
+
 								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}">
 										<ui:FASettingsExpanderItem.Content>
 												<StackPanel Spacing="8" Margin="0 4">

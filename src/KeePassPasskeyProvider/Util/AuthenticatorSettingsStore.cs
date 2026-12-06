@@ -27,6 +27,9 @@ internal sealed class AuthenticatorSettingsStore
 	[JsonProperty("registeredDetailsFingerprint")]
 	public string? RegisteredDetailsFingerprint { get; set; }
 
+	[JsonProperty("prfNoticeShown")]
+	public bool PrfNoticeShown { get; set; }
+
 	/// <summary>Loads the store, applies a change and saves it, keeping the fields the change does not touch.</summary>
 	public static void Update(Action<AuthenticatorSettingsStore> change)
 	{

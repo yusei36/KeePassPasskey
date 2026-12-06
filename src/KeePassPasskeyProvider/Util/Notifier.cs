@@ -23,6 +23,13 @@ internal static class Notifier
 	public static void ShowVersionMismatch(string failureTitle, string? appVersion, string? pluginVersion) =>
 		ShowError(failureTitle, VersionMismatchBody(appVersion, pluginVersion));
 
+	public static void ShowPrfNeedsWindowsUpdate(string rpId)
+	{
+		if (AuthenticatorSettingsStore.Load().PrfNoticeShown) return;
+		AuthenticatorSettingsStore.Update(store => store.PrfNoticeShown = true);
+		ShowError(Strings.Notify_Title_PrfNeedsUpdate, Localizer.Format(Strings.Notify_Prf_NeedsUpdate_Message, rpId));
+	}
+
 	internal static string VersionMismatchBody(string? appVersion, string? pluginVersion)
 	{
 		string app = PipeConstants.StripBuildMetadata(appVersion ?? "");

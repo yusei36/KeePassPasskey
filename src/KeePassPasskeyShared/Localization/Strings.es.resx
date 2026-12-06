@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>No conectado</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>Extensión PRF</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>Requiere una actualización de Windows (webauthn.dll {0})</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>Compatible</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>Abrir Configuración de Windows para activar o desactivar el proveedor de claves de paso</value>
   </data>
@@ -498,6 +507,12 @@ Grupo seleccionado: el grupo seleccionado en KeePass al crear la clave de paso.<
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>Comprobar actualizaciones del complemento</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>Si está activado, cada clave de paso nueva recibe un secreto para la extensión PRF, que los sitios web usan para derivar una clave de cifrado, por ejemplo para desbloquear una bóveda. Windows no le indica a la aplicación si un sitio web solicitó esa extensión. Si está desactivado, las claves de paso nuevas no reciben ninguno. Las claves de paso que ya tienen uno lo conservan.</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>Secreto PRF para claves de paso nuevas</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>Con qué frecuencia comprueba la aplicación el estado del proveedor</value>
   </data>
@@ -932,8 +947,14 @@ La entrada en sí no se elimina. La clave de paso permanece en el historial de l
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>Ninguno de los algoritmos de firma que acepta este sitio web está activado en la configuración.</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0} solicitó la extensión PRF, que requiere la actualización de Windows de octubre de 2026 (KB5127648) o posterior. El inicio de sesión funciona, pero sin PRF.</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>No se pudo crear la clave de paso</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF requiere una actualización de Windows</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>No se pudo iniciar sesión</value>

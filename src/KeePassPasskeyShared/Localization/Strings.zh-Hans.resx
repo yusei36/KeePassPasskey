@@ -49,6 +49,15 @@
   <data name="App_Diagnostics_PluginNotConnected" xml:space="preserve">
     <value>未连接</value>
   </data>
+  <data name="App_Diagnostics_Prf_Label" xml:space="preserve">
+    <value>PRF扩展</value>
+  </data>
+  <data name="App_Diagnostics_Prf_NeedsUpdate" xml:space="preserve">
+    <value>需要更新Windows（webauthn.dll {0}）</value>
+  </data>
+  <data name="App_Diagnostics_Prf_Supported" xml:space="preserve">
+    <value>支持</value>
+  </data>
   <data name="App_Diagnostics_Registration_AdvancedOptionsTooltip" xml:space="preserve">
     <value>打开Windows设置，启用或禁用通行密钥提供程序</value>
   </data>
@@ -498,6 +507,12 @@
   <data name="App_Settings_PluginUpdates_Header" xml:space="preserve">
     <value>检查插件更新</value>
   </data>
+  <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
+    <value>开启时，每个新通行密钥都会获得一个用于PRF扩展的机密，网站可借助该扩展派生加密密钥，例如用于解锁密码库。Windows不会告知应用网站是否请求了该扩展。关闭时，新通行密钥不会获得机密。已有机密的通行密钥会保留其机密。</value>
+  </data>
+  <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
+    <value>新通行密钥的PRF机密</value>
+  </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>应用对提供程序状态的检测频率</value>
   </data>
@@ -932,8 +947,14 @@
   <data name="Notify_Error_UnsupportedAlgorithm" xml:space="preserve">
     <value>未在设置中启用此网站所需的签名算法。</value>
   </data>
+  <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
+    <value>{0}请求了PRF扩展，该扩展需要2026年10月的Windows更新（KB5127648）或更高版本。可以登入，但无法使用PRF。</value>
+  </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>通行密钥创建失败</value>
+  </data>
+  <data name="Notify_Title_PrfNeedsUpdate" xml:space="preserve">
+    <value>PRF需要更新Windows</value>
   </data>
   <data name="Notify_Title_SignInFailed" xml:space="preserve">
     <value>登入失败</value>
