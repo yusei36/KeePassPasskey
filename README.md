@@ -16,7 +16,7 @@ A KeePass plugin that turns KeePass into a native Windows 11 passkey provider. W
 **Passkey limitations:**
 
 - No enterprise attestation, see [limitations](docs/user-guide.md#limitations)
-- No PRF yet, planned ([issue #24](https://github.com/yusei36/KeePassPasskey/issues/24))
+- The PRF extension needs the October 2026 Windows update (KB5127648) or later, see [PRF extension](docs/user-guide.md#prf-extension)
 
 ## How it works
 
@@ -123,6 +123,7 @@ Passkeys are stored as standard KeePass entries using [KeePassXC's passkey field
 | `KPEX_PASSKEY_USER_HANDLE` | Base64url user handle |
 | `KPEX_PASSKEY_FLAG_BE` | Backup eligibility flag (`1`/`0`, default `1`) |
 | `KPEX_PASSKEY_FLAG_BS` | Backup state flag (`1`/`0`, default `1`) |
+| `KPEX_PASSKEY_PRF` | PRF secret: 32 random bytes, base64url without padding (optional) |
 
 Credentials created here can be read by KeePassXC and vice versa. Three algorithms are supported: **ES256** (EC P-256), **EdDSA** (Ed25519), and **RS256** (RSA-2048); which ones new passkeys may use, and in what order, is configurable (see the [user guide](docs/user-guide.md#signing-algorithms)). The algorithm is encoded in the PKCS#8 OID and requires no separate field, matching KeePassXC's storage format exactly.
 

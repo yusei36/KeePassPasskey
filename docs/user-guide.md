@@ -202,6 +202,7 @@ Each passkey entry contains these custom fields:
 | `KPEX_PASSKEY_USER_HANDLE` | User identifier from the website |
 | `KPEX_PASSKEY_FLAG_BE` | Backup eligibility flag (`1`/`0`, default `1`) |
 | `KPEX_PASSKEY_FLAG_BS` | Backup state flag (`1`/`0`, default `1`) |
+| `KPEX_PASSKEY_PRF` | PRF secret, see [PRF extension](#prf-extension) |
 
 Passkeys created by [KeePassXC](https://keepassxc.org/) are stored in the same format and are fully compatible.
 
@@ -293,6 +294,14 @@ These control the **backup flags** (`BE`/`BS`) written to newly created passkeys
 
 These are the defaults for *new* passkeys. Each passkey stores its own `KPEX_PASSKEY_FLAG_BE`/`KPEX_PASSKEY_FLAG_BS` values, which are replayed on every sign-in. To change the flags on an existing passkey, edit those fields directly in the entry's **Advanced** tab in KeePass (`1` = on, `0` = off).
 
+#### PRF secret
+
+| Setting | Description |
+|---|---|
+| PRF secret for new passkeys | When **On** (default), every new passkey gets a secret for the [PRF extension](#prf-extension). When **Off**, new passkeys get none and websites are told PRF isn't available. Passkeys that already have a secret keep it and keep answering PRF either way. |
+
+Windows doesn't tell KeePassPasskey whether a website asked for PRF when a passkey is created, so with this on, every new passkey gets a secret. Websites that don't use PRF ignore it.
+
 #### Signing algorithms
 
 A website lists the signing algorithms it accepts when you create a passkey. KeePassPasskey supports three: **ES256** (EC P-256), **EdDSA** (Ed25519) and **RS256** (RSA-2048). A new passkey only ever uses an algorithm the website asked for; these settings choose between them when it offers more than one.
@@ -318,7 +327,7 @@ The AAGUID is only sent when a passkey is **created**; it is never sent during s
 
 ## Diagnostics
 
-The **Diagnostics** page shows the app and plugin versions, the provider registration state, and a live view of both log files. You normally never need it; it is there for when something isn't working.
+The **Diagnostics** page shows the app and plugin versions, whether your Windows supports the [PRF extension](#prf-extension), the provider registration state, and a live view of both log files. You normally never need it; it is there for when something isn't working.
 
 ### Provider registration
 
@@ -342,7 +351,12 @@ If your passkeys aren't offered at sign-in, see [The website says there are no p
 
 **No attestation.** Some websites ask the authenticator for a certificate-signed proof (attestation) of which device created the passkey, so they can accept only approved hardware. KeePassPasskey creates every passkey without attestation, because it is software and has no manufacturer-signed key to prove anything with. Most websites don't ask for attestation, but the few that require it, usually workplace or government logins, will refuse the passkey. See [A website asks for enterprise attestation](troubleshooting-faq.md#a-website-asks-for-enterprise-attestation).
 
-**No PRF extension.** Some websites and apps use a passkey not only to sign in but also to derive an encryption key from it (the PRF extension), for example to unlock an encrypted vault without a password. KeePassPasskey doesn't support this yet; progress is tracked in [issue #24](https://github.com/yusei36/KeePassPasskey/issues/24). Signing in with the passkey still works; only the encryption feature is unavailable, so you need the website's other unlock method, such as a master password.
+<a id="prf-extension"></a>
+**PRF extension.** Some websites and apps use a passkey not only to sign in but also to derive an encryption key from it (the PRF extension), for example to unlock an encrypted vault without a password. KeePassPasskey supports it, with three conditions:
+
+- Windows passes the result back only with the **October 2026 Windows update (KB5127648)** or later. On an older build signing in works, but without PRF, and KeePassPasskey shows a notification once. The **PRF extension** row on the [Diagnostics](#diagnostics) page shows whether your Windows supports it.
+- Only passkeys created by this version or later, while **PRF secret for new passkeys** is on, have a PRF secret. For a passkey created earlier, create a new passkey on that website if you want to use PRF there.
+- The secret is the `KPEX_PASSKEY_PRF` field of the entry, in the same format KeePassDX uses, so a passkey gives the same result in both. Data a website encrypted with it can only be decrypted again with that exact secret: don't delete or edit the field, and keep backups of your database.
 
 ## FAQ & Troubleshooting
 
