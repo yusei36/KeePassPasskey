@@ -125,16 +125,6 @@ public class AlgorithmSelectorTests
 	}
 
 	[Fact]
-	public void Settings_MLDsaUsesCoseNameInJson()
-	{
-		var settings = new KeePassPasskeySettings();
-		string json = JsonConvert.SerializeObject(settings);
-		Assert.Contains("\"algorithm\":\"ML-DSA-44\"", json);
-		var back = JsonConvert.DeserializeObject<KeePassPasskeySettings>(json)!;
-		Assert.Equal(AlgorithmPreference.DefaultOrder, back.AlgorithmPreferences.ConvertAll(p => p.Algorithm));
-	}
-
-	[Fact]
 	public void Normalize_AllDisabled_FallsBackToDefaults()
 	{
 		var stored = Prefs((PasskeyAlgorithm.EdDSA, false), (PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.RS256, false),

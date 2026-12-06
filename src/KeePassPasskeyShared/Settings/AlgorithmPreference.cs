@@ -4,14 +4,13 @@ using System.Collections.Generic;
 using System.Linq;
 using KeePassPasskeyShared.Passkey;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 
 namespace KeePassPasskeyShared.Settings;
 
 public sealed class AlgorithmPreference
 {
 	[JsonProperty("algorithm")]
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(PasskeyAlgorithmJsonConverter))]
 	public PasskeyAlgorithm Algorithm { get; set; }
 
 	[JsonProperty("enabled")]
