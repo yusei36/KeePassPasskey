@@ -18,6 +18,7 @@ using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Generators;
 using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.Crypto.Prng;
 using Org.BouncyCastle.Crypto.Signers;
 using Org.BouncyCastle.Math;
 using Org.BouncyCastle.OpenSsl;
@@ -30,7 +31,9 @@ namespace KeePassPasskey.Passkey;
 
 internal static class PasskeyKeyHelper
 {
-	private static readonly SecureRandom Rng = new SecureRandom();
+	// Straight from the OS generator (RNGCryptoServiceProvider, safe to share between threads):
+	// new SecureRandom() would be a SHA-256 PRNG seeded once and kept in memory for the life of KeePass.
+	private static readonly SecureRandom Rng = new SecureRandom(new CryptoApiRandomGenerator());
 
 	// secp256r1 / prime256v1 OID - used to produce named-curve PKCS#8 matching Botan/KeePassXC
 	private static readonly DerObjectIdentifier P256Oid = new DerObjectIdentifier("1.2.840.10045.3.1.7");
