@@ -190,6 +190,11 @@ internal static class PasskeyKeyHelper
 				signer.BlockUpdate(dataToSign, 0, dataToSign.Length);
 				return signer.GenerateSignature();
 			}
+			case MLDsaPrivateKeyParameters mlKey:
+				// HashML-DSA: COSE has no identifier for it, and FIPS 204 advises against signing pure
+				// ML-DSA with a key meant for HashML-DSA.
+				throw new CryptographicException(
+					$"HashML-DSA keys ({mlKey.Parameters.Name}) cannot sign passkeys: COSE defines only pure ML-DSA");
 			default:
 				throw new CryptographicException($"Unsupported private key type: {key.GetType().Name}");
 		}

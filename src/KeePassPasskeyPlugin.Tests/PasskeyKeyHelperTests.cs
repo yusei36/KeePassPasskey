@@ -13,11 +13,13 @@ using Org.BouncyCastle.Asn1.Nist;
 using Org.BouncyCastle.Asn1.Pkcs;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
+using Org.BouncyCastle.Crypto.Generators;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto.Signers;
 using Org.BouncyCastle.Math;
 using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Pkcs;
+using Org.BouncyCastle.Security;
 using PeterO.Cbor;
 using Xunit;
 
@@ -143,6 +145,21 @@ public class PasskeyKeyHelperTests
 		var foreign = new ProtectedString(true, PasskeyKeyHelper.EncodePem(der, "PRIVATE KEY"));
 
 		Assert.True(Verify(alg, pub, Data, PasskeyKeyHelper.Sign(foreign, Data)));
+	}
+
+	// A HashML-DSA key (OID id-hash-ml-dsa-*-with-sha512) loads as an ML-DSA key with prehash
+	// parameters; it must be refused with a message that names it, not signed as pure ML-DSA.
+	[Fact]
+	public void Sign_HashMLDsaKey_ThrowsNamingHashMLDsa()
+	{
+		var gen = new MLDsaKeyPairGenerator();
+		gen.Init(new MLDsaKeyGenerationParameters(new SecureRandom(), MLDsaParameters.ml_dsa_65_with_sha512));
+		var key = (MLDsaPrivateKeyParameters)gen.GenerateKeyPair().Private;
+		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
+		var hashKey = new ProtectedString(true, PasskeyKeyHelper.EncodePem(der, "PRIVATE KEY"));
+
+		var ex = Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(hashKey, Data));
+		Assert.Contains("HashML-DSA", ex.Message);
 	}
 
 	[Fact]
