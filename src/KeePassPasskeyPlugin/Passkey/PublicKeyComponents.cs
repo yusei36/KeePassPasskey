@@ -14,4 +14,7 @@ internal sealed class PublicKeyComponents
 	// RS256 (RSA-2048)
 	internal byte[] N { get; set; }
 	internal byte[] E { get; set; }
+
+	// ML-DSA-44/65/87: the FIPS 204 encoded public key (1312/1952/2592 bytes)
+	internal byte[] MLDsaPublicKey { get; set; }
 }

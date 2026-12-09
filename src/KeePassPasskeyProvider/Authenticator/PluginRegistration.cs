@@ -3,6 +3,7 @@
 using KeePassPasskeyProvider.Authenticator.Native;
 using KeePassPasskeyProvider.Util;
 using KeePassPasskeyShared;
+using KeePassPasskeyShared.Settings;
 using PeterO.Cbor;
 
 namespace KeePassPasskeyProvider.Authenticator;
@@ -193,7 +194,8 @@ internal static unsafe class PluginRegistration
 	/// Builds the CTAP2 authenticatorGetInfo CBOR blob.
 	/// Format: {1: ["FIDO_2_0", "FIDO_2_1"], 2: ["prf", "hmac-secret"],
 	///          3: h'AAGUID', 4: {rk:true,up:true,uv:true},
-	///          9: ["internal"], 10: [{alg:-7,type:"public-key"},{alg:-8,...},{alg:-257,...}]}
+	///          9: ["internal"], 10: [{alg:-7,type:"public-key"},{alg:-8,...},{alg:-257,...},
+	///          {alg:-49,...},{alg:-50,...},{alg:-48,...}]}
 	/// Keys sorted per CTAP2 canonical ordering.
 	/// </summary>
 	private static byte[] BuildAuthenticatorInfoCbor(byte[]? aaguidBytes = null)
@@ -216,11 +218,11 @@ internal static unsafe class PluginRegistration
 		// 9: transports
 		info.Add(9, CBORObject.NewArray().Add("internal"));
 
-		// 10: algorithms - ES256, EdDSA, RS256
+		// 10: algorithms - every supported one, whatever the on/off switches say (those change without
+		// a re-registration), most preferred first as CTAP asks, so in the default settings order
 		var algorithms = CBORObject.NewArray();
-		algorithms.Add(CBORObject.NewMap().Add("alg", -7).Add("type", "public-key"));
-		algorithms.Add(CBORObject.NewMap().Add("alg", -8).Add("type", "public-key"));
-		algorithms.Add(CBORObject.NewMap().Add("alg", -257).Add("type", "public-key"));
+		foreach (var alg in AlgorithmPreference.DefaultOrder)
+			algorithms.Add(CBORObject.NewMap().Add("alg", (int)alg).Add("type", "public-key"));
 		info.Add(10, algorithms);
 
 		return info.EncodeToBytes(encodeOptions);
@@ -239,7 +241,7 @@ internal static unsafe class PluginRegistration
 			$"pluginRpId={PluginConstants.PluginRpId} " +
 			$"aaguid={aaguid}{(aaguid != AuthenticatorIdentity.DefaultAaguid ? $" (spoofed, default={AuthenticatorIdentity.DefaultAaguid})" : " (default)")} " +
 			$"versions=[FIDO_2_0,FIDO_2_1] extensions=[prf,hmac-secret] transports=[internal] " +
-			$"algorithms=[ES256(-7),EdDSA(-8),RS256(-257)] options={{rk,up,uv}} " +
+			$"algorithms=[{string.Join(",", AlgorithmPreference.DefaultOrder.Select(a => $"{a}({(int)a})"))}] options={{rk,up,uv}} " +
 			$"lightLogo={LogoResources.LightThemeSvg.Length}chars darkLogo={LogoResources.DarkThemeSvg.Length}chars");
 	}
 }
