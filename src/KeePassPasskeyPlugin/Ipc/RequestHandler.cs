@@ -10,6 +10,7 @@ using KeePass.Forms;
 using KeePass.Plugins;
 using KeePass.UI;
 using KeePassPasskey.Passkey;
+using KeePassPasskey.Passkey.Prf;
 using KeePassPasskey.Storage;
 using KeePassPasskey.UI;
 using KeePassPasskey.Update;
@@ -223,7 +224,7 @@ internal sealed class RequestHandler
 			Origin = string.IsNullOrEmpty(req.RpId) ? "" : "https://" + req.RpId,
 			BackupEligible = backupEligible,
 			BackupState = backupState,
-			PrfSecret = settings.CreatePrfSecret ? PrfSecret.Generate() : null,
+			PrfSecret = PrfEvaluator.NewSecret(settings),
 		};
 
 		bool saved = req.TargetEntry != null
@@ -287,37 +288,8 @@ internal sealed class RequestHandler
 			UserName = credential.Username ?? "",
 			UserDisplayName = string.IsNullOrEmpty(credential.Title) ? (credential.Username ?? "") : credential.Title
 		};
-		AddPrfOutputs(req, credential, response);
+		PrfEvaluator.AddPrfOutputs(req, credential, response);
 		return response;
-	}
-
-	// An evalByCredential entry for this passkey wins over eval, and an invalid one never falls back to it.
-	private static void AddPrfOutputs(GetAssertionRequest req, PasskeyCredential credential, GetAssertionResponse response)
-	{
-		PrfSaltsDto chosen = null;
-		if (req.PrfEvalByCredential != null && credential.CredentialId != null)
-			req.PrfEvalByCredential.TryGetValue(credential.CredentialId, out chosen);
-		chosen ??= req.PrfEval;
-		if (chosen == null) return;
-
-		var salts = chosen.ToSalts();
-		if (!salts.IsValid)
-		{
-			Log.Warn($"PRF eval for {req.RpId} is malformed, no PRF result");
-			return;
-		}
-		if (credential.PrfSecret == null || credential.PrfSecret.IsEmpty)
-		{
-			Log.Info($"PRF requested for {req.RpId}, passkey has no PRF secret");
-			return;
-		}
-		if (!PrfSecret.TryEvaluate(credential.PrfSecret, salts, out var output1, out var output2, out string error))
-		{
-			Log.Warn($"PRF secret of the passkey for {req.RpId} is invalid ({error}), no PRF result");
-			return;
-		}
-		response.PrfOutput1 = Base64Url.Encode(output1);
-		response.PrfOutput2 = output2 != null ? Base64Url.Encode(output2) : null;
 	}
 
 	private GetSettingsResponse HandleGetSettings(GetSettingsRequest req)

@@ -6,7 +6,7 @@ using KeePassLib.Security;
 using KeePassLib.Utility;
 using KeePassPasskeyShared.Passkey;
 
-namespace KeePassPasskey.Passkey;
+namespace KeePassPasskey.Passkey.Prf;
 
 // The per-passkey PRF secret (KPEX_PASSKEY_PRF): 32 random bytes, base64url without padding.
 // The plaintext only lives in arrays that are zeroed after use.

@@ -3,6 +3,7 @@
 using KeePassLib;
 using KeePassLib.Security;
 using KeePassPasskey.Passkey;
+using KeePassPasskey.Passkey.Prf;
 using KeePassPasskey.Storage;
 using KeePassPasskeyShared.Settings;
 using Newtonsoft.Json;

@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using KeePassLib.Security;
 using KeePassPasskey.Passkey;
+using KeePassPasskey.Passkey.Prf;
 using KeePassPasskeyShared;
 using Xunit;
 using static KeePassPasskeyPlugin.Tests.PrfExtensionTests;

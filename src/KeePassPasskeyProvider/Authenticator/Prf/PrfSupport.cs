@@ -3,7 +3,7 @@
 using System.Diagnostics;
 using KeePassPasskeyShared;
 
-namespace KeePassPasskeyProvider.Authenticator;
+namespace KeePassPasskeyProvider.Authenticator.Prf;
 
 /// <summary>
 /// Whether this Windows build passes PRF results back to the website. Older webauthn.dll builds

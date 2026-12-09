@@ -6,9 +6,9 @@ using System.Text;
 using KeePassPasskeyShared;
 using KeePassPasskeyProvider.Authenticator.Native;
 using KeePassPasskeyShared.Ipc;
-using KeePassPasskeyShared.Passkey;
 using KeePassPasskeyShared.Settings;
 using KeePassPasskeyProvider.Util;
+using KeePassPasskeyProvider.Authenticator.Prf;
 using KeePassPasskeyProvider.Authenticator.UserVerification;
 
 namespace KeePassPasskeyProvider.Authenticator;
@@ -172,13 +172,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 				Log.Info($"WebAuthNEncodeMakeCredentialResponse hr=0x{hrEnc:X8} cb={cbEncoded}");
 				if (hrEnc < 0) return hrEnc;
 
-				if (response.PrfEnabled == true)
-				{
-					if (PrfSupport.IsPlatformReady)
-						AppendPrfEnabled(ref cbEncoded, ref pbEncoded);
-					else
-						Log.Info($"PRF enabled signal not sent, platform not ready, webauthn.dll {PrfSupport.WebAuthnVersion}");
-				}
+				PrfBridge.AppendEnabledSignal(response, ref cbEncoded, ref pbEncoded);
 
 				pResponse->cbEncodedResponse = cbEncoded;
 				pResponse->pbEncodedResponse = pbEncoded; // ownership transferred to caller (platform frees)
@@ -250,9 +244,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 
 				var allowList = ExtractCredentialIds(pDecoded->CredentialList);
 
-				var prfEval = PrfExtension.ReadEval(CopyBytes(pDecoded->cbCborExtensionsMap, pDecoded->pbCborExtensionsMap), out string? prfError);
-				if (prfError != null)
-					Log.Warn($"PRF eval from {rpIdUtf8} is malformed ({prfError}), no PRF result");
+				var prfEval = PrfBridge.ReadEval(CopyBytes(pDecoded->cbCborExtensionsMap, pDecoded->pbCborExtensionsMap), rpIdUtf8);
 
 				// 3b. Check KeePass reachability before prompting for verification.
 				int hrReady = CheckKeePassReady(Strings.Notify_Title_SignInFailed, cts.Token, out bool unlockedNow);
@@ -277,9 +269,8 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 					RpId = rpIdUtf8,
 					ClientDataHash = clientDataHashB64,
 					AllowCredentials = allowList,
-					PrfEval = PrfSaltsDto.From(prfEval?.Default),
-					PrfEvalByCredential = prfEval?.ByCredential?.ToDictionary(e => e.Key, e => PrfSaltsDto.From(e.Value)),
 				};
+				PrfBridge.ApplyTo(request, prfEval);
 
 				// 6. Send to KeePass plugin
 				Log.Info("Sending pipe request");
@@ -298,9 +289,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 					return MapErrorCode(response.ErrorCode);
 				}
 
-				byte[]? prfOutput = BuildPrfOutput(response);
-				if (prfEval != null)
-					Log.Info($"PRF eval={prfEval.Default != null} byCredential={prfEval.ByCredential?.Count ?? 0} results={prfOutput != null}");
+				byte[]? prfOutput = PrfBridge.BuildAssertionOutput(response, prfEval);
 
 				// 7. Encode assertion response
 				int hrEnc = EncodeAssertion(
@@ -312,11 +301,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 				pResponse->cbEncodedResponse = cbEncoded;
 				pResponse->pbEncodedResponse = pbEncoded;
 
-				if (prfEval != null && !PrfSupport.IsPlatformReady)
-				{
-					Log.Warn($"PRF requested by {rpIdUtf8}, platform not ready, webauthn.dll {PrfSupport.WebAuthnVersion}");
-					Notifier.ShowPrfNeedsWindowsUpdate(rpIdUtf8);
-				}
+				PrfBridge.NotifyIfPlatformNotReady(prfEval, rpIdUtf8);
 
 				Log.Info("Succeeded");
 				return HResults.S_OK;
@@ -531,52 +516,8 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 		return credentials[0];
 	}
 
-	private static unsafe byte[] CopyBytes(uint cb, byte* pb)
+	internal static unsafe byte[] CopyBytes(uint cb, byte* pb)
 		=> cb > 0 && pb != null ? new ReadOnlySpan<byte>(pb, (int)cb).ToArray() : Array.Empty<byte>();
-
-	/// <summary>
-	/// Adds {"prf": {"enabled": true}} as key 6 of the encoded attestation, which the encoder cannot
-	/// produce. Windows passes it on only when the website asked for PRF. On any surprise the
-	/// response stays as encoded, so the create still succeeds, without PRF.
-	/// </summary>
-	private static unsafe void AppendPrfEnabled(ref uint cbEncoded, ref byte* pbEncoded)
-	{
-		var patched = PrfExtension.AppendUnsignedExtensionOutputs(CopyBytes(cbEncoded, pbEncoded), PrfExtension.BuildRegistrationOutput());
-		if (patched == null)
-		{
-			Log.Warn("PRF enabled signal not sent, unexpected attestation encoding");
-			return;
-		}
-
-		// The platform frees the response with CoTaskMemFree, so the replacement must come from the same allocator.
-		var buffer = (byte*)Marshal.AllocCoTaskMem(patched.Length);
-		Marshal.Copy(patched, 0, (nint)buffer, patched.Length);
-		Marshal.FreeCoTaskMem((nint)pbEncoded);
-		pbEncoded = buffer;
-		cbEncoded = (uint)patched.Length;
-		Log.Info("PRF enabled signal sent");
-	}
-
-	private static byte[]? BuildPrfOutput(GetAssertionResponse response)
-	{
-		if (string.IsNullOrEmpty(response.PrfOutput1)) return null;
-		try
-		{
-			var first = Base64Url.Decode(response.PrfOutput1);
-			var second = string.IsNullOrEmpty(response.PrfOutput2) ? null : Base64Url.Decode(response.PrfOutput2);
-			if (first.Length != PrfSalts.SaltLength || (second != null && second.Length != PrfSalts.SaltLength))
-			{
-				Log.Warn("PRF output from KeePass has the wrong length, no PRF result");
-				return null;
-			}
-			return PrfExtension.BuildAssertionOutput(first, second);
-		}
-		catch (FormatException)
-		{
-			Log.Warn("PRF output from KeePass is not base64url, no PRF result");
-			return null;
-		}
-	}
 
 	/// <summary>
 	/// Verifies the request signature by extracting fields from the request pointer.
