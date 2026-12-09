@@ -142,7 +142,7 @@ The AAGUID tells relying parties which authenticator created a passkey. KeePassP
 
 `9addb28c-b46f-4402-808f-019651441ff3`
 
-It is listed in the [FIDO Metadata Service](https://fidoalliance.org/metadata/), so websites that read it can show "KeePassPasskey" as the authenticator of your passkeys. The submitted metadata statement is in [docs/mds/metadata-statement.json](docs/mds/metadata-statement.json).
+It is listed in the [FIDO Metadata Service](https://fidoalliance.org/metadata/), so websites that read it can show "KeePassPasskey" as the authenticator of your passkeys. The metadata statement is in [docs/mds/metadata-statement.json](docs/mds/metadata-statement.json).
 
 ## Project structure
 

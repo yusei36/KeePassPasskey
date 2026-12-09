@@ -32,5 +32,50 @@
   "iconDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48dGl0bGU+S2VlUGFzc1Bhc3NrZXk8L3RpdGxlPjxwb2x5Z29uIHBvaW50cz0iMTI2LDY0IDk1LDEwIDMzLDEwIDIsNjQgMzMsMTE4IDk1LDExOCIgZmlsbD0iIzFhMDg0OCIgc3Ryb2tlPSIjMmUxMjgwIiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWdvbiBwb2ludHM9IjExNiw2NCA5MCwxOSAzOCwxOSAxMiw2NCAzOCwxMDkgOTAsMTA5IiBmaWxsPSIjMjAwZTVjIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiMyMDBlNWMiIHN0cm9rZT0iI2MwYjBmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iNCIgZmlsbD0iI2MwYjBmOCIvPjxyZWN0IHg9IjYyIiB5PSI1OSIgd2lkdGg9IjUiIGhlaWdodD0iMzQiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48cmVjdCB4PSI1MyIgeT0iNjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiNiMDQwZjgiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjgyIiByPSIzLjUiIGZpbGw9IiNiMDQwZjgiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjQ2IiByPSI0IiBmaWxsPSIjYjA0MGY4Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI5MiIgcj0iMyIgZmlsbD0iI2IwNDBmOCIvPjxsaW5lIHgxPSI1MyIgeTE9IjcwIiB4Mj0iNDIiIHkyPSI3MCIgc3Ryb2tlPSIjYjA0MGY4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjxsaW5lIHgxPSI1MyIgeTE9IjgyIiB4Mj0iNDAiIHkyPSI4MiIgc3Ryb2tlPSIjYjA0MGY4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjwvc3ZnPgo=",
   "providerLogoLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48dGl0bGU+S2VlUGFzc1Bhc3NrZXk8L3RpdGxlPjxwb2x5Z29uIHBvaW50cz0iMTI2LDY0IDk1LDEwIDMzLDEwIDIsNjQgMzMsMTE4IDk1LDExOCIgZmlsbD0iIzFhMDg0OCIgc3Ryb2tlPSIjMmUxMjgwIiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWdvbiBwb2ludHM9IjExNiw2NCA5MCwxOSAzOCwxOSAxMiw2NCAzOCwxMDkgOTAsMTA5IiBmaWxsPSIjMjAwZTVjIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiMyMDBlNWMiIHN0cm9rZT0iI2MwYjBmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iNCIgZmlsbD0iI2MwYjBmOCIvPjxyZWN0IHg9IjYyIiB5PSI1OSIgd2lkdGg9IjUiIGhlaWdodD0iMzQiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48cmVjdCB4PSI1MyIgeT0iNjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiNiMDQwZjgiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjgyIiByPSIzLjUiIGZpbGw9IiNiMDQwZjgiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjQ2IiByPSI0IiBmaWxsPSIjYjA0MGY4Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI5MiIgcj0iMyIgZmlsbD0iI2IwNDBmOCIvPjxsaW5lIHgxPSI1MyIgeTE9IjcwIiB4Mj0iNDIiIHkyPSI3MCIgc3Ryb2tlPSIjYjA0MGY4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjxsaW5lIHgxPSI1MyIgeTE9IjgyIiB4Mj0iNDAiIHkyPSI4MiIgc3Ryb2tlPSIjYjA0MGY4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjwvc3ZnPg==",
   "providerLogoDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMiIgYmFzZVByb2ZpbGU9InRpbnktcHMiIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48dGl0bGU+S2VlUGFzc1Bhc3NrZXk8L3RpdGxlPjxwb2x5Z29uIHBvaW50cz0iMTI2LDY0IDk1LDEwIDMzLDEwIDIsNjQgMzMsMTE4IDk1LDExOCIgZmlsbD0iIzFhMDg0OCIgc3Ryb2tlPSIjMmUxMjgwIiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWdvbiBwb2ludHM9IjExNiw2NCA5MCwxOSAzOCwxOSAxMiw2NCAzOCwxMDkgOTAsMTA5IiBmaWxsPSIjMjAwZTVjIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iMTUiIGZpbGw9IiMyMDBlNWMiIHN0cm9rZT0iI2MwYjBmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0NiIgcj0iNCIgZmlsbD0iI2MwYjBmOCIvPjxyZWN0IHg9IjYyIiB5PSI1OSIgd2lkdGg9IjUiIGhlaWdodD0iMzQiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48cmVjdCB4PSI1MyIgeT0iNjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNjMGIwZjgiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiNiMDQwZjgiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjgyIiByPSIzLjUiIGZpbGw9IiNiMDQwZjgiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjQ2IiByPSI0IiBmaWxsPSIjYjA0MGY4Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI5MiIgcj0iMyIgZmlsbD0iI2IwNDBmOCIvPjxsaW5lIHgxPSI1MyIgeTE9IjcwIiB4Mj0iNDIiIHkyPSI3MCIgc3Ryb2tlPSIjYjA0MGY4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjxsaW5lIHgxPSI1MyIgeTE9IjgyIiB4Mj0iNDAiIHkyPSI4MiIgc3Ryb2tlPSIjYjA0MGY4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjwvc3ZnPg==",
-  "multiDeviceCredentialSupport": "implicit"
+  "multiDeviceCredentialSupport": "implicit",
+  "authenticatorGetInfo": {
+    "versions": [
+      "FIDO_2_0",
+      "FIDO_2_1"
+    ],
+    "extensions": [
+      "prf",
+      "hmac-secret"
+    ],
+    "aaguid": "9addb28cb46f4402808f019651441ff3",
+    "options": {
+      "rk": true,
+      "up": true,
+      "uv": true
+    },
+    "transports": [
+      "internal"
+    ],
+    "algorithms": [
+      {
+        "type": "public-key",
+        "alg": -7
+      },
+      {
+        "type": "public-key",
+        "alg": -8
+      },
+      {
+        "type": "public-key",
+        "alg": -257
+      },
+      {
+        "type": "public-key",
+        "alg": -49
+      },
+      {
+        "type": "public-key",
+        "alg": -50
+      },
+      {
+        "type": "public-key",
+        "alg": -48
+      }
+    ]
+  }
 }
