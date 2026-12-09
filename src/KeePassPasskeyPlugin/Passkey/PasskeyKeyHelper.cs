@@ -18,6 +18,7 @@ using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Generators;
 using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.Crypto.Prng;
 using Org.BouncyCastle.Crypto.Signers;
 using Org.BouncyCastle.Math;
 using Org.BouncyCastle.OpenSsl;
@@ -30,7 +31,9 @@ namespace KeePassPasskey.Passkey;
 
 internal static class PasskeyKeyHelper
 {
-	private static readonly SecureRandom Rng = new SecureRandom();
+	// Straight from the OS generator (RNGCryptoServiceProvider, safe to share between threads):
+	// new SecureRandom() would be a SHA-256 PRNG seeded once and kept in memory for the life of KeePass.
+	private static readonly SecureRandom Rng = new SecureRandom(new CryptoApiRandomGenerator());
 
 	// secp256r1 / prime256v1 OID - used to produce named-curve PKCS#8 matching Botan/KeePassXC
 	private static readonly DerObjectIdentifier P256Oid = new DerObjectIdentifier("1.2.840.10045.3.1.7");
@@ -84,12 +87,32 @@ internal static class PasskeyKeyHelper
 				};
 				break;
 			}
+			case PasskeyAlgorithm.MLDSA44:
+			case PasskeyAlgorithm.MLDSA65:
+			case PasskeyAlgorithm.MLDSA87:
+			{
+				var gen = new MLDsaKeyPairGenerator();
+				gen.Init(new MLDsaKeyGenerationParameters(Rng, MLDsaParametersFor(alg)));
+				keyPair = gen.GenerateKeyPair();
+				var mlPub = (MLDsaPublicKeyParameters)keyPair.Public;
+				pub = new PublicKeyComponents { MLDsaPublicKey = mlPub.GetEncoded() };
+				break;
+			}
 			default:
 				throw new ArgumentOutOfRangeException(nameof(alg), alg, null);
 		}
 
 		return (ExportPrivateKey(keyPair.Private), pub);
 	}
+
+	// The pure parameter sets: COSE defines no identifiers for HashML-DSA.
+	private static MLDsaParameters MLDsaParametersFor(PasskeyAlgorithm alg) => alg switch
+	{
+		PasskeyAlgorithm.MLDSA44 => MLDsaParameters.ml_dsa_44,
+		PasskeyAlgorithm.MLDSA65 => MLDsaParameters.ml_dsa_65,
+		PasskeyAlgorithm.MLDSA87 => MLDsaParameters.ml_dsa_87,
+		_ => throw new ArgumentOutOfRangeException(nameof(alg), alg, null),
+	};
 
 	internal static byte[] BuildCoseKey(PasskeyAlgorithm alg, PublicKeyComponents pub)
 	{
@@ -116,6 +139,13 @@ internal static class PasskeyKeyHelper
 				map.Add(3, -257);   // alg: RS256
 				map.Add(-1, pub.N); // modulus
 				map.Add(-2, pub.E); // exponent
+				break;
+			case PasskeyAlgorithm.MLDSA44:
+			case PasskeyAlgorithm.MLDSA65:
+			case PasskeyAlgorithm.MLDSA87:
+				map.Add(1, 7);                      // kty: AKP
+				map.Add(3, (int)alg);               // alg: ML-DSA-44/65/87 (-48/-49/-50)
+				map.Add(-1, pub.MLDsaPublicKey);    // pub: encoded public key
 				break;
 			default:
 				throw new ArgumentOutOfRangeException(nameof(alg), alg, null);
@@ -154,6 +184,20 @@ internal static class PasskeyKeyHelper
 				signer.BlockUpdate(dataToSign, 0, dataToSign.Length);
 				return signer.GenerateSignature();
 			}
+			case MLDsaPrivateKeyParameters mlKey when !mlKey.Parameters.IsPreHash:
+			{
+				// Pure ML-DSA with an empty context, as COSE requires; hedged (fresh randomness),
+				// the FIPS 204 default.
+				var signer = new MLDsaSigner(mlKey.Parameters, false);
+				signer.Init(true, new ParametersWithRandom(mlKey, Rng));
+				signer.BlockUpdate(dataToSign, 0, dataToSign.Length);
+				return signer.GenerateSignature();
+			}
+			case MLDsaPrivateKeyParameters mlKey:
+				// HashML-DSA: COSE has no identifier for it, and FIPS 204 advises against signing pure
+				// ML-DSA with a key meant for HashML-DSA.
+				throw new CryptographicException(
+					$"HashML-DSA keys ({mlKey.Parameters.Name}) cannot sign passkeys: COSE defines only pure ML-DSA");
 			default:
 				throw new CryptographicException($"Unsupported private key type: {key.GetType().Name}");
 		}
@@ -273,6 +317,13 @@ internal static class PasskeyKeyHelper
 				null);                                  // no [0] - curve OID is in AlgorithmIdentifier
 			var algId = new AlgorithmIdentifier(X9ObjectIdentifiers.IdECPublicKey, P256Oid);
 			return new PrivateKeyInfo(algId, ecStruct.ToAsn1Object());
+		}
+		if (privateKey is MLDsaPrivateKeyParameters mlKey)
+		{
+			// RFC 9881 seed-only form ([0] 32-byte seed), the form that RFC recommends. Loading
+			// accepts the expanded and both-forms encodings too.
+			var seedOnly = mlKey.WithPreferredFormat(MLDsaPrivateKeyParameters.Format.SeedOnly);
+			return PrivateKeyInfoFactory.CreatePrivateKeyInfo(seedOnly);
 		}
 		return PrivateKeyInfoFactory.CreatePrivateKeyInfo(privateKey);
 	}
