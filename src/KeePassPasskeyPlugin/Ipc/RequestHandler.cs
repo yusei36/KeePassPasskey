@@ -200,9 +200,7 @@ internal sealed class RequestHandler
 		if (chosenAlg == null)
 			return new MakeCredentialResponse { ErrorCode = PipeErrorCode.UnsupportedAlgorithm, ErrorMessage = "No enabled algorithm in pubKeyCredParams" };
 
-		// Generate key pair and COSE key
-		var (privateKey, pubComponents) = PasskeyKeyHelper.GenerateKeyPair(chosenAlg.Value);
-		var coseKeyBytes = PasskeyKeyHelper.BuildCoseKey(chosenAlg.Value, pubComponents);
+		var (privateKey, coseKeyBytes) = PasskeyKeyHelper.GenerateKeyPair(chosenAlg.Value);
 
 		// Generate 32-byte random credential ID
 		var credentialIdBytes = new byte[32];

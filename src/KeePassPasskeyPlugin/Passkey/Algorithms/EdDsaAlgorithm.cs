@@ -32,9 +32,6 @@ internal sealed class EdDsaAlgorithm : SigningAlgorithm
 		map.Add(-2, ((Ed25519PublicKeyParameters)publicKey).GetEncoded());
 	}
 
-	internal override PublicKeyComponents Describe(AsymmetricKeyParameter publicKey)
-		=> new() { PublicKey = publicKey, EdPublicKey = ((Ed25519PublicKeyParameters)publicKey).GetEncoded() };
-
 	// PrivateKeyInfoFactory writes PKCS#8 v1 with the [1] public key; KeePassXC/Botan only accept v0 without it.
 	internal override PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey)
 		=> new PrivateKeyInfo(

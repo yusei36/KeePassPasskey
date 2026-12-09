@@ -52,17 +52,6 @@ internal sealed class EcdsaAlgorithm : SigningAlgorithm
 		map.Add(-3, BigIntegers.AsUnsignedByteArray(_coordinateLength, q.AffineYCoord.ToBigInteger()));
 	}
 
-	internal override PublicKeyComponents Describe(AsymmetricKeyParameter publicKey)
-	{
-		var q = ((ECPublicKeyParameters)publicKey).Q.Normalize();
-		return new PublicKeyComponents
-		{
-			PublicKey = publicKey,
-			X = BigIntegers.AsUnsignedByteArray(_coordinateLength, q.AffineXCoord.ToBigInteger()),
-			Y = BigIntegers.AsUnsignedByteArray(_coordinateLength, q.AffineYCoord.ToBigInteger()),
-		};
-	}
-
 	internal override PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey)
 	{
 		var ecKey = (ECPrivateKeyParameters)privateKey;

@@ -14,15 +14,13 @@ internal static class PasskeyKeyHelper
 	// new SecureRandom() would be a SHA-256 PRNG seeded once and kept in memory for the life of KeePass.
 	private static readonly SecureRandom Rng = new SecureRandom(new CryptoApiRandomGenerator());
 
-	internal static (ProtectedString privateKey, PublicKeyComponents pub) GenerateKeyPair(PasskeyAlgorithm alg)
+	// The private key as PKCS#8 PEM for the entry, and the public key as the COSE key for the website.
+	internal static (ProtectedString privateKey, byte[] coseKey) GenerateKeyPair(PasskeyAlgorithm alg)
 	{
 		var algorithm = SigningAlgorithms.Get(alg);
 		var keyPair = algorithm.GenerateKeyPair(Rng);
-		return (PrivateKeyPem.Export(algorithm.ToPrivateKeyInfo(keyPair.Private)), algorithm.Describe(keyPair.Public));
+		return (PrivateKeyPem.Export(algorithm.ToPrivateKeyInfo(keyPair.Private)), algorithm.BuildCoseKey(keyPair.Public));
 	}
-
-	internal static byte[] BuildCoseKey(PasskeyAlgorithm alg, PublicKeyComponents pub)
-		=> SigningAlgorithms.Get(alg).BuildCoseKey(pub.PublicKey);
 
 	internal static byte[] Sign(ProtectedString privateKey, byte[] dataToSign)
 	{

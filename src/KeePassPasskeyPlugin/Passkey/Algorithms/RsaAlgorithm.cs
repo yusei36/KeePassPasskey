@@ -37,17 +37,6 @@ internal sealed class RsaAlgorithm : SigningAlgorithm
 		map.Add(-2, rsaKey.Exponent.ToByteArrayUnsigned()); // e
 	}
 
-	internal override PublicKeyComponents Describe(AsymmetricKeyParameter publicKey)
-	{
-		var rsaKey = (RsaKeyParameters)publicKey;
-		return new PublicKeyComponents
-		{
-			PublicKey = publicKey,
-			N = rsaKey.Modulus.ToByteArrayUnsigned(),
-			E = rsaKey.Exponent.ToByteArrayUnsigned(),
-		};
-	}
-
 	internal override PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey)
 	{
 		var rsaKey = (RsaPrivateCrtKeyParameters)privateKey;

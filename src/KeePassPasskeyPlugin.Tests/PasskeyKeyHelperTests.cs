@@ -57,11 +57,11 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(Algorithms))]
 	public void GenerateKeyPair_SignatureVerifiesWithPublicKey(PasskeyAlgorithm alg)
 	{
-		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
 
 		byte[] signature = PasskeyKeyHelper.Sign(privateKey, Data);
 
-		Assert.True(Verify(alg, pub, Data, signature));
+		Assert.True(Verify(alg, coseKey, Data, signature));
 	}
 
 	[Theory]
@@ -82,25 +82,58 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(Algorithms))]
 	public void Sign_LfLineEndingsWithoutTrailingNewline_LoadsSameKey(PasskeyAlgorithm alg)
 	{
-		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
 		var relaxed = new ProtectedString(true, privateKey.ReadString().Replace("\r\n", "\n").TrimEnd());
 
-		Assert.True(Verify(alg, pub, Data, PasskeyKeyHelper.Sign(relaxed, Data)));
+		Assert.True(Verify(alg, coseKey, Data, PasskeyKeyHelper.Sign(relaxed, Data)));
 	}
 
 	[Theory]
 	[MemberData(nameof(MLDsaAlgorithms))]
-	public void BuildCoseKey_MLDsa_IsAkpKeyWithPublicKeyOnly(PasskeyAlgorithm alg)
+	public void GenerateKeyPair_MLDsa_ReturnsAkpCoseKeyWithPublicKeyOnly(PasskeyAlgorithm alg)
 	{
-		var (_, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (_, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
 
-		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.BuildCoseKey(alg, pub));
+		var map = CBORObject.DecodeFromBytes(coseKey);
 
 		Assert.Equal(3, map.Count);
 		Assert.Equal(7, map[CBORObject.FromObject(1)].AsInt32());          // kty: AKP
 		Assert.Equal((int)alg, map[CBORObject.FromObject(3)].AsInt32());
-		Assert.Equal(pub.MLDsaPublicKey, map[CBORObject.FromObject(-1)].GetByteString());
-		Assert.Equal(MLDsaPublicKeyLength(alg), pub.MLDsaPublicKey.Length);
+		Assert.Equal(MLDsaPublicKeyLength(alg), map[CBORObject.FromObject(-1)].GetByteString().Length);
+	}
+
+	[Fact]
+	public void GenerateKeyPair_ES256_ReturnsEc2CoseKey()
+	{
+		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.ES256).coseKey);
+
+		Assert.Equal(5, map.Count);
+		Assert.Equal(2, map[CBORObject.FromObject(1)].AsInt32());   // kty: EC2
+		Assert.Equal(1, map[CBORObject.FromObject(-1)].AsInt32());  // crv: P-256
+		Assert.Equal(32, map[CBORObject.FromObject(-2)].GetByteString().Length);
+		Assert.Equal(32, map[CBORObject.FromObject(-3)].GetByteString().Length);
+	}
+
+	[Fact]
+	public void GenerateKeyPair_EdDSA_ReturnsOkpCoseKey()
+	{
+		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.EdDSA).coseKey);
+
+		Assert.Equal(4, map.Count);
+		Assert.Equal(1, map[CBORObject.FromObject(1)].AsInt32());   // kty: OKP
+		Assert.Equal(6, map[CBORObject.FromObject(-1)].AsInt32());  // crv: Ed25519
+		Assert.Equal(32, map[CBORObject.FromObject(-2)].GetByteString().Length);
+	}
+
+	[Fact]
+	public void GenerateKeyPair_RS256_ReturnsRsaCoseKey()
+	{
+		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.RS256).coseKey);
+
+		Assert.Equal(4, map.Count);
+		Assert.Equal(3, map[CBORObject.FromObject(1)].AsInt32());   // kty: RSA
+		Assert.Equal(256, map[CBORObject.FromObject(-1)].GetByteString().Length);
+		Assert.Equal(new byte[] { 1, 0, 1 }, map[CBORObject.FromObject(-2)].GetByteString());
 	}
 
 	// RFC 9881 seed-only: SEQUENCE { 0, AlgorithmIdentifier { OID }, OCTET STRING { [0] 32-byte seed } }.
@@ -122,14 +155,14 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(MLDsaAlgorithms))]
 	public void Sign_MLDsa_IsHedged(PasskeyAlgorithm alg)
 	{
-		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
 
 		byte[] first = PasskeyKeyHelper.Sign(privateKey, Data);
 		byte[] second = PasskeyKeyHelper.Sign(privateKey, Data);
 
 		Assert.NotEqual(first, second);
 		Assert.Equal(MLDsaSignatureLength(alg), first.Length);
-		Assert.True(Verify(alg, pub, Data, second));
+		Assert.True(Verify(alg, coseKey, Data, second));
 	}
 
 	// Keys written by other tools in the other two RFC 9881 forms must load too.
@@ -139,12 +172,12 @@ public class PasskeyKeyHelperTests
 	[InlineData(PasskeyAlgorithm.MLDSA87, MLDsaPrivateKeyParameters.Format.EncodingOnly)]
 	public void Sign_ForeignMLDsaPkcs8Forms_VerifiesWithPublicKey(PasskeyAlgorithm alg, MLDsaPrivateKeyParameters.Format format)
 	{
-		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
 		var key = ((MLDsaPrivateKeyParameters)ReadPem(privateKey.ReadString())).WithPreferredFormat(format);
 		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
 		var foreign = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
-		Assert.True(Verify(alg, pub, Data, PasskeyKeyHelper.Sign(foreign, Data)));
+		Assert.True(Verify(alg, coseKey, Data, PasskeyKeyHelper.Sign(foreign, Data)));
 	}
 
 	// A HashML-DSA key (OID id-hash-ml-dsa-*-with-sha512) loads as an ML-DSA key with prehash
@@ -262,31 +295,36 @@ public class PasskeyKeyHelperTests
 		return obj is AsymmetricCipherKeyPair pair ? pair.Private : (AsymmetricKeyParameter)obj;
 	}
 
-	internal static bool Verify(PasskeyAlgorithm alg, PublicKeyComponents pub, byte[] data, byte[] signature)
+	// Verifies against the COSE key the website gets, so this also checks its encoding.
+	internal static bool Verify(PasskeyAlgorithm alg, byte[] coseKey, byte[] data, byte[] signature)
 	{
+		var map = CBORObject.DecodeFromBytes(coseKey);
+		Assert.Equal((int)alg, map[CBORObject.FromObject(3)].AsInt32());
+		byte[] Label(int label) => map[CBORObject.FromObject(label)].GetByteString();
+
 		ISigner verifier;
 		ICipherParameters key;
 		switch (alg)
 		{
 			case PasskeyAlgorithm.ES256:
 				var curve = NistNamedCurves.GetByName("P-256");
-				var point = curve.Curve.CreatePoint(new BigInteger(1, pub.X), new BigInteger(1, pub.Y));
+				var point = curve.Curve.CreatePoint(new BigInteger(1, Label(-2)), new BigInteger(1, Label(-3)));
 				key = new ECPublicKeyParameters(point, new ECDomainParameters(curve));
 				verifier = new DsaDigestSigner(new ECDsaSigner(), new Sha256Digest());
 				break;
 			case PasskeyAlgorithm.EdDSA:
-				key = new Ed25519PublicKeyParameters(pub.EdPublicKey, 0);
+				key = new Ed25519PublicKeyParameters(Label(-2), 0);
 				verifier = new Ed25519Signer();
 				break;
 			case PasskeyAlgorithm.RS256:
-				key = new RsaKeyParameters(false, new BigInteger(1, pub.N), new BigInteger(1, pub.E));
+				key = new RsaKeyParameters(false, new BigInteger(1, Label(-1)), new BigInteger(1, Label(-2)));
 				verifier = new RsaDigestSigner(new Sha256Digest());
 				break;
 			case PasskeyAlgorithm.MLDSA44:
 			case PasskeyAlgorithm.MLDSA65:
 			case PasskeyAlgorithm.MLDSA87:
 				var parameters = MLDsaParametersFor(alg);
-				key = MLDsaPublicKeyParameters.FromEncoding(parameters, pub.MLDsaPublicKey);
+				key = MLDsaPublicKeyParameters.FromEncoding(parameters, Label(-1));
 				verifier = new MLDsaSigner(parameters, true);
 				break;
 			default:

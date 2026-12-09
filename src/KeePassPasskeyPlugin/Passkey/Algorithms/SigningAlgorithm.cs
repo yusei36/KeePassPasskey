@@ -27,8 +27,6 @@ internal abstract class SigningAlgorithm
 	// kty and the key material; BuildCoseKey writes alg.
 	protected abstract void WriteCoseKey(CBORObject map, AsymmetricKeyParameter publicKey);
 
-	internal abstract PublicKeyComponents Describe(AsymmetricKeyParameter publicKey);
-
 	internal abstract PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey);
 
 	// Whether a private key loaded from an entry belongs to this algorithm.

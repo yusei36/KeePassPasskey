@@ -33,9 +33,6 @@ internal sealed class MLDsaAlgorithm : SigningAlgorithm
 		map.Add(-1, ((MLDsaPublicKeyParameters)publicKey).GetEncoded());
 	}
 
-	internal override PublicKeyComponents Describe(AsymmetricKeyParameter publicKey)
-		=> new() { PublicKey = publicKey, MLDsaPublicKey = ((MLDsaPublicKeyParameters)publicKey).GetEncoded() };
-
 	// RFC 9881 seed-only form ([0] 32-byte seed), the form that RFC recommends. Loading accepts the
 	// expanded and both-forms encodings too.
 	internal override PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey)
