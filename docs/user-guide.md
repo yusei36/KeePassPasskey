@@ -203,7 +203,7 @@ Each passkey entry contains these custom fields:
 | `KPEX_PASSKEY_FLAG_BE` | Backup eligibility flag (`1`/`0`, default `1`) |
 | `KPEX_PASSKEY_FLAG_BS` | Backup state flag (`1`/`0`, default `1`) |
 
-Passkeys created by [KeePassXC](https://keepassxc.org/) are stored in the same format and are fully compatible.
+Passkeys created by [KeePassXC](https://keepassxc.org/) are stored in the same format and are compatible.
 
 ## Settings
 
@@ -300,10 +300,10 @@ A website lists the signing algorithms it accepts when you create a passkey. Kee
 - **Order**: **Use list order** (default) picks the topmost algorithm in the list that's on and that the website accepts; use the arrows to reorder the list. **Use website's order** picks the first algorithm that's on, in the website's own preference order, which is what the passkey standard (CTAP2) specifies.
 - **On/off switches**: an algorithm that is off is never used for new passkeys, so if a website accepts only algorithms you turned off, creating a passkey there fails. At least one algorithm always stays on. The switches apply with either order.
 
-The default list is ES256, EdDSA, RS256, ML-DSA-65, ML-DSA-87, ML-DSA-44, all on. With the default list order, a new passkey uses ML-DSA only when the website accepts none of the others. When an update adds algorithms, they are added at the end of your list. They are on as long as every algorithm in your list is on; if you turned any algorithm off, they are added off, so a list you restricted stays restricted. Your own order and switches always stay as they were. With [enforced settings](corporate-deployment.md#preconfiguring-settings) that set the list, added algorithms are always off.
+The default list is ES256, EdDSA, RS256, ML-DSA-65, ML-DSA-87, ML-DSA-44, all on. With the default list order, a new passkey uses ML-DSA only when the website accepts none of the others. Algorithms added by an update go to the end of your list, switched on unless you turned any algorithm off (always off with [enforced settings](corporate-deployment.md#preconfiguring-settings) that set the list); your own order and switches stay as they were.
 
 > [!NOTE]
-> KeePassXC can't use ML-DSA passkeys. If you also open your database in KeePassXC, turn the three ML-DSA algorithms off, so creating a passkey fails on a website that accepts only ML-DSA, instead of making one KeePassXC can't use.
+> Not every app that opens your database supports ML-DSA passkeys yet. If you use one that doesn't, turn the three ML-DSA algorithms off.
 
 For example, to prefer EdDSA but still work everywhere, move EdDSA to the top. To use EdDSA only, turn all the others off. These settings affect new passkeys only; existing passkeys keep their algorithm and keep working.
 
