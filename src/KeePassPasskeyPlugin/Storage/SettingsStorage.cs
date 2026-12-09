@@ -34,12 +34,11 @@ internal sealed class SettingsStorage
 	internal KeePassPasskeySettings Load()
 	{
 		if (_enforcedJson != null)
-			return ParseEnforced(_enforcedJson);
+			return SettingsMigration.Migrate(ParseEnforced(_enforcedJson), enforced: true);
 
 		string json = _customConfig.GetString(ConfigKey, null);
-		if (string.IsNullOrEmpty(json))
-			return new KeePassPasskeySettings();
-		return JsonConvert.DeserializeObject<KeePassPasskeySettings>(json) ?? new KeePassPasskeySettings();
+		var settings = string.IsNullOrEmpty(json) ? null : JsonConvert.DeserializeObject<KeePassPasskeySettings>(json);
+		return SettingsMigration.Migrate(settings ?? new KeePassPasskeySettings(), enforced: false);
 	}
 
 	// A managed install disallows AAGUID spoofing unless the enforced JSON allows it explicitly.

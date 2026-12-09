@@ -110,7 +110,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 		foreach (var item in AlgorithmPreferences)
 			item.PropertyChanged -= OnAlgorithmPreferenceChanged;
 		AlgorithmPreferences.Clear();
-		foreach (var p in AlgorithmPreference.Normalize(stored, SettingsEnforced))
+		foreach (var p in AlgorithmPreference.Sanitize(stored))
 		{
 			var item = new AlgorithmPreferenceViewModel(p.Algorithm, p.Enabled);
 			item.PropertyChanged += OnAlgorithmPreferenceChanged;

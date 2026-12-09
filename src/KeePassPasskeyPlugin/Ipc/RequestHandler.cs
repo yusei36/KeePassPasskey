@@ -196,7 +196,7 @@ internal sealed class RequestHandler
 			return new MakeCredentialResponse { ErrorCode = PipeErrorCode.Duplicate, ErrorMessage = "Credential already exists for this RP" };
 
 		var settings = _settingsStorage.Load();
-		var chosenAlg = AlgorithmSelector.Select(req.PubKeyCredParams, settings.AlgorithmSelectionMode, settings.AlgorithmPreferences, _settingsStorage.IsEnforced);
+		var chosenAlg = AlgorithmSelector.Select(req.PubKeyCredParams, settings.AlgorithmSelectionMode, settings.AlgorithmPreferences);
 		if (chosenAlg == null)
 			return new MakeCredentialResponse { ErrorCode = PipeErrorCode.UnsupportedAlgorithm, ErrorMessage = "No enabled algorithm in pubKeyCredParams" };
 
