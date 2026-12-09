@@ -77,6 +77,14 @@
       {
         "type": "public-key",
         "alg": -48
+      },
+      {
+        "type": "public-key",
+        "alg": -35
+      },
+      {
+        "type": "public-key",
+        "alg": -36
       }
     ]
   }
