@@ -110,7 +110,7 @@ public class PasskeyKeyHelperTests
 	{
 		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(alg);
 
-		var info = PrivateKeyInfo.GetInstance(PasskeyKeyHelper.DecodePem(privateKey.ReadUtf8(), "PRIVATE KEY"));
+		var info = PrivateKeyInfo.GetInstance(PrivateKeyPem.DecodePem(privateKey.ReadUtf8(), "PRIVATE KEY"));
 
 		Assert.Equal(MLDsaOid(alg), info.PrivateKeyAlgorithm.Algorithm.Id);
 		var seed = Asn1TaggedObject.GetInstance(info.ParsePrivateKey());
@@ -142,7 +142,7 @@ public class PasskeyKeyHelperTests
 		var (privateKey, pub) = PasskeyKeyHelper.GenerateKeyPair(alg);
 		var key = ((MLDsaPrivateKeyParameters)ReadPem(privateKey.ReadString())).WithPreferredFormat(format);
 		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
-		var foreign = new ProtectedString(true, PasskeyKeyHelper.EncodePem(der, "PRIVATE KEY"));
+		var foreign = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
 		Assert.True(Verify(alg, pub, Data, PasskeyKeyHelper.Sign(foreign, Data)));
 	}
@@ -156,7 +156,7 @@ public class PasskeyKeyHelperTests
 		gen.Init(new MLDsaKeyGenerationParameters(new SecureRandom(), MLDsaParameters.ml_dsa_65_with_sha512));
 		var key = (MLDsaPrivateKeyParameters)gen.GenerateKeyPair().Private;
 		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
-		var hashKey = new ProtectedString(true, PasskeyKeyHelper.EncodePem(der, "PRIVATE KEY"));
+		var hashKey = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
 		var ex = Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(hashKey, Data));
 		Assert.Contains("HashML-DSA", ex.Message);
@@ -192,6 +192,18 @@ public class PasskeyKeyHelperTests
 		Assert.Equal(PasskeyKeyHelper.Sign(privateKey, Data), PasskeyKeyHelper.Sign(legacy, Data));
 	}
 
+	// An EC key on another curve is not ES256: refused rather than signed with SHA-256.
+	[Fact]
+	public void Sign_P384Key_Throws()
+	{
+		var gen = new ECKeyPairGenerator();
+		gen.Init(new ECKeyGenerationParameters(new ECNamedDomainParameters(NistNamedCurves.GetOid("P-384"), NistNamedCurves.GetByName("P-384")), new SecureRandom()));
+		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(gen.GenerateKeyPair().Private).GetEncoded();
+		var p384 = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
+
+		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(p384, Data));
+	}
+
 	[Fact]
 	public void Sign_NullKey_Throws()
 	{
@@ -222,7 +234,7 @@ public class PasskeyKeyHelperTests
 	{
 		byte[] der = Enumerable.Range(0, length).Select(i => (byte)(i * 7)).ToArray();
 
-		byte[] pem = PasskeyKeyHelper.EncodePem(der, "PRIVATE KEY");
+		byte[] pem = PrivateKeyPem.EncodePem(der, "PRIVATE KEY");
 
 		var expected = new StringBuilder("-----BEGIN PRIVATE KEY-----\r\n");
 		string b64 = Convert.ToBase64String(der);
@@ -230,7 +242,7 @@ public class PasskeyKeyHelperTests
 			expected.Append(b64.Substring(i, Math.Min(64, b64.Length - i))).Append("\r\n");
 		expected.Append("-----END PRIVATE KEY-----\r\n");
 		Assert.Equal(expected.ToString(), Encoding.ASCII.GetString(pem));
-		Assert.Equal(der, PasskeyKeyHelper.DecodePem(pem, "PRIVATE KEY"));
+		Assert.Equal(der, PrivateKeyPem.DecodePem(pem, "PRIVATE KEY"));
 	}
 
 	[Theory]
@@ -241,7 +253,7 @@ public class PasskeyKeyHelperTests
 	[InlineData("")]
 	public void DecodePem_NotPlainPkcs8_ReturnsNull(string pem)
 	{
-		Assert.Null(PasskeyKeyHelper.DecodePem(Encoding.ASCII.GetBytes(pem), "PRIVATE KEY"));
+		Assert.Null(PrivateKeyPem.DecodePem(Encoding.ASCII.GetBytes(pem), "PRIVATE KEY"));
 	}
 
 	private static AsymmetricKeyParameter ReadPem(string pem)
