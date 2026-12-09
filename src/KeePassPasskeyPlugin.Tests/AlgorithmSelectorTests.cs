@@ -15,7 +15,7 @@ public class AlgorithmSelectorTests
 	private const int ES256 = (int)PasskeyAlgorithm.ES256;
 	private const int EdDSA = (int)PasskeyAlgorithm.EdDSA;
 	private const int RS256 = (int)PasskeyAlgorithm.RS256;
-	private const int ES384 = -35;
+	private const int PS256 = -37;
 	private const PasskeyAlgorithm MLDSA44 = PasskeyAlgorithm.MLDSA44;
 	private const PasskeyAlgorithm MLDSA65 = PasskeyAlgorithm.MLDSA65;
 	private const PasskeyAlgorithm MLDSA87 = PasskeyAlgorithm.MLDSA87;
@@ -40,7 +40,7 @@ public class AlgorithmSelectorTests
 	public void RelyingPartyOrder_TakesFirstRequestedSupported()
 	{
 		Assert.Equal(PasskeyAlgorithm.EdDSA,
-			AlgorithmSelector.Select(new[] { ES384, EdDSA, RS256, ES256 }, AlgorithmSelectionMode.RelyingPartyOrder, Defaults));
+			AlgorithmSelector.Select(new[] { PS256, EdDSA, RS256, ES256 }, AlgorithmSelectionMode.RelyingPartyOrder, Defaults));
 	}
 
 	[Fact]
@@ -72,7 +72,7 @@ public class AlgorithmSelectorTests
 	[Fact]
 	public void NothingSupportedRequested_ReturnsNull()
 	{
-		Assert.Null(AlgorithmSelector.Select(new[] { ES384 }, AlgorithmSelectionMode.RelyingPartyOrder, Defaults));
+		Assert.Null(AlgorithmSelector.Select(new[] { PS256 }, AlgorithmSelectionMode.RelyingPartyOrder, Defaults));
 	}
 
 	[Fact]

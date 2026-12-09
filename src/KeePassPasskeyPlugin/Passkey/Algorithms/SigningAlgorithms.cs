@@ -17,6 +17,8 @@ internal static class SigningAlgorithms
 		new EcdsaAlgorithm(PasskeyAlgorithm.ES256, "P-256", coseCurve: 1, () => new Sha256Digest()),
 		new EdDsaAlgorithm(),
 		new RsaAlgorithm(PasskeyAlgorithm.RS256, keySizeBits: 2048),
+		new EcdsaAlgorithm(PasskeyAlgorithm.ES384, "P-384", coseCurve: 2, () => new Sha384Digest()),
+		new EcdsaAlgorithm(PasskeyAlgorithm.ES512, "P-521", coseCurve: 3, () => new Sha512Digest()),
 		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA44, MLDsaParameters.ml_dsa_44),
 		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA65, MLDsaParameters.ml_dsa_65),
 		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA87, MLDsaParameters.ml_dsa_87),

@@ -304,15 +304,15 @@ Windows doesn't tell KeePassPasskey whether a website asked for PRF when a passk
 
 #### Signing algorithms
 
-A website lists the signing algorithms it accepts when you create a passkey. KeePassPasskey supports six: **ES256** (EC P-256), **EdDSA** (Ed25519), **RS256** (RSA-2048) and the post-quantum **ML-DSA-44**, **ML-DSA-65** and **ML-DSA-87** (FIPS 204). A new passkey only ever uses an algorithm the website asked for; these settings choose between them when it offers more than one.
+A website lists the signing algorithms it accepts when you create a passkey. KeePassPasskey supports eight: **ES256** (EC P-256), **EdDSA** (Ed25519), **RS256** (RSA-2048), **ES384** (EC P-384), **ES512** (EC P-521) and the post-quantum **ML-DSA-44**, **ML-DSA-65** and **ML-DSA-87** (FIPS 204). A new passkey only ever uses an algorithm the website asked for; these settings choose between them when it offers more than one.
 
 - **Order**: **Use list order** (default) picks the topmost algorithm in the list that's on and that the website accepts; use the arrows to reorder the list. **Use website's order** picks the first algorithm that's on, in the website's own preference order, which is what the passkey standard (CTAP2) specifies.
 - **On/off switches**: an algorithm that is off is never used for new passkeys, so if a website accepts only algorithms you turned off, creating a passkey there fails. At least one algorithm always stays on. The switches apply with either order.
 
-The default list is ES256, EdDSA, RS256, ML-DSA-65, ML-DSA-87, ML-DSA-44, all on. With the default list order, a new passkey uses ML-DSA only when the website accepts none of the others. Algorithms added by an update go to the end of your list, switched on unless you turned any algorithm off (always off with [enforced settings](corporate-deployment.md#preconfiguring-settings) that set the list); your own order and switches stay as they were.
+The default list is ES256, EdDSA, RS256, ML-DSA-65, ML-DSA-87, ML-DSA-44, ES384, ES512, all on. With the default list order, a new passkey uses ML-DSA, ES384 or ES512 only when the website accepts none of the algorithms above it. Algorithms added by an update go to the end of your list, switched on unless you turned any algorithm off (always off with [enforced settings](corporate-deployment.md#preconfiguring-settings) that set the list); your own order and switches stay as they were.
 
 > [!NOTE]
-> Not every app that opens your database supports ML-DSA passkeys yet. If you use one that doesn't, turn the three ML-DSA algorithms off.
+> Not every app that opens your database supports ML-DSA, ES384 or ES512 passkeys yet. If you use one that doesn't, turn those algorithms off.
 
 For example, to prefer EdDSA but still work everywhere, move EdDSA to the top. To use EdDSA only, turn all the others off. These settings affect new passkeys only; existing passkeys keep their algorithm and keep working.
 
