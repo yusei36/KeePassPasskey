@@ -1,5 +1,6 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
+using KeePassLib.Utility;
 using KeePassPasskeyShared.Passkey;
 using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.EdEC;
@@ -34,9 +35,11 @@ internal sealed class EdDsaAlgorithm : SigningAlgorithm
 
 	// PrivateKeyInfoFactory writes PKCS#8 v1 with the [1] public key; KeePassXC/Botan only accept v0 without it.
 	internal override PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey)
-		=> new PrivateKeyInfo(
-			new AlgorithmIdentifier(EdECObjectIdentifiers.id_Ed25519),
-			new DerOctetString(((Ed25519PrivateKeyParameters)privateKey).GetEncoded()));
+	{
+		byte[] raw = ((Ed25519PrivateKeyParameters)privateKey).GetEncoded();
+		try { return new PrivateKeyInfo(new AlgorithmIdentifier(EdECObjectIdentifiers.id_Ed25519), new DerOctetString(raw)); }
+		finally { MemUtil.ZeroByteArray(raw); }
+	}
 
 	internal override bool Owns(AsymmetricKeyParameter privateKey) => privateKey is Ed25519PrivateKeyParameters;
 

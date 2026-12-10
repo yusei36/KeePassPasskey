@@ -6,9 +6,12 @@ using System.Security.Cryptography;
 using System.Text;
 using KeePassLib.Security;
 using KeePassLib.Utility;
+using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.Pkcs;
+using Org.BouncyCastle.Asn1.Sec;
+using Org.BouncyCastle.Asn1.X509;
+using Org.BouncyCastle.Asn1.X9;
 using Org.BouncyCastle.Crypto;
-using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Security;
 
 namespace KeePassPasskey.Passkey;
@@ -17,6 +20,8 @@ namespace KeePassPasskey.Passkey;
 internal static class PrivateKeyPem
 {
 	internal const string Pkcs8Label = "PRIVATE KEY";
+	private const string Sec1Label = "EC PRIVATE KEY";
+	private const string Pkcs1Label = "RSA PRIVATE KEY";
 
 	internal static ProtectedString Export(PrivateKeyInfo privateKeyInfo)
 	{
@@ -41,27 +46,41 @@ internal static class PrivateKeyPem
 			throw new CryptographicException("The entry holds no passkey private key");
 
 		byte[] pem = privateKey.ReadUtf8();
-		try
+		try { return PrivateKeyFactory.CreateKey(ReadPrivateKeyInfo(pem)); }
+		catch (Exception ex) when (ex is IOException || ex is ArgumentException || ex is InvalidCastException)
 		{
-			byte[] der = DecodePem(pem, Pkcs8Label);
-			if (der == null)
-				return LoadPrivateKeyFromOtherPem(pem);
-			try { return PrivateKeyFactory.CreateKey(der); }
-			finally { MemUtil.ZeroByteArray(der); }
+			throw new CryptographicException("The passkey private key is malformed", ex);
 		}
 		finally { MemUtil.ZeroByteArray(pem); }
 	}
 
-	// Only for non-PKCS#8 PEM (e.g. SEC1, PKCS#1): PemReader needs the key as a string.
-	private static AsymmetricKeyParameter LoadPrivateKeyFromOtherPem(byte[] pem)
+	// PKCS#8, or the SEC1 / PKCS#1 forms other tools write, wrapped into PKCS#8.
+	private static PrivateKeyInfo ReadPrivateKeyInfo(byte[] pem)
 	{
-		using var sr = new StringReader(Encoding.UTF8.GetString(pem));
-		var obj = new PemReader(sr).ReadObject();
-		var key = obj is AsymmetricCipherKeyPair pair ? pair.Private : obj as AsymmetricKeyParameter;
-		return key ?? throw new CryptographicException("The passkey private key is not a supported PEM key");
+		byte[] der;
+		if ((der = DecodePem(pem, Pkcs8Label)) != null)
+			return ParseDer(der, PrivateKeyInfo.GetInstance);
+		if ((der = DecodePem(pem, Sec1Label)) != null)
+			return ParseDer(der, asn1 =>
+			{
+				var ecKey = ECPrivateKeyStructure.GetInstance(asn1);
+				if (ecKey.Parameters == null)
+					throw new CryptographicException("The passkey EC private key names no curve");
+				return new PrivateKeyInfo(new AlgorithmIdentifier(X9ObjectIdentifiers.IdECPublicKey, ecKey.Parameters), ecKey);
+			});
+		if ((der = DecodePem(pem, Pkcs1Label)) != null)
+			return ParseDer(der, asn1 => new PrivateKeyInfo(
+				new AlgorithmIdentifier(PkcsObjectIdentifiers.RsaEncryption, DerNull.Instance), RsaPrivateKeyStructure.GetInstance(asn1)));
+		throw new CryptographicException("The passkey private key is not a supported PEM key");
 	}
 
-	// Null when there is no such block or it carries headers (an encrypted key), so the caller falls back.
+	private static PrivateKeyInfo ParseDer(byte[] der, Func<Asn1Object, PrivateKeyInfo> parse)
+	{
+		try { return parse(Asn1Object.FromByteArray(der)); }
+		finally { MemUtil.ZeroByteArray(der); }
+	}
+
+	// Null when there is no such block or it carries headers (an encrypted key), so the caller tries the next form.
 	internal static byte[] DecodePem(byte[] pem, string label)
 	{
 		byte[] begin = Encoding.ASCII.GetBytes("-----BEGIN " + label + "-----");

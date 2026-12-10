@@ -37,6 +37,77 @@ public class PasskeyKeyHelperTests
 		"MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC\n" +
 		"-----END PRIVATE KEY-----";
 
+	// Written by OpenSSL 1.1.1 (ecparam -genkey -noout, genrsa, ec -pubout, rsa -pubout), i.e. by another implementation.
+	private const string OpenSslSec1P256Pem =
+		"-----BEGIN EC PRIVATE KEY-----\n" +
+		"MHcCAQEEILaumJgSadEpaLvXnbMbq2DvPuxeNds+CqGmy5vpaTZfoAoGCCqGSM49\n" +
+		"AwEHoUQDQgAEXmgw4iZA9ZFOO2bjuwy0KSAdYB+kgLfVy99sRXYS1c653h7sFbns\n" +
+		"wyNHUGMElUvw/5L5nycNR9vH0cI+fBprYA==\n" +
+		"-----END EC PRIVATE KEY-----";
+
+	private const string OpenSslP256PublicPem =
+		"-----BEGIN PUBLIC KEY-----\n" +
+		"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXmgw4iZA9ZFOO2bjuwy0KSAdYB+k\n" +
+		"gLfVy99sRXYS1c653h7sFbnswyNHUGMElUvw/5L5nycNR9vH0cI+fBprYA==\n" +
+		"-----END PUBLIC KEY-----";
+
+	private const string OpenSslPkcs1RsaPem =
+		"-----BEGIN RSA PRIVATE KEY-----\n" +
+		"MIIEpAIBAAKCAQEA00xHOJSV+nOQWB4nvTLrnO+Vr4EovGxgq4hwbxbZgoUqXYj1\n" +
+		"s6YrSTZohLNhz8l9ATsBxLSVKKPPHGBzs6btoAG15BjHYvi5eh17aaqAUeaZA/aT\n" +
+		"KBE/kejHrR1UpJiDOZf8Dn2z9LIHd81Ytwb6K3Af2KxWUp2EyYOw5jLdheJyvqrn\n" +
+		"HODjXUb8BWty3LiQbs4y+PrVvBITSZFLgLoYp2ZeAlvQD/mU8pe7W45Kjpn5SH4P\n" +
+		"OrRGNEr4ACqNYztpBlqs76w86YVYPuwYQxLZuqMi8JLlkoBX+vSBs6QTEjq3524m\n" +
+		"AJxvVAipL0zaVX2yGXF9HM6h5BG9ux8tZO1qPQIDAQABAoIBAHKKGNl9Akf/uTFr\n" +
+		"N1OCdOJfpZ67vx9VCJozne86TbJJCYwmoDpAS5qmWcYFj3IZ4R93ox/EXE7pbW4O\n" +
+		"gunSBWIFS1pYbE0kUzb1IF9JQ8Ih5LSXR3Ii13j63LLlAWswGYJw9vvL/G8ayp2Q\n" +
+		"vRSKPbaqUzkbQrgKF189eflvfVIDUJLgstVsUiqA99CEzynM0rpP2hKCqdeDTzfd\n" +
+		"X/i1XrPiVRiD4qYF7WfX0jEnEVWMN8jRaYAI+71he5xLo0ou+6nD8ONZW4KRjDpN\n" +
+		"Rmw+5KujVPiKFD0/jpbUVyzOuXXrc9TIz0YAM0ToEG88ZBT5DRZgN8jbFOg2fCMd\n" +
+		"qfOiLqkCgYEA81nSstGp9yHj9SdCXdqSwLqavN6Xrq/9l7Kmoi8OfeMaFHU0SMBa\n" +
+		"oOIfpYJKlR62ZIrbUKvifetMKQn1pF50nQoIZtmRaUeZ3gIRULBdCDuw4rT9/+Yc\n" +
+		"LfrRAFtDBJ72ewDCcgzpufnhTf/W/dlwkzuUFd8hyMDZy/XLTCRBJBsCgYEA3kfw\n" +
+		"eeNs8RyYO8rUWzgbM0hSu4mSCDusqwLJOg7VEnMByOO4WJ3qw7a7M6GYqfI/opj9\n" +
+		"6YnUVbxw30NnFNFlWBfwBckDalqAN8GfEMZlghixeqU6cSSaYhMkMm5uIE1T4G6d\n" +
+		"Qv/Z5lv9JfPcZJw9TKSrMNelg6LpvhPySecwIIcCgYEAvVEO2rDEAo/qESm2tt85\n" +
+		"Nhi2EuM0q+Ecb2y7uAbVxlfsTSgVQdfraaghKJihPzuCd9uS3UKrVHy+ZlrqMDKP\n" +
+		"lDBe8uyl9HqQmKeRIu3homsVpHlb9T3mhFrRR+63x5uHc4/WtfWXy2g7wHudnSUR\n" +
+		"MGm0PgO1+8EUb1lMDHNT/isCgYEAx3fxMcBH0/rgFdAHTrCDoDqHm6lxdZfvdCr0\n" +
+		"3vfOd1bjRB4uIL/dm7HQPh4GfINaXZRDTx6TgDixZXj7+O+LrUkV6GsheIAsTVyg\n" +
+		"XJJdJyj3o2LAliXNsLMSqXr1smESIvXAhA5KwPDNtBApN9QJIk0nHpZ1/jHk5eDK\n" +
+		"bU1cn+MCgYA+X4UgzTA6qZQmbNFDC4tJ76AeGlVg8cLla5veuysgXpM2IzPAgbhK\n" +
+		"40jhIvJv+0DDaFd5ui9zDLDeNuTce9kCAj217ZW97i51bKdYDzJTaUqpm3nxzjp+\n" +
+		"y1nR6BqWNF47PLEIkiL53CKyTXjBiKs5V9SnFRRg0ML9J71V4YzFpg==\n" +
+		"-----END RSA PRIVATE KEY-----";
+
+	private const string OpenSslRsaPublicPem =
+		"-----BEGIN PUBLIC KEY-----\n" +
+		"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA00xHOJSV+nOQWB4nvTLr\n" +
+		"nO+Vr4EovGxgq4hwbxbZgoUqXYj1s6YrSTZohLNhz8l9ATsBxLSVKKPPHGBzs6bt\n" +
+		"oAG15BjHYvi5eh17aaqAUeaZA/aTKBE/kejHrR1UpJiDOZf8Dn2z9LIHd81Ytwb6\n" +
+		"K3Af2KxWUp2EyYOw5jLdheJyvqrnHODjXUb8BWty3LiQbs4y+PrVvBITSZFLgLoY\n" +
+		"p2ZeAlvQD/mU8pe7W45Kjpn5SH4POrRGNEr4ACqNYztpBlqs76w86YVYPuwYQxLZ\n" +
+		"uqMi8JLlkoBX+vSBs6QTEjq3524mAJxvVAipL0zaVX2yGXF9HM6h5BG9ux8tZO1q\n" +
+		"PQIDAQAB\n" +
+		"-----END PUBLIC KEY-----";
+
+	private const string OpenSslSec1Secp256k1Pem =
+		"-----BEGIN EC PRIVATE KEY-----\n" +
+		"MHQCAQEEIJyQopSTwdwLQp6JvMEZDJ/2jVJ/p6bkcwtTOFXja3evoAcGBSuBBAAK\n" +
+		"oUQDQgAE8aqFTsrC7cZddd8osKzH0Fl6WTCCb7yqOQGkFnkeCYgCUjH85uaf0P8C\n" +
+		"IgOpAvBfs8S3otUUSQy1yaZ6s0kSag==\n" +
+		"-----END EC PRIVATE KEY-----";
+
+	private const string OpenSslEncryptedSec1Pem =
+		"-----BEGIN EC PRIVATE KEY-----\n" +
+		"Proc-Type: 4,ENCRYPTED\n" +
+		"DEK-Info: AES-128-CBC,B1FCDD2C71B9C27C34BCBEA50D8043C8\n" +
+		"\n" +
+		"UWhS8g3OSh7lRyLTfhP81DcAukHjmH84X8n3B5RPUBnofeUr2vLrxgM2nt9KePlk\n" +
+		"GKOf7bmHu8yv6iOD72FGV4dtZh5F5sJW9i+StB90Ozf7afFo1rd5FtbAnObxOYN2\n" +
+		"3h/qc4oPdRbcBKfvh9PHsaVv4oao6Hw9iMA4yPO/aZU=\n" +
+		"-----END EC PRIVATE KEY-----";
+
 	public static TheoryData<PasskeyAlgorithm> Algorithms => new()
 	{
 		PasskeyAlgorithm.ES256,
@@ -249,6 +320,59 @@ public class PasskeyKeyHelperTests
 		verifier.Init(false, new ECPublicKeyParameters(key.Parameters.G.Multiply(key.D).Normalize(), key.Parameters));
 		verifier.BlockUpdate(Data, 0, Data.Length);
 		Assert.True(verifier.VerifySignature(signature));
+	}
+
+	[Fact]
+	public void Sign_Sec1KeyWithoutCurve_Throws()
+	{
+		var sec1 = new ECPrivateKeyStructure(256, new BigInteger(1, Enumerable.Repeat((byte)7, 32).ToArray()));
+		var pem = new ProtectedString(true, PrivateKeyPem.EncodePem(sec1.GetEncoded(), "EC PRIVATE KEY"));
+
+		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
+	}
+
+	[Fact]
+	public void Sign_UnsupportedPemLabel_Throws()
+	{
+		var pem = new ProtectedString(true, PrivateKeyPem.EncodePem(new byte[] { 0x30, 0x00 }, "DSA PRIVATE KEY"));
+
+		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
+	}
+
+	[Fact]
+	public void Sign_OpenSslSec1Key_Verifies()
+		=> AssertVerifies(OpenSslSec1P256Pem, OpenSslP256PublicPem, new DsaDigestSigner(new ECDsaSigner(), new Sha256Digest()));
+
+	[Fact]
+	public void Sign_OpenSslPkcs1Key_Verifies()
+		=> AssertVerifies(OpenSslPkcs1RsaPem, OpenSslRsaPublicPem, new RsaDigestSigner(new Sha256Digest()));
+
+	private static void AssertVerifies(string privatePem, string publicPem, ISigner verifier)
+	{
+		byte[] signature = PasskeyKeyHelper.Sign(new ProtectedString(true, privatePem), Data);
+
+		verifier.Init(false, ReadPem(publicPem));
+		verifier.BlockUpdate(Data, 0, Data.Length);
+		Assert.True(verifier.VerifySignature(signature));
+	}
+
+	[Theory]
+	[InlineData(OpenSslSec1Secp256k1Pem)]
+	[InlineData(OpenSslEncryptedSec1Pem)]
+	public void Sign_UnusableSec1Key_Throws(string pem)
+	{
+		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(new ProtectedString(true, pem), Data));
+	}
+
+	[Theory]
+	[InlineData("PRIVATE KEY")]
+	[InlineData("EC PRIVATE KEY")]
+	[InlineData("RSA PRIVATE KEY")]
+	public void Sign_MalformedDer_Throws(string label)
+	{
+		var pem = new ProtectedString(true, PrivateKeyPem.EncodePem(new byte[] { 0x30, 0x03, 0x02, 0x01 }, label));
+
+		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
 	}
 
 	// Passkeys created before the 3072-bit default keep their 2048-bit key.
