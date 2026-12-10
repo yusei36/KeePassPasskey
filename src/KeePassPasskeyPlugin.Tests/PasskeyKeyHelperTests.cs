@@ -140,7 +140,7 @@ public class PasskeyKeyHelperTests
 
 		Assert.Equal(4, map.Count);
 		Assert.Equal(3, map[CBORObject.FromObject(1)].AsInt32());   // kty: RSA
-		Assert.Equal(256, map[CBORObject.FromObject(-1)].GetByteString().Length);
+		Assert.Equal(384, map[CBORObject.FromObject(-1)].GetByteString().Length);
 		Assert.Equal(new byte[] { 1, 0, 1 }, map[CBORObject.FromObject(-2)].GetByteString());
 	}
 
@@ -247,6 +247,25 @@ public class PasskeyKeyHelperTests
 
 		var verifier = new DsaDigestSigner(new ECDsaSigner(), digestBits == 384 ? new Sha384Digest() : new Sha512Digest());
 		verifier.Init(false, new ECPublicKeyParameters(key.Parameters.G.Multiply(key.D).Normalize(), key.Parameters));
+		verifier.BlockUpdate(Data, 0, Data.Length);
+		Assert.True(verifier.VerifySignature(signature));
+	}
+
+	// Passkeys created before the 3072-bit default keep their 2048-bit key.
+	[Fact]
+	public void Sign_Rsa2048Key_Verifies()
+	{
+		var gen = new RsaKeyPairGenerator();
+		gen.Init(new RsaKeyGenerationParameters(BigInteger.ValueOf(65537), new SecureRandom(), 2048, 80));
+		var pair = gen.GenerateKeyPair();
+		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(pair.Private).GetEncoded();
+		var rsa2048 = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
+
+		byte[] signature = PasskeyKeyHelper.Sign(rsa2048, Data);
+
+		Assert.Equal(256, signature.Length);
+		var verifier = new RsaDigestSigner(new Sha256Digest());
+		verifier.Init(false, pair.Public);
 		verifier.BlockUpdate(Data, 0, Data.Length);
 		Assert.True(verifier.VerifySignature(signature));
 	}

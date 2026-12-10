@@ -28,7 +28,7 @@ public sealed partial class AlgorithmPreferenceViewModel(PasskeyAlgorithm algori
 	{
 		PasskeyAlgorithm.ES256 => "ECDSA, P-256, SHA-256 (-7)",
 		PasskeyAlgorithm.EdDSA => "Ed25519 (-8)",
-		PasskeyAlgorithm.RS256 => "RSA 2048, PKCS#1 v1.5, SHA-256 (-257)",
+		PasskeyAlgorithm.RS256 => "RSA 3072, PKCS#1 v1.5, SHA-256 (-257)",
 		PasskeyAlgorithm.ES384 => "ECDSA, P-384, SHA-384 (-35)",
 		PasskeyAlgorithm.ES512 => "ECDSA, P-521, SHA-512 (-36)",
 		PasskeyAlgorithm.MLDSA44 => "ML-DSA, FIPS 204, category 2 (-48)",
