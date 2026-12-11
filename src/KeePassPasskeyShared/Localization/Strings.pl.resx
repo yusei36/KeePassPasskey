@@ -771,14 +771,68 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Wtyczka programu KeePass ({0}) jest starsza niż ta aplikacja ({1}). Zaktualizuj wtyczkę KeePassPasskey w programie KeePass.</value>
   </data>
-  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
     <value>Nieznany</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>Algorytm</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>Informuje witryny tylko o tym, czy ten klucz dostępu można synchronizować z innymi urządzeniami.</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>Informuje witryny tylko o tym, czy ten klucz dostępu jest uznawany za objęty kopią zapasową.</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>Identyfikator poświadczenia</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>Rozszerzenia</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>Flagi</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Informacje o tym kluczu dostępu przekazywane witrynom, ustalone podczas jego tworzenia.</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>Dostępne</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>Niedostępne</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>Pokazuje, czy ten klucz dostępu obsługuje rozszerzenie PRF, za pomocą którego witryny mogą wyprowadzać z klucza dostępu klucze szyfrowania.</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>Szczegóły klucza dostępu</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>Identyfikator użytkownika</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>Nazwa użytkownika</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Witryna</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>Tak</value>
   </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Kopiuj klucz dostępu</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>Wytnij klucz dostępu</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>Szczegóły klucza dostępu...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>Wklej klucz dostępu tutaj</value>

@@ -16,51 +16,51 @@ using Xunit;
 
 namespace KeePassPasskeyPlugin.Tests;
 
-public class PasskeyAlgorithmColumnTests
+public class PasskeyAlgorithmLabelTests
 {
 	public static TheoryData<PasskeyAlgorithm> Algorithms => PasskeyKeysTests.Algorithms;
 
 	[Theory]
 	[MemberData(nameof(Algorithms))]
-	public void AlgorithmName_GeneratedKey_NamesAlgorithm(PasskeyAlgorithm alg)
+	public void Describe_GeneratedKey_NamesAlgorithm(PasskeyAlgorithm alg)
 	{
 		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(alg);
 
 		string expected = alg == PasskeyAlgorithm.RS256 ? "RS256 (3072)" : alg.DisplayName();
-		Assert.Equal(expected, PasskeyAlgorithmColumn.AlgorithmName(privateKey));
+		Assert.Equal(expected, PasskeyAlgorithmLabel.Describe(privateKey));
 	}
 
 	// Everything after the first base64 line is cut off: the label must come from the header alone.
 	[Theory]
 	[MemberData(nameof(Algorithms))]
-	public void AlgorithmName_KeyCutAfterHeader_NamesAlgorithm(PasskeyAlgorithm alg)
+	public void Describe_KeyCutAfterHeader_NamesAlgorithm(PasskeyAlgorithm alg)
 	{
 		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(alg);
 		string firstLine = privateKey.ReadString().Split('\n')[1].TrimEnd('\r');
 		var cut = new ProtectedString(true, "-----BEGIN PRIVATE KEY-----\n" + firstLine + "\n-----END PRIVATE KEY-----");
 
-		Assert.Equal(PasskeyAlgorithmColumn.AlgorithmName(privateKey), PasskeyAlgorithmColumn.AlgorithmName(cut));
+		Assert.Equal(PasskeyAlgorithmLabel.Describe(privateKey), PasskeyAlgorithmLabel.Describe(cut));
 	}
 
 	[Theory]
 	[InlineData(PasskeyAlgorithm.MLDSA44, MLDsaPrivateKeyParameters.Format.EncodingOnly)]
 	[InlineData(PasskeyAlgorithm.MLDSA87, MLDsaPrivateKeyParameters.Format.SeedAndEncoding)]
-	public void AlgorithmName_ForeignMLDsaForms_NamesAlgorithm(PasskeyAlgorithm alg, MLDsaPrivateKeyParameters.Format format)
+	public void Describe_ForeignMLDsaForms_NamesAlgorithm(PasskeyAlgorithm alg, MLDsaPrivateKeyParameters.Format format)
 	{
 		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(alg);
 		var key = ((MLDsaPrivateKeyParameters)ReadPem(privateKey.ReadString())).WithPreferredFormat(format);
 		var foreign = ToPkcs8(key);
 
-		Assert.Equal(alg.DisplayName(), PasskeyAlgorithmColumn.AlgorithmName(foreign));
+		Assert.Equal(alg.DisplayName(), PasskeyAlgorithmLabel.Describe(foreign));
 	}
 
 	[Fact]
-	public void AlgorithmName_KeysOfOtherTools_NameAlgorithm()
+	public void Describe_KeysOfOtherTools_NameAlgorithm()
 	{
-		Assert.Equal("EdDSA", PasskeyAlgorithmColumn.AlgorithmName(new ProtectedString(true, PasskeyKeysTests.Rfc8410Ed25519Pem)));
-		Assert.Equal("ES256", PasskeyAlgorithmColumn.AlgorithmName(new ProtectedString(true, PasskeyKeysTests.OpenSslSec1P256Pem)));
-		Assert.Equal("RS256 (2048)", PasskeyAlgorithmColumn.AlgorithmName(new ProtectedString(true, PasskeyKeysTests.OpenSslPkcs1RsaPem)));
-		Assert.Equal("RS256 (2048)", PasskeyAlgorithmColumn.AlgorithmName(ToPkcs8(ReadPem(PasskeyKeysTests.OpenSslPkcs1RsaPem))));
+		Assert.Equal("EdDSA", PasskeyAlgorithmLabel.Describe(new ProtectedString(true, PasskeyKeysTests.Rfc8410Ed25519Pem)));
+		Assert.Equal("ES256", PasskeyAlgorithmLabel.Describe(new ProtectedString(true, PasskeyKeysTests.OpenSslSec1P256Pem)));
+		Assert.Equal("RS256 (2048)", PasskeyAlgorithmLabel.Describe(new ProtectedString(true, PasskeyKeysTests.OpenSslPkcs1RsaPem)));
+		Assert.Equal("RS256 (2048)", PasskeyAlgorithmLabel.Describe(ToPkcs8(ReadPem(PasskeyKeysTests.OpenSslPkcs1RsaPem))));
 	}
 
 	[Theory]
@@ -69,9 +69,9 @@ public class PasskeyAlgorithmColumnTests
 	[InlineData("-----BEGIN PRIVATE KEY-----\nMAMCAQ==\n-----END PRIVATE KEY-----")]
 	[InlineData("-----BEGIN DSA PRIVATE KEY-----\nMAMCAQA=\n-----END DSA PRIVATE KEY-----")]
 	[InlineData("not a key")]
-	public void AlgorithmName_UnusableKey_ShowsUnknown(string pem)
+	public void Describe_UnusableKey_ShowsUnknown(string pem)
 	{
-		Assert.Equal(Strings.KeePass_AlgorithmColumn_Unknown, PasskeyAlgorithmColumn.AlgorithmName(new ProtectedString(true, pem)));
+		Assert.Equal(Strings.KeePass_Algorithm_Unknown, PasskeyAlgorithmLabel.Describe(new ProtectedString(true, pem)));
 	}
 
 	[Fact]

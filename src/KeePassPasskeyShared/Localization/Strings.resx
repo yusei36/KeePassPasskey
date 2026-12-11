@@ -794,14 +794,68 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
     <value>The KeePass plugin ({0}) is older than this app ({1}). Update the KeePassPasskey plugin in KeePass.</value>
     <comment>{0} = plugin version, {1} = app version</comment>
   </data>
-  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
     <value>Unknown</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>Algorithm</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>Only tells websites whether this passkey may be synced to other devices.</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>Only tells websites whether this passkey counts as backed up.</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>Credential ID</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>Extensions</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Information websites receive about this passkey, set when it was created.</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>Whether this passkey supports PRF, which lets websites derive encryption keys from it.</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>Passkey Details</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>User handle</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>Yes</value>
   </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Copy Passkey</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>Cut Passkey</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>Passkey Details...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>Paste Passkey Here</value>

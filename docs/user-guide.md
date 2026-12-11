@@ -170,7 +170,13 @@ If multiple entries exist for the same website, KeePassPasskey uses the first on
 
 ### Showing the signing algorithm
 
-To see which [signing algorithm](#signing-algorithms) each passkey uses, choose **View → Configure Columns** in KeePass and turn on **Passkey Algorithm**. The column shows names like `ES256` or `ML-DSA-65`, and for RS256 also the key size, like `RS256 (3072)`. Entries without a passkey stay empty.
+To see which [signing algorithm](#signing-algorithms) each passkey uses, choose **View → Configure Columns** in KeePass and turn on **Passkey Algorithm**. The column shows names like `ES256` or `ML-DSA-65`, and for RS256 also the key size, like `RS256 (3072)`. Entries without a passkey stay empty. Double-click a cell in the column to open the passkey's details.
+
+### Viewing passkey details
+
+To see the details of a passkey, right-click its entry and choose **Passkey → Passkey Details...**, or double-click the entry's cell in the **Passkey Algorithm** column. The dialog shows the website, user name, signing algorithm, credential ID and user handle. Every value can be selected and copied, and a triple-click selects the whole value.
+
+Below that, **Flags** shows what websites are told about the passkey: **Backup eligibility (BE)** and **Backup state (BS)**. They were set by the [Expert settings](#expert) when the passkey was created and only describe the passkey to websites. They don't make KeePassPasskey copy or back up the passkey anywhere. **Extensions** shows whether the passkey supports the [PRF extension](#prf-extension). The info icons explain each value.
 
 ### Moving or copying a passkey between entries
 

@@ -771,14 +771,68 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Версия плагина KeePass ({0}) ниже версии этого приложения ({1}). Обновите плагин KeePassPasskey в KeePass.</value>
   </data>
-  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
     <value>Неизвестно</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>Алгоритм</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>Только сообщает сайтам, разрешено ли синхронизировать этот ключ доступа с другими устройствами.</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>Только сообщает сайтам, считается ли, что для этого ключа доступа создана резервная копия.</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>Идентификатор учетных данных</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>Расширения</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>Флаги</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Сведения об этом ключе доступа, которые получают сайты. Задаются при его создании.</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>Показывает, поддерживает ли этот ключ доступа расширение PRF, с помощью которого сайты могут формировать ключи шифрования на основе этого ключа доступа.</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>Сведения о ключе доступа</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>Идентификатор пользователя</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Сайт</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>Да</value>
   </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Копировать ключ доступа</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>Вырезать ключ доступа</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>Сведения о ключе доступа...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>Вставить ключ доступа сюда</value>

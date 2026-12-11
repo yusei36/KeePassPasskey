@@ -771,14 +771,68 @@ Groep kiezen: selecteer de groep in KeePass bij het maken van de wachtwoordsleut
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>De KeePass-plug-in ({0}) is ouder dan deze app ({1}). Werk de KeePassPasskey-plug-in bij in KeePass.</value>
   </data>
-  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
     <value>Onbekend</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>Algoritme</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>Laat websites alleen weten of deze wachtwoordsleutel met andere apparaten mag worden gesynchroniseerd.</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>Laat websites alleen weten of deze wachtwoordsleutel als geback-upt geldt.</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>Referentie-id</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>Extensies</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>Vlaggen</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Informatie die websites over deze wachtwoordsleutel krijgen, vastgelegd bij het maken ervan.</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>Nee</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>Beschikbaar</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>Niet beschikbaar</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>Of deze wachtwoordsleutel de PRF-extensie ondersteunt, waarmee websites er versleutelingssleutels uit kunnen afleiden.</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>Details van wachtwoordsleutel</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>Gebruikers-id</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>Ja</value>
   </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Wachtwoordsleutel kopiëren</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>Wachtwoordsleutel knippen</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>Details van wachtwoordsleutel...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>Wachtwoordsleutel hier plakken</value>
