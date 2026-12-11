@@ -13,29 +13,24 @@ The setup steps are in the [README](../README.md#installation). Afterward, both 
 
 ## Updates
 
-The app and the plugin are updated separately. The app includes the matching plugin, and after an app update KeePass offers it to you.
+The app and the plugin are updated separately:
 
-**The plugin update prompt.** When KeePass starts and the installed KeePassPasskey app includes a newer plugin than the one loaded, a dialog offers three choices:
+1. **The app.** Microsoft Store installs update automatically. GitHub installs are updated by running `InstallMsix.bat` from the new release as an administrator, or by installing its MSIX package.
+2. **The plugin.** The app includes the matching plugin, and KeePass offers it at its next start:
 
 | Choice | What it does |
 |---|---|
-| Update now | Replaces the plugin file, then offers to restart KeePass to load it. Without a restart, the old version keeps running until KeePass next starts |
-| Later | Asks again the next time KeePass starts |
-| Skip version *x.y.z* | Asks again only for a version newer than that one |
+| Update now | Replaces the plugin file and offers to restart KeePass to load it |
+| Later | Asks again at the next KeePass start |
+| Skip version *x.y.z* | Asks again only for a newer version |
 
-The **Don't check for plugin updates again** checkbox works with any of them, so you can tick it and still install this update. Turn the check back on under [Advanced](#advanced) settings. Closing the dialog counts as Later.
+**Don't check for plugin updates again** turns the prompt off and works with any choice. Turn the check back on under [Advanced](#advanced) settings. Nothing is downloaded: the plugin always comes from the app installed on this PC.
 
-The dialog names your version, the new version, the installed app it comes from and the folder it writes to. For a KeePass under `C:\Program Files\`, the update asks for administrator rights once. Portable and per-user installations update without a prompt. The administrator prompt names **Windows Command Processor**: Windows doesn't let a Store app ask for administrator rights itself, so a script included with the app does the copy. The prompt's details show the script's path in the KeePassPasskey app folder.
+For a KeePass under `C:\Program Files\`, the update asks for administrator rights. The prompt names **Windows Command Processor**, because Windows doesn't let a Store app ask for them itself, so a script included with the app does the copy. If you cancel it or the copy fails, your current plugin keeps running and KeePass asks again at its next start.
 
-If you dismiss the administrator prompt or the copy fails, the dialog says so and offers **Try again**. Nothing changes, your current plugin keeps running, and KeePass asks again at its next start. To check yourself, choose **Tools → KeePassPasskey → Update Plugin from Installed App** in KeePass. It asks even after **Skip version** or the checkbox. Nothing is downloaded: the plugin always comes from the KeePassPasskey app installed on this PC. The same submenu has **Passkey Settings**, which opens the app's Settings page, also when the app is running in the system tray.
+To update at any other time, choose **Tools → KeePassPasskey → Update Plugin from Installed App** in KeePass, which also asks after **Skip version**, or use **Install plugin** in the app.
 
-**Microsoft Store installs** update the app automatically in the background, so the plugin prompt is usually the first sign of a new version.
-
-**GitHub installs** are updated by running `InstallMsix.bat` from the new release as an administrator, or by installing its MSIX package. KeePass then offers the plugin at its next start. The installer itself never writes to your KeePass `Plugins` folder.
-
-**Installing or removing the plugin from the app.** The app's **Install plugin** dialog installs, updates and removes the plugin. It detects your KeePass folder, which you can change or browse for. It accepts the KeePass folder, its `Plugins` folder, or any folder inside `Plugins`. Before anything happens, it shows which file will be written where. It can also show the plugin file in File Explorer, so you can copy it into the `Plugins` folder yourself. Use it for the first installation, when no plugin is loaded yet to offer an update.
-
-Updates keep KeePassPasskey enabled as a passkey provider in Windows Settings, so you don't need to enable it again.
+KeePassPasskey stays enabled in Windows Settings across updates.
 
 ## Uninstalling
 
@@ -207,7 +202,7 @@ An entry counts as a passkey when it has the `KPEX_PASSKEY_CREDENTIAL_ID` and `K
 
 ## Settings
 
-Open the KeePassPasskey app from the Start menu and go to **Settings**.
+Open the KeePassPasskey app from the Start menu and go to **Settings**, or choose **Tools → KeePassPasskey → Passkey Settings** in KeePass.
 
 If the page shows **Settings enforced by KeePass**, the settings come from KeePass's enforced configuration (`KeePass.config.enforced.xml`), usually set by your administrator, and can't be changed in the app. See [Preconfiguring settings](corporate-deployment.md#preconfiguring-settings).
 

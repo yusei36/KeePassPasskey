@@ -127,7 +127,7 @@ Passkeys are ordinary KeePass entries in [KeePassXC's passkey field format](http
 | `KPEX_PASSKEY_USER_HANDLE` | Base64url user handle |
 | `KPEX_PASSKEY_FLAG_BE` | Backup eligibility flag (`1`/`0`, default `1`) |
 | `KPEX_PASSKEY_FLAG_BS` | Backup state flag (`1`/`0`, default `1`) |
-| `KPEX_PASSKEY_PRF` | PRF secret: 32 random bytes, base64url without padding (optional), see [PRF extension](docs/user-guide.md#prf-extension) |
+| `KPEX_PASSKEY_PRF` | Base64url [PRF](docs/user-guide.md#prf-extension) secret (optional) |
 
 The supported algorithms are **ES256**, **EdDSA**, **RS256** and **ML-DSA-44/65/87**. Which ones new passkeys use is configurable, see the [user guide](docs/user-guide.md#signing-algorithms). The PKCS#8 OID identifies the algorithm. ML-DSA private keys are stored as RFC 9881 seed-only PKCS#8.
 
