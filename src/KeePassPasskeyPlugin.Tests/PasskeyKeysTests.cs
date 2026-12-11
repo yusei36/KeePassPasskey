@@ -7,6 +7,7 @@ using System.Security.Cryptography;
 using System.Text;
 using KeePassLib.Security;
 using KeePassPasskey.Passkey;
+using KeePassPasskey.Passkey.Algorithms;
 using KeePassPasskeyShared.Passkey;
 using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.Nist;
@@ -250,6 +251,34 @@ public class PasskeyKeysTests
 		var foreign = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
 		Assert.True(Verify(alg, coseKey, Data, PasskeyKeys.Sign(foreign, Data)));
+	}
+
+	// RFC 9881 appendix C: the seed-only keys for seed 00..1f, and the SHA-256 of the raw public key (C.2) and of the
+	// expanded PKCS#8 key (C.1.x.2). Catches a BouncyCastle update that changes key derivation or the stored format.
+	[Theory]
+	[InlineData(PasskeyAlgorithm.MLDSA44, "MDQCAQAwCwYJYIZIAWUDBAMRBCKAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f",
+		"9f107644c1084526af3bc8098680b05499a2325a644e388fb4f970e058d19d46", "35cb529103b3a9ed502fecb438a671ff11bb05fb4afa99301d06240883a74106")]
+	[InlineData(PasskeyAlgorithm.MLDSA65, "MDQCAQAwCwYJYIZIAWUDBAMSBCKAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f",
+		"d666806e11cee19a7c989f7445f90dd419cf4d2d51db8c0fdb4c0f0a542238c9", "fae10810e47ed4b41851065b40bb60547e816ebf31b0738b4ed4af57337706ec")]
+	[InlineData(PasskeyAlgorithm.MLDSA87, "MDQCAQAwCwYJYIZIAWUDBAMTBCKAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f",
+		"91dc389cfaa01470b7f66eee45a4ae9026d154817c754dfe22298b3fa241ffcd", "8e2e40f141d1d6788d074de4124a744ee3106697ae6c01faccf855510079ecb3")]
+	public void Sign_Rfc9881SeedKey_MatchesRfcVectors(PasskeyAlgorithm alg, string seedPkcs8, string publicKeySha256, string expandedPkcs8Sha256)
+	{
+		var pem = new ProtectedString(true, "-----BEGIN PRIVATE KEY-----\n" + seedPkcs8 + "\n-----END PRIVATE KEY-----");
+		var key = (MLDsaPrivateKeyParameters)PrivateKeyPem.Load(pem);
+		var algorithm = SigningAlgorithms.Get(alg);
+
+		Assert.Equal(publicKeySha256, Sha256Hex(key.GetPublicKey().GetEncoded()));
+		Assert.Equal(expandedPkcs8Sha256, Sha256Hex(PrivateKeyInfoFactory.CreatePrivateKeyInfo(
+			key.WithPreferredFormat(MLDsaPrivateKeyParameters.Format.EncodingOnly)).GetEncoded()));
+		Assert.Equal(Convert.FromBase64String(seedPkcs8), algorithm.ToPrivateKeyInfo(key).GetEncoded());
+		Assert.True(Verify(alg, algorithm.BuildCoseKey(key.GetPublicKey()), Data, PasskeyKeys.Sign(pem, Data)));
+	}
+
+	private static string Sha256Hex(byte[] data)
+	{
+		using var sha = SHA256.Create();
+		return Org.BouncyCastle.Utilities.Encoders.Hex.ToHexString(sha.ComputeHash(data));
 	}
 
 	// A HashML-DSA key (OID id-hash-ml-dsa-*-with-sha512) loads as an ML-DSA key with prehash
