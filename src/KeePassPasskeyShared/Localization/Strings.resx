@@ -806,6 +806,9 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>Only tells websites whether this passkey counts as backed up.</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>Credential ID</value>
   </data>

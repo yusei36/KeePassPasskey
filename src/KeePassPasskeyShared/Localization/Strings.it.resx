@@ -783,6 +783,9 @@ Gruppo selezionato: il gruppo selezionato in KeePass al momento della creazione 
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>Serve solo a comunicare ai siti web se questa passkey risulta sottoposta a backup.</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Copia tutto</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>ID credenziale</value>
   </data>

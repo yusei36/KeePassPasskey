@@ -783,6 +783,9 @@
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>仅用于告知网站此通行密钥是否被视为已备份。</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>全部复制</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>凭据ID</value>
   </data>

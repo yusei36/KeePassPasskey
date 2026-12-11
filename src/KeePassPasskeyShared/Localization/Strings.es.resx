@@ -783,6 +783,9 @@ Grupo seleccionado: el grupo seleccionado en KeePass al crear la clave de paso.<
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>Solo indica a los sitios web si se considera que esta clave de paso tiene copia de seguridad.</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Copiar todo</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>Id. de credencial</value>
   </data>

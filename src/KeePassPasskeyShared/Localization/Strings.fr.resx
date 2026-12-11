@@ -783,6 +783,9 @@ Groupe sélectionné : le groupe sélectionné dans KeePass au moment de la cr�
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>Sert uniquement à indiquer aux sites web si cette clé d'accès est considérée comme sauvegardée.</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Tout copier</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>ID d'identifiant</value>
   </data>

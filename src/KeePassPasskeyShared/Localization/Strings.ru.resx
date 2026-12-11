@@ -783,6 +783,9 @@
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>Только сообщает сайтам, считается ли, что для этого ключа доступа создана резервная копия.</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Копировать все</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>Идентификатор учетных данных</value>
   </data>

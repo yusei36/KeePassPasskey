@@ -174,7 +174,7 @@ To see which [signing algorithm](#signing-algorithms) each passkey uses, choose 
 
 ### Viewing passkey details
 
-To see the details of a passkey, right-click its entry and choose **Passkey → Passkey Details...**, or double-click the entry's cell in the **Passkey Algorithm** column. The dialog shows the website, user name, signing algorithm, credential ID and user handle. Every value can be selected and copied, and a triple-click selects the whole value.
+To see the details of a passkey, right-click its entry and choose **Passkey → Passkey Details...**, or double-click the entry's cell in the **Passkey Algorithm** column. The dialog shows the website, user name, signing algorithm, credential ID and user handle. Every value can be selected and copied, and a triple-click selects the whole value. **Copy all** copies every value shown, one per line, as text.
 
 Below that, **Flags** shows what websites are told about the passkey: **Backup eligibility (BE)** and **Backup state (BS)**. They were set by the [Expert settings](#expert) when the passkey was created and only describe the passkey to websites. They don't make KeePassPasskey copy or back up the passkey anywhere. **Extensions** shows whether the passkey supports the [PRF extension](#prf-extension). The info icons explain each value.
 

@@ -783,6 +783,9 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>Informuje witryny tylko o tym, czy ten klucz dostępu jest uznawany za objęty kopią zapasową.</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Kopiuj wszystko</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>Identyfikator poświadczenia</value>
   </data>

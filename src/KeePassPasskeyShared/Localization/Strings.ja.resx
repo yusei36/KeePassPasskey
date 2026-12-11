@@ -783,6 +783,9 @@
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
     <value>このパスキーがバックアップ済みとして扱われるかどうかを Web サイトに通知するだけです。</value>
   </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>すべてコピー</value>
+  </data>
   <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
     <value>資格情報 ID</value>
   </data>
