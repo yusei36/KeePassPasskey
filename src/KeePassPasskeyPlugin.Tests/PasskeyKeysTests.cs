@@ -31,13 +31,13 @@ public class PasskeyKeysTests
 	private static readonly byte[] Data = Encoding.ASCII.GetBytes("authenticatorData || clientDataHash");
 
 	// RFC 8410 section 10.3 example key, i.e. one written by another implementation.
-	private const string Rfc8410Ed25519Pem =
+	internal const string Rfc8410Ed25519Pem =
 		"-----BEGIN PRIVATE KEY-----\n" +
 		"MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC\n" +
 		"-----END PRIVATE KEY-----";
 
 	// Written by OpenSSL 1.1.1 (ecparam -genkey -noout, genrsa, ec -pubout, rsa -pubout), i.e. by another implementation.
-	private const string OpenSslSec1P256Pem =
+	internal const string OpenSslSec1P256Pem =
 		"-----BEGIN EC PRIVATE KEY-----\n" +
 		"MHcCAQEEILaumJgSadEpaLvXnbMbq2DvPuxeNds+CqGmy5vpaTZfoAoGCCqGSM49\n" +
 		"AwEHoUQDQgAEXmgw4iZA9ZFOO2bjuwy0KSAdYB+kgLfVy99sRXYS1c653h7sFbns\n" +
@@ -50,7 +50,7 @@ public class PasskeyKeysTests
 		"gLfVy99sRXYS1c653h7sFbnswyNHUGMElUvw/5L5nycNR9vH0cI+fBprYA==\n" +
 		"-----END PUBLIC KEY-----";
 
-	private const string OpenSslPkcs1RsaPem =
+	internal const string OpenSslPkcs1RsaPem =
 		"-----BEGIN RSA PRIVATE KEY-----\n" +
 		"MIIEpAIBAAKCAQEA00xHOJSV+nOQWB4nvTLrnO+Vr4EovGxgq4hwbxbZgoUqXYj1\n" +
 		"s6YrSTZohLNhz8l9ATsBxLSVKKPPHGBzs6btoAG15BjHYvi5eh17aaqAUeaZA/aT\n" +
@@ -90,14 +90,14 @@ public class PasskeyKeysTests
 		"PQIDAQAB\n" +
 		"-----END PUBLIC KEY-----";
 
-	private const string OpenSslSec1Secp256k1Pem =
+	internal const string OpenSslSec1Secp256k1Pem =
 		"-----BEGIN EC PRIVATE KEY-----\n" +
 		"MHQCAQEEIJyQopSTwdwLQp6JvMEZDJ/2jVJ/p6bkcwtTOFXja3evoAcGBSuBBAAK\n" +
 		"oUQDQgAE8aqFTsrC7cZddd8osKzH0Fl6WTCCb7yqOQGkFnkeCYgCUjH85uaf0P8C\n" +
 		"IgOpAvBfs8S3otUUSQy1yaZ6s0kSag==\n" +
 		"-----END EC PRIVATE KEY-----";
 
-	private const string OpenSslEncryptedSec1Pem =
+	internal const string OpenSslEncryptedSec1Pem =
 		"-----BEGIN EC PRIVATE KEY-----\n" +
 		"Proc-Type: 4,ENCRYPTED\n" +
 		"DEK-Info: AES-128-CBC,B1FCDD2C71B9C27C34BCBEA50D8043C8\n" +

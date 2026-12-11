@@ -771,6 +771,9 @@ Groupe sélectionné : le groupe sélectionné dans KeePass au moment de la cr�
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Le greffon KeePass ({0}) est plus ancien que cette application ({1}). Mettez à jour le greffon KeePassPasskey dans KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Copier la clé d'accès</value>
   </data>

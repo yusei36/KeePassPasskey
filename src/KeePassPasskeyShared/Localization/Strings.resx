@@ -794,6 +794,9 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
     <value>The KeePass plugin ({0}) is older than this app ({1}). Update the KeePassPasskey plugin in KeePass.</value>
     <comment>{0} = plugin version, {1} = app version</comment>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Copy Passkey</value>
   </data>

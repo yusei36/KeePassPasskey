@@ -771,6 +771,9 @@ Grupo selecionado: o grupo selecionado no KeePass ao criar a chave de acesso.</v
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>O plug-in do KeePass ({0}) é mais antigo que este aplicativo ({1}). Atualize o plug-in KeePassPasskey no KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Copiar Chave de Acesso</value>
   </data>

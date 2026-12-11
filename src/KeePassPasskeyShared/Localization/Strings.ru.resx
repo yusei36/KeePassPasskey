@@ -771,6 +771,9 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Версия плагина KeePass ({0}) ниже версии этого приложения ({1}). Обновите плагин KeePassPasskey в KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Копировать ключ доступа</value>
   </data>

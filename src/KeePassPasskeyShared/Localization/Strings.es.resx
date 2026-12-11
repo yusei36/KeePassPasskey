@@ -771,6 +771,9 @@ Grupo seleccionado: el grupo seleccionado en KeePass al crear la clave de paso.<
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>El complemento de KeePass ({0}) es más antiguo que esta aplicación ({1}). Actualiza el complemento KeePassPasskey en KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Desconocido</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Copiar clave de paso</value>
   </data>

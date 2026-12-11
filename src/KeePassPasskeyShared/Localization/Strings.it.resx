@@ -771,6 +771,9 @@ Gruppo selezionato: il gruppo selezionato in KeePass al momento della creazione 
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Il plugin di KeePass ({0}) è meno recente di questa app ({1}). Aggiorna il plugin KeePassPasskey in KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Copia passkey</value>
   </data>

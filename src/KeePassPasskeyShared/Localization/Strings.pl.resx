@@ -771,6 +771,9 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Wtyczka programu KeePass ({0}) jest starsza niż ta aplikacja ({1}). Zaktualizuj wtyczkę KeePassPasskey w programie KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Nieznany</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Kopiuj klucz dostępu</value>
   </data>

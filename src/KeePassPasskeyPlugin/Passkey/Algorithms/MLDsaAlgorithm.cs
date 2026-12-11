@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Security.Cryptography;
 using KeePassPasskeyShared.Passkey;
+using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.Pkcs;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Generators;
@@ -17,8 +18,13 @@ namespace KeePassPasskey.Passkey.Algorithms;
 internal sealed class MLDsaAlgorithm : SigningAlgorithmBase
 {
 	private readonly MLDsaParameters _parameters;
+	private readonly DerObjectIdentifier _oid;
 
-	internal MLDsaAlgorithm(PasskeyAlgorithm id, MLDsaParameters parameters) : base(id) => _parameters = parameters;
+	internal MLDsaAlgorithm(PasskeyAlgorithm id, MLDsaParameters parameters, DerObjectIdentifier oid) : base(id)
+	{
+		_parameters = parameters;
+		_oid = oid;
+	}
 
 	internal override AsymmetricCipherKeyPair GenerateKeyPair(SecureRandom rng)
 	{
@@ -42,6 +48,8 @@ internal sealed class MLDsaAlgorithm : SigningAlgorithmBase
 	// HashML-DSA keys of the same parameter set belong here too, so Sign can refuse them by name.
 	internal override bool Matches(AsymmetricKeyParameter privateKey)
 		=> privateKey is MLDsaPrivateKeyParameters mlKey && mlKey.Parameters.ParameterSet == _parameters.ParameterSet;
+
+	internal override bool Matches(StoredKeyAlgorithm key) => _oid.Equals(key.Oid);
 
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)
 	{

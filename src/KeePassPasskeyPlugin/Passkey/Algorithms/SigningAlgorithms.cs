@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using System.Security.Cryptography;
 using KeePassPasskeyShared.Passkey;
+using Org.BouncyCastle.Asn1.Nist;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Parameters;
@@ -17,9 +18,9 @@ internal static class SigningAlgorithms
 		new EcdsaAlgorithm(PasskeyAlgorithm.ES256, "P-256", coseCurve: 1, () => new Sha256Digest()),
 		new EdDsaAlgorithm(),
 		new RsaAlgorithm(PasskeyAlgorithm.RS256, keySizeBits: 3072),
-		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA44, MLDsaParameters.ml_dsa_44),
-		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA65, MLDsaParameters.ml_dsa_65),
-		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA87, MLDsaParameters.ml_dsa_87),
+		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA44, MLDsaParameters.ml_dsa_44, NistObjectIdentifiers.id_ml_dsa_44),
+		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA65, MLDsaParameters.ml_dsa_65, NistObjectIdentifiers.id_ml_dsa_65),
+		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA87, MLDsaParameters.ml_dsa_87, NistObjectIdentifiers.id_ml_dsa_87),
 	};
 
 	internal static SigningAlgorithmBase Get(PasskeyAlgorithm id)
@@ -28,4 +29,6 @@ internal static class SigningAlgorithms
 	internal static SigningAlgorithmBase Get(AsymmetricKeyParameter privateKey)
 		=> All.FirstOrDefault(a => a.Matches(privateKey))
 			?? throw new CryptographicException($"Unsupported private key type: {privateKey.GetType().Name}");
+
+	internal static SigningAlgorithmBase Find(StoredKeyAlgorithm key) => All.FirstOrDefault(a => a.Matches(key));
 }

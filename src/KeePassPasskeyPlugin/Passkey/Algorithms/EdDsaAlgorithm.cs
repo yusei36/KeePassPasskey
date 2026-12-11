@@ -43,6 +43,8 @@ internal sealed class EdDsaAlgorithm : SigningAlgorithmBase
 
 	internal override bool Matches(AsymmetricKeyParameter privateKey) => privateKey is Ed25519PrivateKeyParameters;
 
+	internal override bool Matches(StoredKeyAlgorithm key) => EdECObjectIdentifiers.id_Ed25519.Equals(key.Oid);
+
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)
 	{
 		var signer = new Ed25519Signer();

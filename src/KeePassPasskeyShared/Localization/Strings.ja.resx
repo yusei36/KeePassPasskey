@@ -771,6 +771,9 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>KeePass プラグイン ({0}) はこのアプリ ({1}) より古いバージョンです。KeePass で KeePassPasskey プラグインを更新してください。</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>パスキーをコピー</value>
   </data>

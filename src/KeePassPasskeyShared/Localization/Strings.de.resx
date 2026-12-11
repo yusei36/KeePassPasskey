@@ -768,6 +768,9 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Das KeePass Plugin ({0}) ist älter als diese App ({1}). Aktualisieren Sie das KeePassPasskey Plugin in KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Passkey kopieren</value>
   </data>

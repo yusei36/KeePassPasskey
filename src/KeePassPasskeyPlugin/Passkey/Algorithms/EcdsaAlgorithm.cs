@@ -68,6 +68,9 @@ internal sealed class EcdsaAlgorithm : SigningAlgorithmBase
 	internal override bool Matches(AsymmetricKeyParameter privateKey)
 		=> privateKey is ECPrivateKeyParameters ecKey && ecKey.Parameters.Curve.Equals(_curve.Curve);
 
+	internal override bool Matches(StoredKeyAlgorithm key)
+		=> X9ObjectIdentifiers.IdECPublicKey.Equals(key.Oid) && _curveOid.Equals(key.CurveOid);
+
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)
 	{
 		// RFC 6979 deterministic ECDSA, DER output

@@ -25,7 +25,7 @@ internal sealed class PasskeyEntryStorage
 	private const string RpNameToken = "{RP_NAME}";
 	private const string KeePassXcPasskeyGroupName = "KeePassXC-Browser Passkeys";
 	private const string FieldCredentialId = "KPEX_PASSKEY_CREDENTIAL_ID";
-	private const string FieldPrivateKey = "KPEX_PASSKEY_PRIVATE_KEY_PEM";
+	internal const string FieldPrivateKey = "KPEX_PASSKEY_PRIVATE_KEY_PEM";
 	private const string FieldRelyingParty = "KPEX_PASSKEY_RELYING_PARTY";
 	private const string FieldUserHandle = "KPEX_PASSKEY_USER_HANDLE";
 	private const string FieldUsername = "KPEX_PASSKEY_USERNAME";

@@ -168,6 +168,10 @@ If a group has searching disabled in KeePass, passkey entries inside it won't be
 
 If multiple entries exist for the same website, KeePassPasskey uses the first one it finds during sign-in. Avoid duplicates by checking the **Passkeys** group before creating another passkey for a website.
 
+### Showing the signing algorithm
+
+To see which [signing algorithm](#signing-algorithms) each passkey uses, choose **View → Configure Columns** in KeePass and turn on **Passkey Algorithm**. The column shows names like `ES256` or `ML-DSA-65`, and for RS256 also the key size, like `RS256 (3072)`. Entries without a passkey stay empty.
+
 ### Moving or copying a passkey between entries
 
 You can move or copy the passkey data from one entry to another, for example to attach a passkey to your existing login entry for a website, or to relocate one that was saved to the wrong entry or database. Right-click a passkey entry to open the **Passkey** submenu:

@@ -771,6 +771,9 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>KeePass插件版本（{0}）低于当前应用版本（{1}），请更新KeePass中的KeePassPasskey插件。</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>复制通行密钥</value>
   </data>

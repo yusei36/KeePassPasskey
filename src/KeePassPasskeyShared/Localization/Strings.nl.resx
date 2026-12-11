@@ -771,6 +771,9 @@ Groep kiezen: selecteer de groep in KeePass bij het maken van de wachtwoordsleut
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>De KeePass-plug-in ({0}) is ouder dan deze app ({1}). Werk de KeePassPasskey-plug-in bij in KeePass.</value>
   </data>
+  <data name="KeePass_AlgorithmColumn_Unknown" xml:space="preserve">
+    <value>Onbekend</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Wachtwoordsleutel kopiëren</value>
   </data>

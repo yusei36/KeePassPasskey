@@ -31,5 +31,9 @@ internal abstract class SigningAlgorithmBase
 	// Whether a private key loaded from an entry belongs to this algorithm.
 	internal abstract bool Matches(AsymmetricKeyParameter privateKey);
 
+	internal abstract bool Matches(StoredKeyAlgorithm key);
+
+	internal virtual string DisplayName(StoredKeyAlgorithm key) => Id.DisplayName();
+
 	internal abstract byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng);
 }
