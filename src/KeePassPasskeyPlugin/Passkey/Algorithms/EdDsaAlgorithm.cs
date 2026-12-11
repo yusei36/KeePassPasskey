@@ -15,7 +15,7 @@ using PeterO.Cbor;
 
 namespace KeePassPasskey.Passkey.Algorithms;
 
-internal sealed class EdDsaAlgorithm : SigningAlgorithm
+internal sealed class EdDsaAlgorithm : SigningAlgorithmBase
 {
 	internal EdDsaAlgorithm() : base(PasskeyAlgorithm.EdDSA) { }
 
@@ -41,7 +41,9 @@ internal sealed class EdDsaAlgorithm : SigningAlgorithm
 		finally { MemUtil.ZeroByteArray(raw); }
 	}
 
-	internal override bool Owns(AsymmetricKeyParameter privateKey) => privateKey is Ed25519PrivateKeyParameters;
+	internal override bool Matches(AsymmetricKeyParameter privateKey) => privateKey is Ed25519PrivateKeyParameters;
+
+	internal override bool Matches(StoredKeyAlgorithm key) => EdECObjectIdentifiers.id_Ed25519.Equals(key.Oid);
 
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)
 	{

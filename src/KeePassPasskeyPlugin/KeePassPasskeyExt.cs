@@ -28,6 +28,7 @@ public sealed class KeePassPasskeyExt : Plugin
 	private PipeServer _pipeServer;
 	private PasskeySyncTrigger _syncTrigger;
 	private EntryMenuController _entryMenu;
+	private PasskeyAlgorithmColumn _algorithmColumn;
 	private PluginUpdateChecker _updateChecker;
 
 	// Loaded once; MemoryStream kept open for GDI+ lifetime requirement.
@@ -91,6 +92,9 @@ public sealed class KeePassPasskeyExt : Plugin
 			}
 
 			_updateChecker = new PluginUpdateChecker(_host, settingsStorage);
+
+			_algorithmColumn = new PasskeyAlgorithmColumn();
+			_host.ColumnProviderPool.Add(_algorithmColumn);
 		}
 		catch (Exception ex)
 		{
@@ -137,6 +141,8 @@ public sealed class KeePassPasskeyExt : Plugin
 		_updateChecker = null;
 		_entryMenu?.Dispose();
 		_entryMenu = null;
+		if (_algorithmColumn != null) _host.ColumnProviderPool.Remove(_algorithmColumn);
+		_algorithmColumn = null;
 		_syncTrigger?.Dispose();
 		_syncTrigger = null;
 		_pipeServer?.Stop();

@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>正在删除……</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>关闭</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>或自行复制文件：</value>
   </data>
@@ -383,14 +380,8 @@
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>表示新通行密钥能否被备份的信息，供网站参考。开启时，反馈“可备份且可同步到其他设备”。关闭时，反馈“只储存在单台设备上”。</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>可备份性（Backup Eligibility，BE）</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>开启时，向网站反馈“新通行密钥已备份”。仅在可备份性启用时有效。</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>备份状态（Backup State，BS）</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>放弃更改</value>
@@ -711,8 +702,17 @@
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>未保存的更改</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>可备份性（Backup Eligibility，BE）</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>备份状态（Backup State，BS）</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>取消</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>关闭</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>访问KeePass Plugins文件夹被拒绝。</value>
@@ -771,11 +771,71 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>KeePass插件版本（{0}）低于当前应用版本（{1}），请更新KeePass中的KeePassPasskey插件。</value>
   </data>
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>算法</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>仅用于告知网站此通行密钥是否可同步到其他设备。</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>仅用于告知网站此通行密钥是否被视为已备份。</value>
+  </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>全部复制</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>凭据ID</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>标志</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>网站获取的此通行密钥相关信息，在创建时设定。</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>此通行密钥是否支持PRF扩展。网站可借助该扩展从此通行密钥派生加密密钥。</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>通行密钥详细信息</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>用户ID</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>网站</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>复制通行密钥</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>剪切通行密钥</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>通行密钥详细信息……</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>将通行密钥粘贴到此处</value>

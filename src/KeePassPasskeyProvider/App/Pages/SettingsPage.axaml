@@ -401,7 +401,7 @@
 										</ui:FASettingsExpanderItem.Footer>
 								</ui:FASettingsExpanderItem>
 
-								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}" Content="{x:Static loc:Strings.App_Settings_BackupEligibility_Header}"
+								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}" Content="{x:Static loc:Strings.Common_BackupEligibility_Label}"
 																				 Description="{x:Static loc:Strings.App_Settings_BackupEligibility_Description}">
 										<ui:FASettingsExpanderItem.Footer>
 												<ToggleSwitch IsChecked="{Binding NewPasskeyBackupEligible}"
@@ -411,7 +411,7 @@
 										</ui:FASettingsExpanderItem.Footer>
 								</ui:FASettingsExpanderItem>
 
-								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}" Content="{x:Static loc:Strings.App_Settings_BackupState_Header}"
+								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}" Content="{x:Static loc:Strings.Common_BackupState_Label}"
 																				 Description="{x:Static loc:Strings.App_Settings_BackupState_Description}">
 										<ui:FASettingsExpanderItem.Footer>
 												<ToggleSwitch IsChecked="{Binding NewPasskeyBackupState}"

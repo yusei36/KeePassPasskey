@@ -20,8 +20,8 @@ namespace KeePassPasskey.Passkey;
 internal static class PrivateKeyPem
 {
 	internal const string Pkcs8Label = "PRIVATE KEY";
-	private const string Sec1Label = "EC PRIVATE KEY";
-	private const string Pkcs1Label = "RSA PRIVATE KEY";
+	internal const string Sec1Label = "EC PRIVATE KEY";
+	internal const string Pkcs1Label = "RSA PRIVATE KEY";
 
 	internal static ProtectedString Export(PrivateKeyInfo privateKeyInfo)
 	{
@@ -83,6 +83,16 @@ internal static class PrivateKeyPem
 	// Null when there is no such block or it carries headers (an encrypted key), so the caller tries the next form.
 	internal static byte[] DecodePem(byte[] pem, string label)
 	{
+		char[] base64 = ReadBase64Body(pem, label, out int count);
+		if (base64 == null) return null;
+		try { return Convert.FromBase64CharArray(base64, 0, count); }
+		catch (FormatException) { return null; }
+		finally { MemUtil.ZeroArray(base64); }
+	}
+
+	internal static char[] ReadBase64Body(byte[] pem, string label, out int count)
+	{
+		count = 0;
 		byte[] begin = Encoding.ASCII.GetBytes("-----BEGIN " + label + "-----");
 		byte[] end = Encoding.ASCII.GetBytes("-----END " + label + "-----");
 		int bodyStart = IndexOf(pem, begin, 0);
@@ -92,20 +102,19 @@ internal static class PrivateKeyPem
 		if (bodyEnd < 0) return null;
 
 		char[] base64 = new char[bodyEnd - bodyStart];
-		int count = 0;
-		try
+		for (int i = bodyStart; i < bodyEnd; i++)
 		{
-			for (int i = bodyStart; i < bodyEnd; i++)
+			char c = (char)pem[i];
+			if (c == '\r' || c == '\n' || c == ' ' || c == '\t') continue;
+			if (!IsBase64Char(c))
 			{
-				char c = (char)pem[i];
-				if (c == '\r' || c == '\n' || c == ' ' || c == '\t') continue;
-				if (!IsBase64Char(c)) return null;
-				base64[count++] = c;
+				MemUtil.ZeroArray(base64);
+				count = 0;
+				return null;
 			}
-			return Convert.FromBase64CharArray(base64, 0, count);
+			base64[count++] = c;
 		}
-		catch (FormatException) { return null; }
-		finally { MemUtil.ZeroArray(base64); }
+		return base64;
 	}
 
 	private static bool IsBase64Char(char c)

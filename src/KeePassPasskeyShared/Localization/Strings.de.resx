@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Wird entfernt...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Schließen</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>Oder kopieren Sie die Datei selbst:</value>
   </data>
@@ -383,14 +380,8 @@ Eine Website, die nur ausgeschaltete Algorithmen akzeptiert, kann keinen Passkey
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>Eingeschaltet wird Websites mitgeteilt, dass ein neuer Passkey gesichert und mit Ihren anderen Geräten synchronisiert werden darf. Ausgeschaltet wird ihnen mitgeteilt, dass er nur auf einem einzigen Gerät gespeichert ist.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Sicherungsberechtigung (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>Eingeschaltet wird Websites mitgeteilt, dass ein neuer Passkey bereits gesichert ist. Nur verfügbar, solange "Sicherungsberechtigung" eingeschaltet ist.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Sicherungsstatus (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Änderungen verwerfen</value>
@@ -708,8 +699,17 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Ungespeicherte Änderungen</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Sicherungsberechtigung (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Sicherungsstatus (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Abbrechen</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>Der Zugriff auf den Plugins Ordner von KeePass wurde verweigert.</value>
@@ -768,11 +768,71 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Das KeePass Plugin ({0}) ist älter als diese App ({1}). Aktualisieren Sie das KeePassPasskey Plugin in KeePass.</value>
   </data>
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>Algorithmus</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>Teilt Websites nur mit, ob dieser Passkey mit anderen Geräten synchronisiert werden darf.</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>Teilt Websites nur mit, ob dieser Passkey als gesichert gilt.</value>
+  </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Alles kopieren</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>Anmeldedaten-ID</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>Erweiterungen</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Informationen, die Websites über diesen Passkey erhalten, festgelegt bei seiner Erstellung.</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>Verfügbar</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>Ob dieser Passkey die PRF-Erweiterung unterstützt, mit der Websites aus dem Passkey Verschlüsselungsschlüssel ableiten können.</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>Passkey Details</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>Benutzer-ID</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Passkey kopieren</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>Passkey ausschneiden</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>Passkey Details...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>Passkey hier einfügen</value>

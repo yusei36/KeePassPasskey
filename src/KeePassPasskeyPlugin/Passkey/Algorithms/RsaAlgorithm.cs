@@ -16,7 +16,7 @@ using PeterO.Cbor;
 namespace KeePassPasskey.Passkey.Algorithms;
 
 // RSASSA-PKCS1-v1_5 with SHA-256.
-internal sealed class RsaAlgorithm : SigningAlgorithm
+internal sealed class RsaAlgorithm : SigningAlgorithmBase
 {
 	private readonly int _keySizeBits;
 
@@ -47,7 +47,11 @@ internal sealed class RsaAlgorithm : SigningAlgorithm
 		return new PrivateKeyInfo(algId, rsaStruct.ToAsn1Object());
 	}
 
-	internal override bool Owns(AsymmetricKeyParameter privateKey) => privateKey is RsaPrivateCrtKeyParameters;
+	internal override bool Matches(AsymmetricKeyParameter privateKey) => privateKey is RsaPrivateCrtKeyParameters;
+
+	internal override bool Matches(StoredKeyAlgorithm key) => PkcsObjectIdentifiers.RsaEncryption.Equals(key.Oid);
+
+	internal override string DisplayName(StoredKeyAlgorithm key) => $"{Id.DisplayName()} ({key.RsaKeySizeBits})";
 
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)
 	{

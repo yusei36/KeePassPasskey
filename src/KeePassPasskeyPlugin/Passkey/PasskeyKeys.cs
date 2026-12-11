@@ -8,10 +8,9 @@ using Org.BouncyCastle.Security;
 
 namespace KeePassPasskey.Passkey;
 
-internal static class PasskeyKeyHelper
+internal static class PasskeyKeys
 {
-	// Straight from the OS generator (RNGCryptoServiceProvider, safe to share between threads):
-	// new SecureRandom() would be a SHA-256 PRNG seeded once and kept in memory for the life of KeePass.
+	// Uses the OS random generator. Just "new SecureRandom()" would keep a seeded PRNG state in memory for the life of KeePass.
 	private static readonly SecureRandom Rng = new SecureRandom(new CryptoApiRandomGenerator());
 
 	// The private key as PKCS#8 PEM for the entry, and the public key as the COSE key for the website.
@@ -25,6 +24,6 @@ internal static class PasskeyKeyHelper
 	internal static byte[] Sign(ProtectedString privateKey, byte[] dataToSign)
 	{
 		var key = PrivateKeyPem.Load(privateKey);
-		return SigningAlgorithms.For(key).Sign(key, dataToSign, Rng);
+		return SigningAlgorithms.Get(key).Sign(key, dataToSign, Rng);
 	}
 }

@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Удаление...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Закрыть</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>Или скопируйте файл самостоятельно:</value>
   </data>
@@ -383,14 +380,8 @@
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>Если параметр включен, сайтам сообщается, что для нового ключа доступа разрешены резервное копирование и синхронизация с другими вашими устройствами. Если отключен, им сообщается, что ключ доступа сохранен только на одном устройстве.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Возможность резервного копирования (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>Если параметр включен, сайтам сообщается, что для нового ключа доступа уже создана резервная копия. Доступно, только если параметр "Возможность резервного копирования" включен.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Состояние резервного копирования (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Отменить изменения</value>
@@ -711,8 +702,17 @@
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Несохраненные изменения</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Возможность резервного копирования (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Состояние резервного копирования (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Отмена</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Закрыть</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>Отказано в доступе к папке Plugins программы KeePass.</value>
@@ -771,11 +771,71 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>Версия плагина KeePass ({0}) ниже версии этого приложения ({1}). Обновите плагин KeePassPasskey в KeePass.</value>
   </data>
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>Алгоритм</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>Только сообщает сайтам, разрешено ли синхронизировать этот ключ доступа с другими устройствами.</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>Только сообщает сайтам, считается ли, что для этого ключа доступа создана резервная копия.</value>
+  </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>Копировать все</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>Идентификатор учетных данных</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>Расширения</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>Флаги</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Сведения об этом ключе доступа, которые получают сайты. Задаются при его создании.</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>Показывает, поддерживает ли этот ключ доступа расширение PRF, с помощью которого сайты могут формировать ключи шифрования на основе этого ключа доступа.</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>Сведения о ключе доступа</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>Идентификатор пользователя</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Сайт</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>Копировать ключ доступа</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>Вырезать ключ доступа</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>Сведения о ключе доступа...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>Вставить ключ доступа сюда</value>

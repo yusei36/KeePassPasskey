@@ -17,7 +17,7 @@ public class PasskeyPrivateKeyStorageTests
 	[Fact]
 	public void ExtractCredential_KeepsEntryProtectedString()
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.ES256);
+		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.ES256);
 		var entry = new PwEntry(true, true);
 		entry.Strings.Set(FieldPrivateKey, privateKey);
 
@@ -37,7 +37,7 @@ public class PasskeyPrivateKeyStorageTests
 	[Fact]
 	public void ApplyPasskeyFields_ProtectedKey_IsCopiedWithoutDecrypting()
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.EdDSA);
+		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.EdDSA);
 		var target = new PwEntry(true, true);
 
 		PasskeyEntryStorage.ApplyPasskeyFields(target, NewCredential(privateKey));
@@ -48,7 +48,7 @@ public class PasskeyPrivateKeyStorageTests
 	[Fact]
 	public void ApplyPasskeyFields_UnprotectedKey_IsProtectedOnTarget()
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.ES256);
+		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.ES256);
 		var unprotected = privateKey.WithProtection(false);
 		var target = new PwEntry(true, true);
 

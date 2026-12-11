@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>削除しています...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>閉じる</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>ファイルを手動でコピーする場合:</value>
   </data>
@@ -383,14 +380,8 @@
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>オンの場合、新しいパスキーはバックアップして他のデバイスと同期できるものとして Web サイトに通知されます。オフの場合、1 台のデバイスにのみ保存されるものとして通知されます。</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>バックアップ可能 (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>オンの場合、新しいパスキーは既にバックアップされているものとして Web サイトに通知されます。[バックアップ可能] がオンの場合のみ使用できます。</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>バックアップ状態 (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>変更を破棄</value>
@@ -711,8 +702,17 @@
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>保存されていない変更</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>バックアップ可能 (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>バックアップ状態 (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>キャンセル</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>閉じる</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>KeePass の Plugins フォルダーへのアクセスが拒否されました。</value>
@@ -771,11 +771,71 @@
   <data name="Common_Version_PluginOlder" xml:space="preserve">
     <value>KeePass プラグイン ({0}) はこのアプリ ({1}) より古いバージョンです。KeePass で KeePassPasskey プラグインを更新してください。</value>
   </data>
+  <data name="KeePass_Algorithm_Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="KeePass_Details_Algorithm_Label" xml:space="preserve">
+    <value>アルゴリズム</value>
+  </data>
+  <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
+    <value>このパスキーを他のデバイスと同期できるかどうかを Web サイトに通知するだけです。</value>
+  </data>
+  <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
+    <value>このパスキーがバックアップ済みとして扱われるかどうかを Web サイトに通知するだけです。</value>
+  </data>
+  <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
+    <value>すべてコピー</value>
+  </data>
+  <data name="KeePass_Details_CredentialId_Label" xml:space="preserve">
+    <value>資格情報 ID</value>
+  </data>
+  <data name="KeePass_Details_Extensions_Header" xml:space="preserve">
+    <value>拡張機能</value>
+  </data>
+  <data name="KeePass_Details_Flags_Header" xml:space="preserve">
+    <value>フラグ</value>
+  </data>
+  <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
+    <value>Web サイトが受け取るこのパスキーの情報です。パスキーの作成時に設定されます。</value>
+  </data>
+  <data name="KeePass_Details_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="KeePass_Details_Prf_Available" xml:space="preserve">
+    <value>利用可能</value>
+  </data>
+  <data name="KeePass_Details_Prf_Label" xml:space="preserve">
+    <value>PRF</value>
+  </data>
+  <data name="KeePass_Details_Prf_NotAvailable" xml:space="preserve">
+    <value>利用不可</value>
+  </data>
+  <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
+    <value>このパスキーが PRF 拡張機能に対応しているかどうかを示します。PRF 拡張機能を使用すると、Web サイトはこのパスキーから暗号化キーを導出できます。</value>
+  </data>
+  <data name="KeePass_Details_Title" xml:space="preserve">
+    <value>パスキーの詳細</value>
+  </data>
+  <data name="KeePass_Details_UserHandle_Label" xml:space="preserve">
+    <value>ユーザー ID</value>
+  </data>
+  <data name="KeePass_Details_UserName_Label" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="KeePass_Details_Website_Label" xml:space="preserve">
+    <value>Web サイト</value>
+  </data>
+  <data name="KeePass_Details_Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
   <data name="KeePass_EntryMenu_Copy" xml:space="preserve">
     <value>パスキーをコピー</value>
   </data>
   <data name="KeePass_EntryMenu_Cut" xml:space="preserve">
     <value>パスキーを切り取り</value>
+  </data>
+  <data name="KeePass_EntryMenu_Details" xml:space="preserve">
+    <value>パスキーの詳細...</value>
   </data>
   <data name="KeePass_EntryMenu_Paste" xml:space="preserve">
     <value>ここにパスキーを貼り付け</value>

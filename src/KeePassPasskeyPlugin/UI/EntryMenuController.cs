@@ -21,6 +21,7 @@ internal sealed class EntryMenuController : IDisposable
 	private readonly PasskeyEntryStorage _storage;
 
 	private ToolStripMenuItem _rootItem;
+	private ToolStripMenuItem _detailsItem;
 	private ToolStripMenuItem _cutItem;
 	private ToolStripMenuItem _copyItem;
 	private ToolStripMenuItem _pasteItem;
@@ -43,6 +44,9 @@ internal sealed class EntryMenuController : IDisposable
 	{
 		if (_rootItem != null) return _rootItem;
 
+		_detailsItem = new ToolStripMenuItem(Strings.KeePass_EntryMenu_Details, KeePassIcons.Get("B16x16_KGPG_Info"));
+		_detailsItem.Click += OnDetails;
+
 		_cutItem = new ToolStripMenuItem(Strings.KeePass_EntryMenu_Cut, KeePassIcons.Get("B16x16_Cut"));
 		_cutItem.Click += OnCut;
 
@@ -56,6 +60,8 @@ internal sealed class EntryMenuController : IDisposable
 		_removeItem.Click += OnRemove;
 
 		_rootItem = new ToolStripMenuItem(Strings.KeePass_EntryMenu_Root, KeePassIcons.GetEntryIcon(_host, PwIcon.MultiKeys));
+		_rootItem.DropDownItems.Add(_detailsItem);
+		_rootItem.DropDownItems.Add(new ToolStripSeparator());
 		_rootItem.DropDownItems.Add(_cutItem);
 		_rootItem.DropDownItems.Add(_copyItem);
 		_rootItem.DropDownItems.Add(_pasteItem);
@@ -65,6 +71,8 @@ internal sealed class EntryMenuController : IDisposable
 		UpdateMenuState();
 		return _rootItem;
 	}
+
+	private void OnDetails(object sender, EventArgs e) => PasskeyDetailsForm.ShowFor(GetSingleSelectedEntry());
 
 	private void OnCut(object sender, EventArgs e) => SetSource(cut: true);
 
@@ -153,7 +161,9 @@ internal sealed class EntryMenuController : IDisposable
 		_cutItem.Enabled = true;
 		_copyItem.Enabled = true;
 		_pasteItem.Enabled = hasSource && entry != null && !ReferenceEquals(entry, _sourceEntry);
-		_removeItem.Enabled = entry != null && PasskeyEntryStorage.EntryHasPasskey(entry);
+		bool hasPasskey = entry != null && PasskeyEntryStorage.EntryHasPasskey(entry);
+		_removeItem.Enabled = hasPasskey;
+		_detailsItem.Enabled = hasPasskey;
 
 		if (hasSource)
 		{
@@ -187,6 +197,7 @@ internal sealed class EntryMenuController : IDisposable
 
 		_host.MainWindow.UIStateUpdated -= OnUIStateUpdated;
 
+		if (_detailsItem != null) _detailsItem.Click -= OnDetails;
 		if (_cutItem != null) _cutItem.Click -= OnCut;
 		if (_copyItem != null) _copyItem.Click -= OnCopy;
 		if (_pasteItem != null) _pasteItem.Click -= OnPaste;

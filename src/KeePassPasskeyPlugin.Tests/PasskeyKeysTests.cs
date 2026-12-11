@@ -27,18 +27,18 @@ using Xunit;
 
 namespace KeePassPasskeyPlugin.Tests;
 
-public class PasskeyKeyHelperTests
+public class PasskeyKeysTests
 {
 	private static readonly byte[] Data = Encoding.ASCII.GetBytes("authenticatorData || clientDataHash");
 
 	// RFC 8410 section 10.3 example key, i.e. one written by another implementation.
-	private const string Rfc8410Ed25519Pem =
+	internal const string Rfc8410Ed25519Pem =
 		"-----BEGIN PRIVATE KEY-----\n" +
 		"MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC\n" +
 		"-----END PRIVATE KEY-----";
 
 	// Written by OpenSSL 1.1.1 (ecparam -genkey -noout, genrsa, ec -pubout, rsa -pubout), i.e. by another implementation.
-	private const string OpenSslSec1P256Pem =
+	internal const string OpenSslSec1P256Pem =
 		"-----BEGIN EC PRIVATE KEY-----\n" +
 		"MHcCAQEEILaumJgSadEpaLvXnbMbq2DvPuxeNds+CqGmy5vpaTZfoAoGCCqGSM49\n" +
 		"AwEHoUQDQgAEXmgw4iZA9ZFOO2bjuwy0KSAdYB+kgLfVy99sRXYS1c653h7sFbns\n" +
@@ -51,7 +51,7 @@ public class PasskeyKeyHelperTests
 		"gLfVy99sRXYS1c653h7sFbnswyNHUGMElUvw/5L5nycNR9vH0cI+fBprYA==\n" +
 		"-----END PUBLIC KEY-----";
 
-	private const string OpenSslPkcs1RsaPem =
+	internal const string OpenSslPkcs1RsaPem =
 		"-----BEGIN RSA PRIVATE KEY-----\n" +
 		"MIIEpAIBAAKCAQEA00xHOJSV+nOQWB4nvTLrnO+Vr4EovGxgq4hwbxbZgoUqXYj1\n" +
 		"s6YrSTZohLNhz8l9ATsBxLSVKKPPHGBzs6btoAG15BjHYvi5eh17aaqAUeaZA/aT\n" +
@@ -91,14 +91,14 @@ public class PasskeyKeyHelperTests
 		"PQIDAQAB\n" +
 		"-----END PUBLIC KEY-----";
 
-	private const string OpenSslSec1Secp256k1Pem =
+	internal const string OpenSslSec1Secp256k1Pem =
 		"-----BEGIN EC PRIVATE KEY-----\n" +
 		"MHQCAQEEIJyQopSTwdwLQp6JvMEZDJ/2jVJ/p6bkcwtTOFXja3evoAcGBSuBBAAK\n" +
 		"oUQDQgAE8aqFTsrC7cZddd8osKzH0Fl6WTCCb7yqOQGkFnkeCYgCUjH85uaf0P8C\n" +
 		"IgOpAvBfs8S3otUUSQy1yaZ6s0kSag==\n" +
 		"-----END EC PRIVATE KEY-----";
 
-	private const string OpenSslEncryptedSec1Pem =
+	internal const string OpenSslEncryptedSec1Pem =
 		"-----BEGIN EC PRIVATE KEY-----\n" +
 		"Proc-Type: 4,ENCRYPTED\n" +
 		"DEK-Info: AES-128-CBC,B1FCDD2C71B9C27C34BCBEA50D8043C8\n" +
@@ -132,9 +132,9 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(Algorithms))]
 	public void GenerateKeyPair_SignatureVerifiesWithPublicKey(PasskeyAlgorithm alg)
 	{
-		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeys.GenerateKeyPair(alg);
 
-		byte[] signature = PasskeyKeyHelper.Sign(privateKey, Data);
+		byte[] signature = PasskeyKeys.Sign(privateKey, Data);
 
 		Assert.True(Verify(alg, coseKey, Data, signature));
 	}
@@ -143,7 +143,7 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(Algorithms))]
 	public void GenerateKeyPair_StoresProtectedPkcs8Pem(PasskeyAlgorithm alg)
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(alg);
 
 		Assert.True(privateKey.IsProtected);
 		string pem = privateKey.ReadString();
@@ -157,17 +157,17 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(Algorithms))]
 	public void Sign_LfLineEndingsWithoutTrailingNewline_LoadsSameKey(PasskeyAlgorithm alg)
 	{
-		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeys.GenerateKeyPair(alg);
 		var relaxed = new ProtectedString(true, privateKey.ReadString().Replace("\r\n", "\n").TrimEnd());
 
-		Assert.True(Verify(alg, coseKey, Data, PasskeyKeyHelper.Sign(relaxed, Data)));
+		Assert.True(Verify(alg, coseKey, Data, PasskeyKeys.Sign(relaxed, Data)));
 	}
 
 	[Theory]
 	[MemberData(nameof(MLDsaAlgorithms))]
 	public void GenerateKeyPair_MLDsa_ReturnsAkpCoseKeyWithPublicKeyOnly(PasskeyAlgorithm alg)
 	{
-		var (_, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (_, coseKey) = PasskeyKeys.GenerateKeyPair(alg);
 
 		var map = CBORObject.DecodeFromBytes(coseKey);
 
@@ -184,7 +184,7 @@ public class PasskeyKeyHelperTests
 	[InlineData(PasskeyAlgorithm.ES512, 3, 66)]
 	public void GenerateKeyPair_Ecdsa_ReturnsEc2CoseKey(PasskeyAlgorithm alg, int coseCurve, int coordinateLength)
 	{
-		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.GenerateKeyPair(alg).coseKey);
+		var map = CBORObject.DecodeFromBytes(PasskeyKeys.GenerateKeyPair(alg).coseKey);
 
 		Assert.Equal(5, map.Count);
 		Assert.Equal(2, map[CBORObject.FromObject(1)].AsInt32());   // kty: EC2
@@ -196,7 +196,7 @@ public class PasskeyKeyHelperTests
 	[Fact]
 	public void GenerateKeyPair_EdDSA_ReturnsOkpCoseKey()
 	{
-		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.EdDSA).coseKey);
+		var map = CBORObject.DecodeFromBytes(PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.EdDSA).coseKey);
 
 		Assert.Equal(4, map.Count);
 		Assert.Equal(1, map[CBORObject.FromObject(1)].AsInt32());   // kty: OKP
@@ -207,7 +207,7 @@ public class PasskeyKeyHelperTests
 	[Fact]
 	public void GenerateKeyPair_RS256_ReturnsRsaCoseKey()
 	{
-		var map = CBORObject.DecodeFromBytes(PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.RS256).coseKey);
+		var map = CBORObject.DecodeFromBytes(PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.RS256).coseKey);
 
 		Assert.Equal(4, map.Count);
 		Assert.Equal(3, map[CBORObject.FromObject(1)].AsInt32());   // kty: RSA
@@ -220,7 +220,7 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(MLDsaAlgorithms))]
 	public void GenerateKeyPair_MLDsa_StoresSeedOnlyPkcs8(PasskeyAlgorithm alg)
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(alg);
 
 		var info = PrivateKeyInfo.GetInstance(PrivateKeyPem.DecodePem(privateKey.ReadUtf8(), "PRIVATE KEY"));
 
@@ -234,10 +234,10 @@ public class PasskeyKeyHelperTests
 	[MemberData(nameof(MLDsaAlgorithms))]
 	public void Sign_MLDsa_IsHedged(PasskeyAlgorithm alg)
 	{
-		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeys.GenerateKeyPair(alg);
 
-		byte[] first = PasskeyKeyHelper.Sign(privateKey, Data);
-		byte[] second = PasskeyKeyHelper.Sign(privateKey, Data);
+		byte[] first = PasskeyKeys.Sign(privateKey, Data);
+		byte[] second = PasskeyKeys.Sign(privateKey, Data);
 
 		Assert.NotEqual(first, second);
 		Assert.Equal(MLDsaSignatureLength(alg), first.Length);
@@ -251,12 +251,12 @@ public class PasskeyKeyHelperTests
 	[InlineData(PasskeyAlgorithm.MLDSA87, MLDsaPrivateKeyParameters.Format.EncodingOnly)]
 	public void Sign_ForeignMLDsaPkcs8Forms_VerifiesWithPublicKey(PasskeyAlgorithm alg, MLDsaPrivateKeyParameters.Format format)
 	{
-		var (privateKey, coseKey) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, coseKey) = PasskeyKeys.GenerateKeyPair(alg);
 		var key = ((MLDsaPrivateKeyParameters)ReadPem(privateKey.ReadString())).WithPreferredFormat(format);
 		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
 		var foreign = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
-		Assert.True(Verify(alg, coseKey, Data, PasskeyKeyHelper.Sign(foreign, Data)));
+		Assert.True(Verify(alg, coseKey, Data, PasskeyKeys.Sign(foreign, Data)));
 	}
 
 	// A HashML-DSA key (OID id-hash-ml-dsa-*-with-sha512) loads as an ML-DSA key with prehash
@@ -270,7 +270,7 @@ public class PasskeyKeyHelperTests
 		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
 		var hashKey = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
-		var ex = Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(hashKey, Data));
+		var ex = Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(hashKey, Data));
 		Assert.Contains("HashML-DSA", ex.Message);
 	}
 
@@ -280,7 +280,7 @@ public class PasskeyKeyHelperTests
 		var privateKey = new ProtectedString(true, Rfc8410Ed25519Pem);
 		var parsed = (Ed25519PrivateKeyParameters)ReadPem(Rfc8410Ed25519Pem);
 
-		byte[] signature = PasskeyKeyHelper.Sign(privateKey, Data);
+		byte[] signature = PasskeyKeys.Sign(privateKey, Data);
 
 		var verifier = new Ed25519Signer();
 		verifier.Init(false, parsed.GeneratePublicKey());
@@ -295,7 +295,7 @@ public class PasskeyKeyHelperTests
 	[InlineData(PasskeyAlgorithm.RS256)]
 	public void Sign_NonPkcs8Pem_FallsBackToSameKey(PasskeyAlgorithm alg)
 	{
-		var (privateKey, _) = PasskeyKeyHelper.GenerateKeyPair(alg);
+		var (privateKey, _) = PasskeyKeys.GenerateKeyPair(alg);
 		var key = ReadPem(privateKey.ReadString());
 		var sw = new StringWriter();
 		new PemWriter(sw).WriteObject(key);
@@ -303,7 +303,7 @@ public class PasskeyKeyHelperTests
 
 		var legacy = new ProtectedString(true, sw.ToString());
 
-		Assert.Equal(PasskeyKeyHelper.Sign(privateKey, Data), PasskeyKeyHelper.Sign(legacy, Data));
+		Assert.Equal(PasskeyKeys.Sign(privateKey, Data), PasskeyKeys.Sign(legacy, Data));
 	}
 
 	// A key written by another implementation is signed with the hash its curve calls for.
@@ -314,7 +314,7 @@ public class PasskeyKeyHelperTests
 	{
 		var (key, pem) = ForeignEcKey(NistNamedCurves.GetOid(curveName), NistNamedCurves.GetByName(curveName));
 
-		byte[] signature = PasskeyKeyHelper.Sign(pem, Data);
+		byte[] signature = PasskeyKeys.Sign(pem, Data);
 
 		var verifier = new DsaDigestSigner(new ECDsaSigner(), digestBits == 384 ? new Sha384Digest() : new Sha512Digest());
 		verifier.Init(false, new ECPublicKeyParameters(key.Parameters.G.Multiply(key.D).Normalize(), key.Parameters));
@@ -328,7 +328,7 @@ public class PasskeyKeyHelperTests
 		var sec1 = new ECPrivateKeyStructure(256, new BigInteger(1, Enumerable.Repeat((byte)7, 32).ToArray()));
 		var pem = new ProtectedString(true, PrivateKeyPem.EncodePem(sec1.GetEncoded(), "EC PRIVATE KEY"));
 
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(pem, Data));
 	}
 
 	[Fact]
@@ -336,7 +336,7 @@ public class PasskeyKeyHelperTests
 	{
 		var pem = new ProtectedString(true, PrivateKeyPem.EncodePem(new byte[] { 0x30, 0x00 }, "DSA PRIVATE KEY"));
 
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(pem, Data));
 	}
 
 	[Fact]
@@ -349,7 +349,7 @@ public class PasskeyKeyHelperTests
 
 	private static void AssertVerifies(string privatePem, string publicPem, ISigner verifier)
 	{
-		byte[] signature = PasskeyKeyHelper.Sign(new ProtectedString(true, privatePem), Data);
+		byte[] signature = PasskeyKeys.Sign(new ProtectedString(true, privatePem), Data);
 
 		verifier.Init(false, ReadPem(publicPem));
 		verifier.BlockUpdate(Data, 0, Data.Length);
@@ -361,7 +361,7 @@ public class PasskeyKeyHelperTests
 	[InlineData(OpenSslEncryptedSec1Pem)]
 	public void Sign_UnusableSec1Key_Throws(string pem)
 	{
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(new ProtectedString(true, pem), Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(new ProtectedString(true, pem), Data));
 	}
 
 	[Theory]
@@ -372,7 +372,7 @@ public class PasskeyKeyHelperTests
 	{
 		var pem = new ProtectedString(true, PrivateKeyPem.EncodePem(new byte[] { 0x30, 0x03, 0x02, 0x01 }, label));
 
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(pem, Data));
 	}
 
 	// Passkeys created before the 3072-bit default keep their 2048-bit key.
@@ -385,7 +385,7 @@ public class PasskeyKeyHelperTests
 		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(pair.Private).GetEncoded();
 		var rsa2048 = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
 
-		byte[] signature = PasskeyKeyHelper.Sign(rsa2048, Data);
+		byte[] signature = PasskeyKeys.Sign(rsa2048, Data);
 
 		Assert.Equal(256, signature.Length);
 		var verifier = new RsaDigestSigner(new Sha256Digest());
@@ -400,7 +400,7 @@ public class PasskeyKeyHelperTests
 	{
 		var (_, pem) = ForeignEcKey(SecObjectIdentifiers.SecP256k1, SecNamedCurves.GetByName("secp256k1"));
 
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(pem, Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(pem, Data));
 	}
 
 	private static (ECPrivateKeyParameters key, ProtectedString pem) ForeignEcKey(DerObjectIdentifier oid, X9ECParameters curve)
@@ -415,19 +415,19 @@ public class PasskeyKeyHelperTests
 	[Fact]
 	public void Sign_NullKey_Throws()
 	{
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(null, Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(null, Data));
 	}
 
 	[Fact]
 	public void Sign_EmptyKey_Throws()
 	{
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(ProtectedString.EmptyEx, Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(ProtectedString.EmptyEx, Data));
 	}
 
 	[Fact]
 	public void Sign_NotAKey_Throws()
 	{
-		Assert.Throws<CryptographicException>(() => PasskeyKeyHelper.Sign(new ProtectedString(true, "not a key"), Data));
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(new ProtectedString(true, "not a key"), Data));
 	}
 
 	// Pins the layout the former PemWriter-based export produced, so stored keys stay byte-identical.

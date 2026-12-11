@@ -8,9 +8,9 @@ using PeterO.Cbor;
 
 namespace KeePassPasskey.Passkey.Algorithms;
 
-internal abstract class SigningAlgorithm
+internal abstract class SigningAlgorithmBase
 {
-	protected SigningAlgorithm(PasskeyAlgorithm id) => Id = id;
+	protected SigningAlgorithmBase(PasskeyAlgorithm id) => Id = id;
 
 	internal PasskeyAlgorithm Id { get; }
 
@@ -24,13 +24,16 @@ internal abstract class SigningAlgorithm
 		return map.EncodeToBytes(new CBOREncodeOptions("ctap2canonical=true"));
 	}
 
-	// kty and the key material; BuildCoseKey writes alg.
 	protected abstract void WriteCoseKey(CBORObject map, AsymmetricKeyParameter publicKey);
 
 	internal abstract PrivateKeyInfo ToPrivateKeyInfo(AsymmetricKeyParameter privateKey);
 
 	// Whether a private key loaded from an entry belongs to this algorithm.
-	internal abstract bool Owns(AsymmetricKeyParameter privateKey);
+	internal abstract bool Matches(AsymmetricKeyParameter privateKey);
+
+	internal abstract bool Matches(StoredKeyAlgorithm key);
+
+	internal virtual string DisplayName(StoredKeyAlgorithm key) => Id.DisplayName();
 
 	internal abstract byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng);
 }
