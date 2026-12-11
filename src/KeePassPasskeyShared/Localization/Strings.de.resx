@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Wird entfernt...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Schließen</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>Oder kopieren Sie die Datei selbst:</value>
   </data>
@@ -383,14 +380,8 @@ Eine Website, die nur ausgeschaltete Algorithmen akzeptiert, kann keinen Passkey
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>Eingeschaltet wird Websites mitgeteilt, dass ein neuer Passkey gesichert und mit Ihren anderen Geräten synchronisiert werden darf. Ausgeschaltet wird ihnen mitgeteilt, dass er nur auf einem einzigen Gerät gespeichert ist.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Sicherungsberechtigung (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>Eingeschaltet wird Websites mitgeteilt, dass ein neuer Passkey bereits gesichert ist. Nur verfügbar, solange "Sicherungsberechtigung" eingeschaltet ist.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Sicherungsstatus (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Änderungen verwerfen</value>
@@ -708,8 +699,17 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Ungespeicherte Änderungen</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Sicherungsberechtigung (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Sicherungsstatus (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Abbrechen</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>Der Zugriff auf den Plugins Ordner von KeePass wurde verweigert.</value>

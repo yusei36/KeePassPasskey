@@ -118,9 +118,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Removing...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Close</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>Or copy the file yourself:</value>
   </data>
@@ -394,14 +391,8 @@ A website that accepts only algorithms that are off can't create a passkey.</val
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>When on, websites are told that a new passkey is allowed to be backed up and synced to your other devices. When off, they are told it is saved on a single device only.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Backup eligibility (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>When on, websites are told that a new passkey is already backed up. Only available while "Backup eligibility" is on.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Backup state (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Discard changes</value>
@@ -729,8 +720,17 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Unsaved changes</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Backup eligibility (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Backup state (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Cancel</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>Access to the KeePass Plugins folder was denied.</value>

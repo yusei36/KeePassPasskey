@@ -42,7 +42,7 @@ internal static class DialogService
 			Title = Strings.App_InstallDialog_Title,
 			Content = new Dialogs.PluginInstallDialog { DataContext = viewModel },
 			SecondaryButtonText = Strings.App_InstallDialog_RemoveButton,
-			CloseButtonText = Strings.App_InstallDialog_CloseButton,
+			CloseButtonText = Strings.Common_Close,
 		};
 
 		void SyncButtons()

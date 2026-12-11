@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Trwa usuwanie...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Zamknij</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>Możesz też skopiować plik samodzielnie:</value>
   </data>
@@ -383,14 +380,8 @@ Witryna, która akceptuje tylko wyłączone algorytmy, nie może utworzyć klucz
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>Gdy opcja jest włączona, witryny otrzymują informację, że można utworzyć kopię zapasową nowego klucza dostępu i zsynchronizować go z innymi urządzeniami. Gdy jest wyłączona, otrzymują informację, że klucz dostępu jest zapisany tylko na jednym urządzeniu.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Możliwość utworzenia kopii zapasowej (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>Gdy opcja jest włączona, witryny otrzymują informację, że kopia zapasowa nowego klucza dostępu już istnieje. Dostępne tylko wtedy, gdy opcja "Możliwość utworzenia kopii zapasowej" jest włączona.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Stan kopii zapasowej (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Odrzuć zmiany</value>
@@ -711,8 +702,17 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Niezapisane zmiany</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Możliwość utworzenia kopii zapasowej (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Stan kopii zapasowej (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Anuluj</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Zamknij</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>Odmowa dostępu do folderu Plugins programu KeePass.</value>

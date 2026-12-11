@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Rimozione in corso...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Chiudi</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>Oppure copia il file manualmente:</value>
   </data>
@@ -383,14 +380,8 @@ Un sito web che accetta solo algoritmi disattivati non può creare una passkey.<
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>Se l'opzione è attivata, ai siti web viene comunicato che una nuova passkey può essere sottoposta a backup e sincronizzata con gli altri tuoi dispositivi. Se è disattivata, viene comunicato che è salvata su un solo dispositivo.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Idoneità al backup (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>Se l'opzione è attivata, ai siti web viene comunicato che per una nuova passkey è già stato eseguito il backup. Disponibile solo quando "Idoneità al backup" è attivata.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Stato del backup (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Annulla modifiche</value>
@@ -711,8 +702,17 @@ Gruppo selezionato: il gruppo selezionato in KeePass al momento della creazione 
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Modifiche non salvate</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Idoneità al backup (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Stato del backup (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Annulla</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Chiudi</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>L'accesso alla cartella Plugins di KeePass è stato negato.</value>

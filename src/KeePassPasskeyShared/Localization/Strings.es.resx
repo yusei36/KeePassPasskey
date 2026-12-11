@@ -115,9 +115,6 @@
   <data name="App_InstallDialog_Busy_Removing" xml:space="preserve">
     <value>Quitando...</value>
   </data>
-  <data name="App_InstallDialog_CloseButton" xml:space="preserve">
-    <value>Cerrar</value>
-  </data>
   <data name="App_InstallDialog_CopyYourselfLabel" xml:space="preserve">
     <value>O copia el archivo manualmente:</value>
   </data>
@@ -383,14 +380,8 @@ Un sitio web que solo acepta algoritmos desactivados no puede crear una clave de
   <data name="App_Settings_BackupEligibility_Description" xml:space="preserve">
     <value>Si está activado, se indica a los sitios web que una clave de paso nueva puede incluirse en copias de seguridad y sincronizarse con tus otros dispositivos. Si está desactivado, se les indica que solo está guardada en un único dispositivo.</value>
   </data>
-  <data name="App_Settings_BackupEligibility_Header" xml:space="preserve">
-    <value>Elegibilidad para copia de seguridad (BE)</value>
-  </data>
   <data name="App_Settings_BackupState_Description" xml:space="preserve">
     <value>Si está activado, se indica a los sitios web que una clave de paso nueva ya tiene copia de seguridad. Solo está disponible mientras “Elegibilidad para copia de seguridad” esté activada.</value>
-  </data>
-  <data name="App_Settings_BackupState_Header" xml:space="preserve">
-    <value>Estado de copia de seguridad (BS)</value>
   </data>
   <data name="App_Settings_DiscardTooltip" xml:space="preserve">
     <value>Descartar cambios</value>
@@ -711,8 +702,17 @@ Grupo seleccionado: el grupo seleccionado en KeePass al crear la clave de paso.<
   <data name="App_UnsavedChanges_Title" xml:space="preserve">
     <value>Cambios sin guardar</value>
   </data>
+  <data name="Common_BackupEligibility_Label" xml:space="preserve">
+    <value>Elegibilidad para copia de seguridad (BE)</value>
+  </data>
+  <data name="Common_BackupState_Label" xml:space="preserve">
+    <value>Estado de copia de seguridad (BS)</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Cancelar</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Cerrar</value>
   </data>
   <data name="Common_Install_Error_AccessDenied" xml:space="preserve">
     <value>Se denegó el acceso a la carpeta Plugins de KeePass.</value>
