@@ -508,7 +508,9 @@ function Invoke-ILRepack {
 
 	$mergedDll  = Join-Path $BuildDir 'KeePassPasskey_merged.dll'
 	# /internalize makes the bundled deps internal so they don't leak into KeePass's shared process.
-	$repackArgs = @("/internalize", "/out:$mergedDll") + $primaryDll + $secondaryDlls
+	# ILRepack runs on .NET and would otherwise resolve framework assemblies from installed .NET runtimes.
+	$frameworkDir = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319'
+	$repackArgs = @("/lib:$frameworkDir", "/internalize", "/out:$mergedDll") + $primaryDll + $secondaryDlls
 
 	& ilrepack @repackArgs
 	if ($LASTEXITCODE -ne 0) { throw "ILRepack failed with exit code $LASTEXITCODE" }
