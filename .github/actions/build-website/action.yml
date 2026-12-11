@@ -47,11 +47,11 @@ runs:
           fix_links < "$f" > "build/content/docs/$(basename "$f")"
         done
         cp -r docs/images build/static/docs/images
-        cp docs/images/favicon.ico build/static/favicon.ico
+        cp src/KeePassPasskeyProvider/Resources/app-icon.ico build/static/favicon.ico
         cp src/KeePassPasskeyProvider/Resources/logo-small.svg build/static/favicon.svg
         python3 << 'PYEOF'
         import struct
-        with open('docs/images/favicon.ico', 'rb') as f:
+        with open('src/KeePassPasskeyProvider/Resources/app-icon.ico', 'rb') as f:
             data = f.read()
         _, _, count = struct.unpack_from('<HHH', data, 0)
         for i in range(count):
@@ -101,7 +101,7 @@ runs:
           url  = "/"
 
         [params]
-          BookLogo  = "favicon.ico"
+          BookLogo  = "favicon.svg"
           BookTheme = "dark"
           BookSearch = false
           BookRepo = "https://github.com/keepasspasskey/KeePassPasskey"
@@ -112,7 +112,6 @@ runs:
         mkdir -p build/layouts/partials/docs/inject
 
         cat > build/layouts/partials/docs/inject/head.html << 'EOF'
-        <link rel="icon" href="{{ "favicon.ico" | absURL }}">
         <script>
         (function () {
           var saved = localStorage.getItem("book-theme");
@@ -168,7 +167,21 @@ runs:
         </script>
         EOF
 
+        mkdir -p build/layouts/_partials/docs
+        cat > build/layouts/_partials/docs/html-head-favicon.html << 'EOF'
+        <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+        <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="{{ "favicon.png" | relURL }}">
+        EOF
+
+        # README links to repository files the site doesn't serve, so point them at GitHub.
+        branch=$(echo "${{ inputs.edit_path }}" | cut -d/ -f2)
+        repo_url="https://github.com/yusei36/KeePassPasskey/blob/$branch"
         printf -- '---\nurl: /\n---\n\n' > build/content/_index.md
-        fix_links < README.md >> build/content/_index.md
+        fix_links < README.md | sed \
+          -e "s#](LICENSE)#]($repo_url/LICENSE)#g" \
+          -e "s#](src/#]($repo_url/src/#g" \
+          -e "s#](docs/mds/#]($repo_url/docs/mds/#g" \
+          >> build/content/_index.md
 
         hugo --source build --minify --baseURL "${{ inputs.base_url }}"
