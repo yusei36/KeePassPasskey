@@ -14,7 +14,7 @@ Windows requires it. When it registers a third-party passkey provider, Windows c
 
 Without a TPM that is present and enabled, Windows can't create that key, so KeePassPasskey can't register as a passkey provider. It then doesn't appear under **Settings → Accounts → Passkeys → Advanced options** and can't be enabled there. Usually the TPM is turned off, so turn it on in the BIOS/firmware settings. `tpm.msc` (Win + R) shows its status in Windows.
 
-If the TPM is enabled and registration still fails, the hardware may not be suitable. Windows 11 24H2 requires a TPM 2.0, so almost every PC has one. Older TPMs can work too, since Windows tries several key algorithms, and one user reported KeePassPasskey working on a TPM 1.2. That's no guarantee for every TPM 1.2: other TPM or Windows Hello problems can still come up, and a Windows update could change which TPMs are accepted.
+If the TPM is enabled and registration still fails, the hardware may not be suitable. Windows 11 24H2 requires a TPM 2.0, so almost every PC has one. One user reported KeePassPasskey working on a TPM 1.2, but that's no guarantee for others.
 
 ## Why is Windows Hello required?
 
@@ -113,7 +113,6 @@ Windows keeps its own copy of your passkeys to offer them in its sign-in prompt.
 - Check that **Windows credential cache** is on under **Settings → Expert**. With it off, passkeys never reach the sign-in prompt.
 - Make sure KeePass is running with your database open, then click **Sync now** on the app's **Diagnostics** page.
 - If that doesn't help, click **Clear** and then **Sync now** to rebuild the copy.
-- Older versions could get this copy stuck when two entries held the same passkey, for example after duplicating an entry or copying a passkey, or with the same database open twice. New passkeys then never reached Windows, so sign-in failed even though creating passkeys worked. Update to the latest version, then click **Sync now**.
 - To report the problem, click **Write to log** on the **Diagnostics** page and attach `Provider.log`. User names aren't written to the log in full.
 
 ## Passkey prompts never show the Windows provider selection or KeePassPasskey

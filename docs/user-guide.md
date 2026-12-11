@@ -79,11 +79,7 @@ The passkey is now an entry in the **Passkeys** group of that database.
 
 If you already have an entry for the website, for example with your password, KeePassPasskey can save the new passkey to that entry instead of creating a new one.
 
-When there are matching entries, the dialog shows a **New entry** / **Existing entry** switch above the database list. It starts on **New entry**. Switch to **Existing entry** to see the matching entries, grouped by database, pick one and click **Create passkey**.
-
-All matching entries are listed. Type in the search box to filter them by title, user name or database. The key button next to it switches between three filters: all entries, only entries with a passkey, and only entries without one. Click a database's name to collapse its group.
-
-Each entry shows its KeePass icon, title and user name. The entry selected in KeePass comes first, marked with a dot, and entries that already have a passkey are marked with a key. Picking one of those shows a warning, because saving replaces its passkey.
+When there are matching entries, the dialog shows a **New entry** / **Existing entry** switch above the database list. Switch to **Existing entry**, pick an entry and click **Create passkey**. The list can be searched and filtered, and the entry selected in KeePass comes first. Picking an entry that already has a passkey shows a warning, because saving replaces it.
 
 <img src="images/passkey-creation-add-existing.png" width="400" alt="KeePassPasskey dialog on Existing entry, listing matching entries with the search box, the filter button and the replace warning">
 
@@ -121,27 +117,7 @@ A KeePassPasskey dialog opens, headed with the website, for example **"github.co
 <a id="login-with-a-password-and-passkey-as-a-second-factor"></a>
 ### Signing in with a password and a passkey as second factor
 
-Some websites ask for a passkey as a second factor after your password.
-
-**Step 1: Enter your user name and password**
-
-Sign in with your user name and password as usual.
-
-**Step 2: Select the passkey option as second factor**
-
-When prompted for a second factor, select the passkey option.
-
-**Step 3: Select a passkey (only with several passkeys for this website)**
-
-If you have several passkeys for this website, Windows lists them. Select the one you want.
-
-<img src="images/passkey-signin-select.png" width="450" alt="Windows passkey selection showing multiple saved passkeys for a site">
-
-**Step 4: Confirm in the KeePassPasskey dialog**
-
-A KeePassPasskey dialog opens with the entry Windows picked. Click **Sign in** to confirm.
-
-<img src="images/passkey-signin-approve.png" width="400" alt="KeePassPasskey dialog asking to sign in, showing the selected passkey and the Sign in button">
+Some websites ask for a passkey as a second factor after your password. Sign in with your user name and password as usual, then choose the passkey option when the website asks for the second factor. The rest works as above: Windows lists your passkeys if you have several for this website, and you confirm in the KeePassPasskey dialog.
 
 ## When KeePass is locked
 
@@ -271,11 +247,7 @@ Settings for unusual setups. Leave them at their defaults unless you need someth
 
 #### Windows credential cache
 
-| Setting | Description |
-|---|---|
-| Windows credential cache | Shares the website and user name of each passkey with Windows (never the key), so Windows can offer them in its sign-in prompt. Turning it off removes them from Windows right away. They then no longer appear as suggestions or in the selection list, so sign-in fails on most websites. |
-
-Leave it on. It only exists for the rare case where KeePassPasskey should be installed but stay invisible to Windows.
+On by default. Shares the website and user name of each passkey with Windows (never the key), so Windows can offer them in its sign-in prompt. Turning it off removes them from Windows right away, and sign-in then fails on most websites. Leave it on. It only exists for the rare case where KeePassPasskey should be installed but stay invisible to Windows.
 
 #### Backup flags
 
@@ -290,11 +262,7 @@ These settings only apply to new passkeys. Each passkey keeps its own `KPEX_PASS
 
 #### PRF secret
 
-| Setting | Description |
-|---|---|
-| PRF secret for new passkeys | When on (default), every new passkey gets a secret for the [PRF extension](#prf-extension). When off, new passkeys get none, and websites are told PRF isn't available. Passkeys that already have a secret keep it and keep supporting PRF. |
-
-Windows doesn't tell KeePassPasskey whether a website asked for PRF when a passkey is created, so with this on, every new passkey gets a secret. Websites that don't use PRF ignore it.
+**PRF secret for new passkeys**: when on (default), every new passkey gets a secret for the [PRF extension](#prf-extension). Windows doesn't tell KeePassPasskey whether a website asked for PRF, so every new passkey gets one, and websites that don't use PRF ignore it. When off, new passkeys get none, and websites are told PRF isn't available. Passkeys that already have a secret keep it.
 
 #### Signing algorithms
 
@@ -323,11 +291,7 @@ For example, to prefer EdDSA but still work everywhere, move EdDSA to the top. T
 
 The **AAGUID** is a fixed identifier that tells a website which authenticator created a passkey. By default KeePassPasskey reports its own AAGUID. This setting lets you override it, for example to report a neutral all-zero value or to match another authenticator model.
 
-To change it, type a GUID into the field and click **Apply**, which updates KeePassPasskey's registration in Windows. To go back to the default, clear the field and click **Apply**. The value is saved on this PC only, not in your database, so it doesn't follow the database to other PCs.
-
-| Field | Description |
-|---|---|
-| Spoof AAGUID | The GUID to report. Must be a valid GUID (for example `00000000-0000-0000-0000-000000000000`), or empty to use the default. |
+To change it, type a GUID such as `00000000-0000-0000-0000-000000000000` into the **Spoof AAGUID** field and click **Apply**, which updates KeePassPasskey's registration in Windows. To go back to the default, clear the field and click **Apply**. The value is saved on this PC only, not in your database, so it doesn't follow the database to other PCs.
 
 The AAGUID is only sent when a passkey is created, never at sign-in, so changing it doesn't affect existing passkeys. **A few websites that enforce attestation may reject a passkey whose AAGUID they don't recognize**, so change this only if you know why you need to.
 
@@ -343,7 +307,7 @@ The **Diagnostics** page shows the app and plugin versions, whether your Windows
 
 Windows keeps its own list of your passkeys, without the keys, to offer them in its sign-in prompt. It's refreshed whenever you open, save or close a database, or add or change a passkey, so you only need these buttons when something looks wrong.
 
-The copy exists only while KeePassPasskey is switched on in **Settings → Accounts → Passkeys → Advanced options**. Switching the provider off there empties it, and switching it back on fills it again. This happens right away while the app runs, with its window open or in the system tray. With the app closed, it happens the next time you open or save a database in KeePass, or click **Sync now**.
+The copy exists only while KeePassPasskey is switched on in **Settings → Accounts → Passkeys → Advanced options**. Switching the provider off there empties it, and switching it back on fills it again, right away while the app runs, otherwise the next time KeePass opens or saves a database.
 
 | Button | Description |
 |---|---|
