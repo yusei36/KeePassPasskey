@@ -14,14 +14,7 @@ public sealed partial class AlgorithmPreferenceViewModel(PasskeyAlgorithm algori
 	[ObservableProperty] public partial bool CanMoveUp { get; set; }
 	[ObservableProperty] public partial bool CanMoveDown { get; set; }
 
-	// The COSE names; the ML-DSA enum members cannot carry the hyphens.
-	public string Name => Algorithm switch
-	{
-		PasskeyAlgorithm.MLDSA44 => "ML-DSA-44",
-		PasskeyAlgorithm.MLDSA65 => "ML-DSA-65",
-		PasskeyAlgorithm.MLDSA87 => "ML-DSA-87",
-		_ => Algorithm.ToString(),
-	};
+	public string Name => Algorithm.DisplayName();
 
 	// Neutral technical description after the IANA COSE registry, plus the key this plugin generates.
 	public string Description => Algorithm switch

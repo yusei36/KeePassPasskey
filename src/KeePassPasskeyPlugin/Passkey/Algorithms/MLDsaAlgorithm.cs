@@ -14,7 +14,7 @@ using PeterO.Cbor;
 namespace KeePassPasskey.Passkey.Algorithms;
 
 // FIPS 204 ML-DSA, the pure parameter sets: COSE defines no identifiers for HashML-DSA.
-internal sealed class MLDsaAlgorithm : SigningAlgorithm
+internal sealed class MLDsaAlgorithm : SigningAlgorithmBase
 {
 	private readonly MLDsaParameters _parameters;
 
@@ -40,7 +40,7 @@ internal sealed class MLDsaAlgorithm : SigningAlgorithm
 			((MLDsaPrivateKeyParameters)privateKey).WithPreferredFormat(MLDsaPrivateKeyParameters.Format.SeedOnly));
 
 	// HashML-DSA keys of the same parameter set belong here too, so Sign can refuse them by name.
-	internal override bool Owns(AsymmetricKeyParameter privateKey)
+	internal override bool Matches(AsymmetricKeyParameter privateKey)
 		=> privateKey is MLDsaPrivateKeyParameters mlKey && mlKey.Parameters.ParameterSet == _parameters.ParameterSet;
 
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)

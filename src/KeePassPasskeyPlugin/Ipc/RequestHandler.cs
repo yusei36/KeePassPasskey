@@ -201,7 +201,7 @@ internal sealed class RequestHandler
 		if (chosenAlg == null)
 			return new MakeCredentialResponse { ErrorCode = PipeErrorCode.UnsupportedAlgorithm, ErrorMessage = "No enabled algorithm in pubKeyCredParams" };
 
-		var (privateKey, coseKeyBytes) = PasskeyKeyHelper.GenerateKeyPair(chosenAlg.Value);
+		var (privateKey, coseKeyBytes) = PasskeyKeys.GenerateKeyPair(chosenAlg.Value);
 
 		// Generate 32-byte random credential ID
 		var credentialIdBytes = new byte[32];
@@ -277,7 +277,7 @@ internal sealed class RequestHandler
 		Array.Copy(clientDataHashBytes, 0, dataToSign, authData.Length, clientDataHashBytes.Length);
 
 		// Sign with private key
-		var signature = PasskeyKeyHelper.Sign(credential.PrivateKey, dataToSign);
+		var signature = PasskeyKeys.Sign(credential.PrivateKey, dataToSign);
 
 		var response = new GetAssertionResponse
 		{

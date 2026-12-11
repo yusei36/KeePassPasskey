@@ -12,7 +12,7 @@ namespace KeePassPasskey.Passkey.Algorithms;
 
 internal static class SigningAlgorithms
 {
-	private static readonly SigningAlgorithm[] All =
+	private static readonly SigningAlgorithmBase[] All =
 	{
 		new EcdsaAlgorithm(PasskeyAlgorithm.ES256, "P-256", coseCurve: 1, () => new Sha256Digest()),
 		new EdDsaAlgorithm(),
@@ -22,10 +22,10 @@ internal static class SigningAlgorithms
 		new MLDsaAlgorithm(PasskeyAlgorithm.MLDSA87, MLDsaParameters.ml_dsa_87),
 	};
 
-	internal static SigningAlgorithm Get(PasskeyAlgorithm id)
+	internal static SigningAlgorithmBase Get(PasskeyAlgorithm id)
 		=> All.FirstOrDefault(a => a.Id == id) ?? throw new ArgumentOutOfRangeException(nameof(id), id, null);
 
-	internal static SigningAlgorithm For(AsymmetricKeyParameter privateKey)
-		=> All.FirstOrDefault(a => a.Owns(privateKey))
+	internal static SigningAlgorithmBase Get(AsymmetricKeyParameter privateKey)
+		=> All.FirstOrDefault(a => a.Matches(privateKey))
 			?? throw new CryptographicException($"Unsupported private key type: {privateKey.GetType().Name}");
 }

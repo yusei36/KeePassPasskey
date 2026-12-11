@@ -18,7 +18,7 @@ using PeterO.Cbor;
 
 namespace KeePassPasskey.Passkey.Algorithms;
 
-internal sealed class EcdsaAlgorithm : SigningAlgorithm
+internal sealed class EcdsaAlgorithm : SigningAlgorithmBase
 {
 	private readonly X9ECParameters _curve;
 	private readonly DerObjectIdentifier _curveOid;
@@ -65,7 +65,7 @@ internal sealed class EcdsaAlgorithm : SigningAlgorithm
 		return new PrivateKeyInfo(algId, ecStruct.ToAsn1Object());
 	}
 
-	internal override bool Owns(AsymmetricKeyParameter privateKey)
+	internal override bool Matches(AsymmetricKeyParameter privateKey)
 		=> privateKey is ECPrivateKeyParameters ecKey && ecKey.Parameters.Curve.Equals(_curve.Curve);
 
 	internal override byte[] Sign(AsymmetricKeyParameter privateKey, byte[] data, SecureRandom rng)

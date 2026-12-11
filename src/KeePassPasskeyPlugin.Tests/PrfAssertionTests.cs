@@ -21,7 +21,7 @@ public class PrfAssertionTests
 	private static readonly byte[] ClientDataHash = Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
 	private static readonly string OtherCredentialId = Base64Url.Encode(new byte[] { 9, 9, 9 });
 
-	private static readonly (ProtectedString key, byte[] coseKey) Key = PasskeyKeyHelper.GenerateKeyPair(PasskeyAlgorithm.ES256);
+	private static readonly (ProtectedString key, byte[] coseKey) Key = PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.ES256);
 
 	private static PasskeyCredential Credential(ProtectedString? prfSecret) => new()
 	{
@@ -66,7 +66,7 @@ public class PrfAssertionTests
 		Assert.Equal(0, authData[32] & 0x80);
 		Assert.Equal(AuthenticatorData.BuildForAuthentication(RpId, 0, true, true), authData);
 		var signed = authData.Concat(ClientDataHash).ToArray();
-		Assert.True(PasskeyKeyHelperTests.Verify(PasskeyAlgorithm.ES256, Key.coseKey, signed, Convert.FromBase64String(response.Signature)));
+		Assert.True(PasskeyKeysTests.Verify(PasskeyAlgorithm.ES256, Key.coseKey, signed, Convert.FromBase64String(response.Signature)));
 	}
 
 	[Fact]
