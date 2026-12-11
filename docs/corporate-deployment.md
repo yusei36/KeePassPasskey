@@ -1,6 +1,6 @@
 # Using KeePassPasskey in a Corporate Environment
 
-This guide is for IT administrators who want to roll out KeePassPasskey on managed Windows PCs, and for users who want to know what to ask their IT department for. For everyday use, see the [User Guide](user-guide.md); for individual problems, see [FAQ & Troubleshooting](troubleshooting-faq.md).
+This guide is for IT administrators who want to roll out KeePassPasskey on managed Windows PCs, and for users who want to know what to ask their IT department for. For everyday use, see the [User Guide](user-guide.md), and for individual problems [FAQ & Troubleshooting](troubleshooting-faq.md).
 
 ## Overview
 
@@ -17,7 +17,7 @@ Passkeys are stored in the KeePass database (KDBX) as ordinary entries. Nothing 
 
 ## Prerequisites
 
-Check these on your client baseline before anything else, because none of them can be worked around by KeePassPasskey:
+Check these first. KeePassPasskey can't work around any of them:
 
 | Requirement | Notes |
 |---|---|
@@ -28,7 +28,7 @@ Check these on your client baseline before anything else, because none of them c
 
 Things to look out for in managed environments:
 
-- **Windows Hello policies.** If Windows Hello or Windows Hello for Business is disabled by Group Policy or Intune, users can't set up a PIN and KeePassPasskey can't register. Windows Hello for Business is fine; the regular Windows Hello PIN is enough as well.
+- **Windows Hello policies.** If Windows Hello or Windows Hello for Business is disabled by Group Policy or Intune, users can't set up a PIN and KeePassPasskey can't register. Windows Hello for Business works, and so does a regular Windows Hello PIN.
 - **Remote Desktop and VDI.** Windows doesn't offer PIN setup over a Remote Desktop session. Virtual machines need a virtual TPM. See [I can't set up a Windows Hello PIN](troubleshooting-faq.md#i-cant-set-up-a-windows-hello-pin).
 - **Feature update rollout.** If your organization holds back feature updates, PCs may still be on 23H2.
 
@@ -43,9 +43,9 @@ KeePassPasskey is published through two channels with identical functionality:
 | App updates | Automatic through the Store | You deploy each new version yourself |
 | Version control | Follows the Store | Fully under your control |
 
-**Pick one channel per PC.** Both can be installed side by side, but then users see two KeePassPasskey entries in Windows and the plugin talks to whichever it prefers. Mixing them only makes support harder.
+**Pick one channel per PC.** Both can be installed side by side, but users then see two KeePassPasskey entries in Windows, which only makes support harder.
 
-As a rule of thumb: use the **Store** channel if your PCs can reach the Microsoft Store (directly or through Intune), and the **GitHub** channel if the Store is blocked or you need to pin a version.
+Use the **Store** channel if your PCs can reach the Microsoft Store (directly or through Intune), and the **GitHub** channel if the Store is blocked or you need to pin a version.
 
 ## Deploying the app
 
@@ -133,13 +133,13 @@ When IT owns plugin updates, turn off the in-KeePass update prompt so users aren
 Two steps are per user and happen on the PC itself:
 
 1. **Registration with Windows.** Happens automatically the first time the user opens the KeePassPasskey app, or the first time KeePass opens a database with the plugin loaded. No administrator rights are needed.
-2. **Turning the provider on.** The user switches on **KeePassPasskey** under **Settings → Accounts → Passkeys → Advanced options**. The app's Setup Guide links straight to that page. Windows keeps this switch per user, and it stays on across app updates.
+2. **Turning the provider on.** The user switches on **KeePassPasskey** under **Settings → Accounts → Passkeys → Advanced options**. The app's **Getting started** guide opens that page. Windows keeps this switch per user, and it stays on across app updates.
 
 Both status indicators in the KeePassPasskey app then show green. To check this from a script, run `KeePassPasskeyProvider.exe /status` as the user, see [Command-line options](#command-line-options).
 
 ## Preconfiguring settings
 
-The KeePassPasskey settings are stored by the plugin in KeePass's configuration, as a single JSON value under the key `KeePassPasskey.Settings`. That means you can preset them with KeePass's own configuration mechanisms, the same way as other KeePass settings.
+The KeePassPasskey settings are stored by the plugin in KeePass's configuration, as a single JSON value under the key `KeePassPasskey.Settings`. So you can preset them like any other KeePass setting.
 
 To **enforce** settings, add them to `KeePass.config.enforced.xml` next to `KeePass.exe` (see [Enforced Configuration](https://keepass.info/help/kb/config_enf.html) in the KeePass documentation):
 
@@ -160,9 +160,9 @@ Keep in mind:
 - **The value is all or nothing.** It holds every KeePassPasskey setting at once, so enforcing it locks all of them. Settings left out of the JSON fall back to their defaults, with one exception: the Spoof AAGUID option is turned off unless the JSON sets `"allowAaguidSpoofing":true`.
 - **Users can't change them in the app.** The app's Settings page shows a **Settings enforced by KeePass** notice and grays out every setting stored in KeePass. A change saved by other means, such as an older version of the app, is stored in the user's configuration but not applied: KeePassPasskey keeps using the enforced values.
 - The JSON must be valid and XML-escaped where needed (`&`, `<`).
-- **Users must not be able to write to the KeePass folder**, or they can simply edit the enforced file. That rules out enforcing settings for KeePass Portable in a user-writable location.
+- **Users must not be able to write to the KeePass folder**, or they can edit the enforced file. That rules out enforcing settings for KeePass Portable in a user-writable location.
 
-The settings you are most likely to care about:
+The settings that matter most:
 
 | JSON key | Default | Values | Why it matters |
 |---|---|---|---|
@@ -183,7 +183,7 @@ Settings that belong to the app window only (theme, tray icon) are stored per us
 
 Questions security teams usually ask, with short answers:
 
-**Where are the private keys?** In the KeePass database, protected by the database's master key and, while KeePass runs, by KeePass's in-memory protection. Signing happens inside the KeePass process; the key is never sent to the app or to Windows. See [How is the private key protected?](troubleshooting-faq.md#how-is-the-private-key-protected) Back up and protect the database according to your existing KeePass policy.
+**Where are the private keys?** In the KeePass database, protected by the database's master key and, while KeePass runs, by KeePass's in-memory protection. Signing happens inside the KeePass process. The key is never sent to the app or to Windows. See [How is the private key protected?](troubleshooting-faq.md#how-is-the-private-key-protected) Back up and protect the database according to your existing KeePass policy.
 
 **Who can talk to the plugin?** Only the official KeePassPasskey package (checked by package family name), running as the same user at medium integrity. Other users on the same PC, including with fast user switching, each get their own connection.
 
@@ -191,10 +191,10 @@ Questions security teams usually ask, with short answers:
 
 ### Backup flags and attestation
 
-Relying parties, including your own identity provider, may look at two properties of a passkey:
+Websites and services, including your own identity provider, may look at two properties of a passkey:
 
 - **Backup flags (BE/BS).** By default, KeePassPasskey marks new passkeys as backed up (synced), which is accurate for a passkey stored in a database file. Some services accept only device-bound passkeys. You can change the default for new passkeys (`newPasskeyBackupEligible`, `newPasskeyBackupState`), but marking a portable passkey as device-bound is a claim KeePassPasskey can't back up.
-- **Attestation.** KeePassPasskey creates passkeys without attestation, since a software authenticator has no manufacturer-signed key to prove its identity with. Services that **enforce** attestation, as identity providers such as Microsoft Entra ID can be configured to, will reject KeePassPasskey passkeys. See [A website asks for enterprise attestation](troubleshooting-faq.md#a-website-asks-for-enterprise-attestation).
+- **Attestation.** KeePassPasskey creates passkeys without attestation, since a software authenticator has no manufacturer-signed key to prove its identity with. Services that **enforce** attestation, as identity providers such as Microsoft Entra ID can be configured to, reject KeePassPasskey passkeys. See [A website asks for enterprise attestation](troubleshooting-faq.md#a-website-asks-for-enterprise-attestation).
 
 If your identity provider restricts passkeys by authenticator model (AAGUID), KeePassPasskey's AAGUID is:
 
@@ -206,7 +206,7 @@ Whether to allow it there is a policy decision: an AAGUID is a claim by the auth
 
 - **Browser extensions** of other password managers can intercept passkey requests before they reach Windows. If you deploy such an extension by policy, KeePassPasskey is never called in that browser. See [Passkey prompts never show the Windows provider selection](troubleshooting-faq.md#passkey-prompts-never-show-the-windows-provider-selection-or-keepasspasskey).
 - **Other passkey providers** can be enabled at the same time. Windows asks the user which one to use.
-- **Do not disturb** only matters if the legacy notification prompts are turned on; the default dialog prompts aren't affected.
+- **Do not disturb** only matters if the legacy notification prompts are turned on. The default dialog prompts aren't affected.
 
 ## Removing KeePassPasskey
 
@@ -221,7 +221,7 @@ Whether to allow it there is a policy decision: an AAGUID is a claim by the auth
 
    For Store installs deployed through Intune, use an uninstall assignment instead. Windows removes KeePassPasskey as a passkey provider together with the app.
 2. Delete `KeePassPasskey.dll` from the KeePass `Plugins` folder while KeePass is closed.
-3. For the GitHub channel, remove the certificate from **Trusted People** once no PC needs it any more.
+3. For the GitHub channel, remove the certificate from **Trusted People** once no PC needs it anymore.
 4. Optionally remove the `KeePassPasskey.*` entries from KeePass's configuration and the plugin log folder `%LOCALAPPDATA%\KeePassPasskey`.
 
 The users' passkeys stay in their databases as ordinary entries.
@@ -243,7 +243,7 @@ The app installs the command `KeePassPasskeyProvider.exe` for every user it is i
 | Command | What it does |
 |---|---|
 | `KeePassPasskeyProvider.exe /status` | Prints whether KeePassPasskey is `Enabled` or `Disabled` in **Settings → Accounts → Passkeys → Advanced options**. Fails if it isn't registered with Windows at all |
-| `KeePassPasskeyProvider.exe /register` | Registers KeePassPasskey as a passkey provider with Windows. Normally happens automatically; use it if the provider is missing from the Windows settings page |
+| `KeePassPasskeyProvider.exe /register` | Registers KeePassPasskey as a passkey provider with Windows. Normally happens automatically. Use it if the provider is missing from the Windows settings page |
 | `KeePassPasskeyProvider.exe /unregister` | Removes the registration with Windows. Run `/register` afterward to add it again |
 | `KeePassPasskeyProvider.exe /synccredential` | Refreshes the Windows credential cache from the databases open in KeePass, like **Sync now**. KeePass runs this itself whenever a database is opened, saved or closed |
 | `KeePassPasskeyProvider.exe /dumpcredentials` | Lists the passkeys in the Windows credential cache next to the passkeys KeePass currently has open, to spot entries that are missing or stale. KeePass must be running with the database open for the KeePass side |
