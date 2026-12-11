@@ -12,6 +12,7 @@ using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.Nist;
 using Org.BouncyCastle.Asn1.Pkcs;
 using Org.BouncyCastle.Asn1.Sec;
+using Org.BouncyCastle.Asn1.X9;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Generators;
@@ -112,6 +113,8 @@ public class PasskeyKeysTests
 		PasskeyAlgorithm.ES256,
 		PasskeyAlgorithm.EdDSA,
 		PasskeyAlgorithm.RS256,
+		PasskeyAlgorithm.ES384,
+		PasskeyAlgorithm.ES512,
 		PasskeyAlgorithm.MLDSA44,
 		PasskeyAlgorithm.MLDSA65,
 		PasskeyAlgorithm.MLDSA87,
@@ -174,16 +177,20 @@ public class PasskeyKeysTests
 		Assert.Equal(MLDsaPublicKeyLength(alg), map[CBORObject.FromObject(-1)].GetByteString().Length);
 	}
 
-	[Fact]
-	public void GenerateKeyPair_ES256_ReturnsEc2CoseKey()
+	// Coordinates are padded to the field size, 66 bytes for P-521.
+	[Theory]
+	[InlineData(PasskeyAlgorithm.ES256, 1, 32)]
+	[InlineData(PasskeyAlgorithm.ES384, 2, 48)]
+	[InlineData(PasskeyAlgorithm.ES512, 3, 66)]
+	public void GenerateKeyPair_Ecdsa_ReturnsEc2CoseKey(PasskeyAlgorithm alg, int coseCurve, int coordinateLength)
 	{
-		var map = CBORObject.DecodeFromBytes(PasskeyKeys.GenerateKeyPair(PasskeyAlgorithm.ES256).coseKey);
+		var map = CBORObject.DecodeFromBytes(PasskeyKeys.GenerateKeyPair(alg).coseKey);
 
 		Assert.Equal(5, map.Count);
 		Assert.Equal(2, map[CBORObject.FromObject(1)].AsInt32());   // kty: EC2
-		Assert.Equal(1, map[CBORObject.FromObject(-1)].AsInt32());  // crv: P-256
-		Assert.Equal(32, map[CBORObject.FromObject(-2)].GetByteString().Length);
-		Assert.Equal(32, map[CBORObject.FromObject(-3)].GetByteString().Length);
+		Assert.Equal(coseCurve, map[CBORObject.FromObject(-1)].AsInt32());
+		Assert.Equal(coordinateLength, map[CBORObject.FromObject(-2)].GetByteString().Length);
+		Assert.Equal(coordinateLength, map[CBORObject.FromObject(-3)].GetByteString().Length);
 	}
 
 	[Fact]
@@ -283,6 +290,8 @@ public class PasskeyKeysTests
 
 	[Theory]
 	[InlineData(PasskeyAlgorithm.ES256)]
+	[InlineData(PasskeyAlgorithm.ES384)]
+	[InlineData(PasskeyAlgorithm.ES512)]
 	[InlineData(PasskeyAlgorithm.RS256)]
 	public void Sign_NonPkcs8Pem_FallsBackToSameKey(PasskeyAlgorithm alg)
 	{
@@ -295,6 +304,22 @@ public class PasskeyKeysTests
 		var legacy = new ProtectedString(true, sw.ToString());
 
 		Assert.Equal(PasskeyKeys.Sign(privateKey, Data), PasskeyKeys.Sign(legacy, Data));
+	}
+
+	// A key written by another implementation is signed with the hash its curve calls for.
+	[Theory]
+	[InlineData("P-384", 384)]
+	[InlineData("P-521", 512)]
+	public void Sign_ForeignEcKey_UsesCurveHash(string curveName, int digestBits)
+	{
+		var (key, pem) = ForeignEcKey(NistNamedCurves.GetOid(curveName), NistNamedCurves.GetByName(curveName));
+
+		byte[] signature = PasskeyKeys.Sign(pem, Data);
+
+		var verifier = new DsaDigestSigner(new ECDsaSigner(), digestBits == 384 ? new Sha384Digest() : new Sha512Digest());
+		verifier.Init(false, new ECPublicKeyParameters(key.Parameters.G.Multiply(key.D).Normalize(), key.Parameters));
+		verifier.BlockUpdate(Data, 0, Data.Length);
+		Assert.True(verifier.VerifySignature(signature));
 	}
 
 	[Fact]
@@ -369,16 +394,22 @@ public class PasskeyKeysTests
 		Assert.True(verifier.VerifySignature(signature));
 	}
 
-	// An EC key on another curve is not ES256: refused rather than signed with SHA-256.
+	// An EC key on a curve no passkey algorithm uses is refused rather than signed with a guessed hash.
 	[Fact]
-	public void Sign_P384Key_Throws()
+	public void Sign_Secp256k1Key_Throws()
+	{
+		var (_, pem) = ForeignEcKey(SecObjectIdentifiers.SecP256k1, SecNamedCurves.GetByName("secp256k1"));
+
+		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(pem, Data));
+	}
+
+	private static (ECPrivateKeyParameters key, ProtectedString pem) ForeignEcKey(DerObjectIdentifier oid, X9ECParameters curve)
 	{
 		var gen = new ECKeyPairGenerator();
-		gen.Init(new ECKeyGenerationParameters(new ECNamedDomainParameters(NistNamedCurves.GetOid("P-384"), NistNamedCurves.GetByName("P-384")), new SecureRandom()));
-		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(gen.GenerateKeyPair().Private).GetEncoded();
-		var p384 = new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY"));
-
-		Assert.Throws<CryptographicException>(() => PasskeyKeys.Sign(p384, Data));
+		gen.Init(new ECKeyGenerationParameters(new ECNamedDomainParameters(oid, curve), new SecureRandom()));
+		var key = (ECPrivateKeyParameters)gen.GenerateKeyPair().Private;
+		byte[] der = PrivateKeyInfoFactory.CreatePrivateKeyInfo(key).GetEncoded();
+		return (key, new ProtectedString(true, PrivateKeyPem.EncodePem(der, "PRIVATE KEY")));
 	}
 
 	[Fact]
@@ -451,10 +482,18 @@ public class PasskeyKeysTests
 		switch (alg)
 		{
 			case PasskeyAlgorithm.ES256:
-				var curve = NistNamedCurves.GetByName("P-256");
+			case PasskeyAlgorithm.ES384:
+			case PasskeyAlgorithm.ES512:
+				var (curveName, digest) = alg switch
+				{
+					PasskeyAlgorithm.ES256 => ("P-256", (IDigest)new Sha256Digest()),
+					PasskeyAlgorithm.ES384 => ("P-384", new Sha384Digest()),
+					_ => ("P-521", new Sha512Digest()),
+				};
+				var curve = NistNamedCurves.GetByName(curveName);
 				var point = curve.Curve.CreatePoint(new BigInteger(1, Label(-2)), new BigInteger(1, Label(-3)));
 				key = new ECPublicKeyParameters(point, new ECDomainParameters(curve));
-				verifier = new DsaDigestSigner(new ECDsaSigner(), new Sha256Digest());
+				verifier = new DsaDigestSigner(new ECDsaSigner(), digest);
 				break;
 			case PasskeyAlgorithm.EdDSA:
 				key = new Ed25519PublicKeyParameters(Label(-2), 0);

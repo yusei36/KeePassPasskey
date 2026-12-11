@@ -276,14 +276,16 @@ When you create a passkey, the website lists the signing algorithms it accepts, 
 | ML-DSA-65 | ML-DSA-65 |
 | ML-DSA-87 | ML-DSA-87 |
 | ML-DSA-44 | ML-DSA-44 |
+| ES384 | EC P-384 |
+| ES512 | EC P-521 |
 
 - **Order**: **Use list order** (default) picks the topmost algorithm in the list that's on and that the website accepts. Reorder the list with the arrows. **Use website's order** picks the first algorithm that's on, in the website's own preference order, which is what the passkey standard (CTAP2) specifies.
 - **On/off switches**: an algorithm that is off is never used for new passkeys, so if a website accepts only algorithms you turned off, creating a passkey there fails. At least one algorithm always stays on. The switches apply with either order.
 
-By default all of them are on, in the order of the table. With the default list order, a new passkey uses ML-DSA only when the website accepts none of the others. Algorithms added by an update go to the end of your list. They're on unless you turned an algorithm off, and always off with [enforced settings](corporate-deployment.md#preconfiguring-settings) that set the list. Your own order and switches stay as they were.
+By default all of them are on, in the order of the table. With the default list order, a new passkey uses ML-DSA, ES384 or ES512 only when the website accepts none of the others. Algorithms added by an update go to the end of your list. They're on unless you turned an algorithm off, and always off with [enforced settings](corporate-deployment.md#preconfiguring-settings) that set the list. Your own order and switches stay as they were.
 
 > [!NOTE]
-> Not every app that opens your database supports ML-DSA passkeys yet. If you use one that doesn't, turn the three ML-DSA algorithms off.
+> Not every app that opens your database supports ML-DSA, ES384 or ES512 passkeys yet. If you use one that doesn't, turn those algorithms off.
 
 For example, to prefer EdDSA but still work everywhere, move EdDSA to the top. To use EdDSA only, turn all the others off. These settings only affect new passkeys. Existing passkeys keep their algorithm and keep working.
 
