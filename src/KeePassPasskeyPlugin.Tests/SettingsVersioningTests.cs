@@ -252,6 +252,13 @@ public class SettingsVersionTests
 
 public class SettingsStartupMigrationTests
 {
+	private static readonly PasskeyAlgorithm[] DefaultOrder2_0 =
+	{
+		PasskeyAlgorithm.MLDSA87, PasskeyAlgorithm.MLDSA65, PasskeyAlgorithm.MLDSA44,
+		PasskeyAlgorithm.ES512, PasskeyAlgorithm.ES384,
+		PasskeyAlgorithm.RS256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256,
+	};
+
 	private const string OldDefaultList =
 		"[{\"algorithm\":\"ES256\",\"enabled\":true},{\"algorithm\":\"EdDSA\",\"enabled\":true},{\"algorithm\":\"RS256\",\"enabled\":true}]";
 
@@ -277,7 +284,7 @@ public class SettingsStartupMigrationTests
 		var json = JObject.Parse(result.Json);
 		Assert.Equal(new[] { "futureKey", "addPasskeyTag", "algorithmPreferences" }, json.Properties().Select(p => p.Name));
 		var list = JsonConvert.DeserializeObject<List<AlgorithmPreference>>(json["algorithmPreferences"]!.ToString())!;
-		Assert.Equal(AlgorithmPreference.DefaultOrder, list.Select(p => p.Algorithm));
+		Assert.Equal(DefaultOrder2_0, list.Select(p => p.Algorithm));
 	}
 
 	[Fact]
@@ -289,13 +296,13 @@ public class SettingsStartupMigrationTests
 		Assert.Equal(new[] { PasskeyAlgorithm.RS256, PasskeyAlgorithm.ES256 }, list.Take(2).Select(p => p.Algorithm));
 		Assert.Equal(new[] { true, false }, list.Take(2).Select(p => p.Enabled));
 		Assert.All(list.Skip(2), p => Assert.False(p.Enabled));
-		Assert.Equal(AlgorithmPreference.DefaultOrder.Count, list.Count);
+		Assert.Equal(DefaultOrder2_0.Length, list.Count);
 	}
 
 	[Fact]
 	public void NothingToChange_StampsWithoutWriting()
 	{
-		var complete = JsonConvert.SerializeObject(new { algorithmPreferences = AlgorithmPreference.CreateDefaults() });
+		var complete = JsonConvert.SerializeObject(new { algorithmPreferences = DefaultOrder2_0.Select(a => new AlgorithmPreference(a, true)) });
 		var result = SettingsMigration.MigrateStored(complete, null, "2.0.0");
 		Assert.Null(result.Json);
 		Assert.Equal("2.0.0", result.Stamp);

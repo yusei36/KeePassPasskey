@@ -270,19 +270,19 @@ When you create a passkey, the website lists the signing algorithms it accepts, 
 
 | Algorithm | Key |
 |---|---|
-| ES256 | EC P-256 |
-| EdDSA | Ed25519 |
-| RS256 | RSA-3072 (RSA-2048 in 1.8.0 and earlier) |
-| ML-DSA-65 | ML-DSA-65 |
 | ML-DSA-87 | ML-DSA-87 |
+| ML-DSA-65 | ML-DSA-65 |
 | ML-DSA-44 | ML-DSA-44 |
-| ES384 | EC P-384 |
 | ES512 | EC P-521 |
+| ES384 | EC P-384 |
+| RS256 | RSA-3072 (RSA-2048 in 1.8.0 and earlier) |
+| EdDSA | Ed25519 |
+| ES256 | EC P-256 |
 
 - **Order**: **Use list order** (default) picks the topmost algorithm in the list that's on and that the website accepts. Reorder the list with the arrows. **Use website's order** picks the first algorithm that's on, in the website's own preference order, which is what the passkey standard (CTAP2) specifies.
 - **On/off switches**: an algorithm that is off is never used for new passkeys, so if a website accepts only algorithms you turned off, creating a passkey there fails. At least one algorithm always stays on. The switches apply with either order.
 
-By default all of them are on, in the order of the table. With the default list order, a new passkey uses ML-DSA, ES384 or ES512 only when the website accepts none of the others. Algorithms added by an update go to the end of your list. They're on unless you turned an algorithm off, and your own order and switches stay as they were. A list set by [enforced settings](corporate-deployment.md#preconfiguring-settings) is used as it is, so new passkeys never use an algorithm it doesn't name.
+By default all of them are on, in the order of the table. As long as you haven't changed the list, it follows this default, also when an update changes it. Once you've changed it, your own order and switches stay as they were, and algorithms added by an update go to the end of your list. They're on unless you turned an algorithm off. A list set by [enforced settings](corporate-deployment.md#preconfiguring-settings) is used as it is, so new passkeys never use an algorithm it doesn't name.
 
 > [!NOTE]
 > Not every app that opens your database supports ML-DSA, ES384 or ES512 passkeys yet. If you use one that doesn't, turn those algorithms off.

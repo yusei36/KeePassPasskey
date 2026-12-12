@@ -34,13 +34,12 @@ public sealed class AlgorithmPreference
 		Enabled = enabled;
 	}
 
-	// ES256 first because CTAP2 requires every authenticator to support it. Further down the less
-	// widely read algorithms: ML-DSA (category 3, 5, then 2), then ES384/ES512, which fewer apps read.
+	// A change reaches saved lists only through a settings migration.
 	public static IReadOnlyList<PasskeyAlgorithm> DefaultOrder { get; } = new[]
 	{
-		PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.RS256,
-		PasskeyAlgorithm.MLDSA65, PasskeyAlgorithm.MLDSA87, PasskeyAlgorithm.MLDSA44,
-		PasskeyAlgorithm.ES384, PasskeyAlgorithm.ES512,
+		PasskeyAlgorithm.MLDSA87, PasskeyAlgorithm.MLDSA65, PasskeyAlgorithm.MLDSA44,
+		PasskeyAlgorithm.ES512, PasskeyAlgorithm.ES384,
+		PasskeyAlgorithm.RS256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256,
 	};
 
 	public static List<AlgorithmPreference> CreateDefaults() =>

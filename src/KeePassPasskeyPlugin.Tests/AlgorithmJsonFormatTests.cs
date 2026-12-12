@@ -16,9 +16,9 @@ public class AlgorithmJsonFormatTests
 {
 	private const string DefaultListJson =
 		"\"algorithmPreferences\":[" +
-		"{\"algorithm\":\"ES256\",\"enabled\":true},{\"algorithm\":\"EdDSA\",\"enabled\":true},{\"algorithm\":\"RS256\",\"enabled\":true}," +
-		"{\"algorithm\":-49,\"enabled\":true},{\"algorithm\":-50,\"enabled\":true},{\"algorithm\":-48,\"enabled\":true}," +
-		"{\"algorithm\":-35,\"enabled\":true},{\"algorithm\":-36,\"enabled\":true}]";
+		"{\"algorithm\":-50,\"enabled\":true},{\"algorithm\":-49,\"enabled\":true},{\"algorithm\":-48,\"enabled\":true}," +
+		"{\"algorithm\":-36,\"enabled\":true},{\"algorithm\":-35,\"enabled\":true}," +
+		"{\"algorithm\":\"RS256\",\"enabled\":true},{\"algorithm\":\"EdDSA\",\"enabled\":true},{\"algorithm\":\"ES256\",\"enabled\":true}]";
 
 	// The three algorithms older builds know keep their names; the newer ones are COSE ids.
 	[Fact]
@@ -115,9 +115,9 @@ public class AlgorithmJsonFormatTests
 		var old = JsonConvert.DeserializeObject<OldSettings>(json)!;
 		var algorithms = old.AlgorithmPreferences.ConvertAll(p => p.Algorithm);
 		Assert.Equal(8, algorithms.Count);
-		Assert.Equal(new[] { OldAlgorithm.ES256, OldAlgorithm.EdDSA, OldAlgorithm.RS256 }, algorithms.GetRange(0, 3));
-		Assert.Equal(new[] { -49, -50, -48, -35, -36 }, algorithms.GetRange(3, 5).ConvertAll(a => (int)a));
-		Assert.All(algorithms.GetRange(3, 5), a => Assert.False(Enum.IsDefined(typeof(OldAlgorithm), a)));
+		Assert.Equal(new[] { -50, -49, -48, -36, -35 }, algorithms.GetRange(0, 5).ConvertAll(a => (int)a));
+		Assert.All(algorithms.GetRange(0, 5), a => Assert.False(Enum.IsDefined(typeof(OldAlgorithm), a)));
+		Assert.Equal(new[] { OldAlgorithm.RS256, OldAlgorithm.EdDSA, OldAlgorithm.ES256 }, algorithms.GetRange(5, 3));
 		Assert.All(old.AlgorithmPreferences, p => Assert.True(p.Enabled));
 	}
 

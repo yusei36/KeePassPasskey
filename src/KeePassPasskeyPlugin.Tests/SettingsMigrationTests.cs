@@ -20,6 +20,13 @@ public class SettingsMigrationTests
 	private const PasskeyAlgorithm MLDSA65 = PasskeyAlgorithm.MLDSA65;
 	private const PasskeyAlgorithm MLDSA87 = PasskeyAlgorithm.MLDSA87;
 
+	private static readonly PasskeyAlgorithm[] DefaultOrder2_0 =
+	{
+		PasskeyAlgorithm.MLDSA87, PasskeyAlgorithm.MLDSA65, PasskeyAlgorithm.MLDSA44,
+		PasskeyAlgorithm.ES512, PasskeyAlgorithm.ES384,
+		PasskeyAlgorithm.RS256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256,
+	};
+
 	private static List<AlgorithmPreference> Prefs(params (PasskeyAlgorithm alg, bool enabled)[] items)
 	{
 		var list = new List<AlgorithmPreference>();
@@ -40,7 +47,7 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.RS256, false), (PasskeyAlgorithm.RS256, true), ((PasskeyAlgorithm)PS256, true), (PasskeyAlgorithm.EdDSA, true));
 		var result = Migrate(stored);
-		Assert.Equal(new[] { PasskeyAlgorithm.RS256, (PasskeyAlgorithm)PS256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256, MLDSA65, MLDSA87, MLDSA44, ES384, ES512 }, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { PasskeyAlgorithm.RS256, (PasskeyAlgorithm)PS256, PasskeyAlgorithm.EdDSA, MLDSA87, MLDSA65, MLDSA44, ES512, ES384, PasskeyAlgorithm.ES256 }, result.ConvertAll(p => p.Algorithm));
 		Assert.Equal(new[] { false, true, true, false, false, false, false, false, false }, result.ConvertAll(p => p.Enabled));
 	}
 
@@ -50,17 +57,17 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.RS256, true), (PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.EdDSA, true));
 		var result = Migrate(stored);
-		Assert.Equal(new[] { PasskeyAlgorithm.RS256, PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, MLDSA65, MLDSA87, MLDSA44, ES384, ES512 }, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { PasskeyAlgorithm.RS256, PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, MLDSA87, MLDSA65, MLDSA44, ES512, ES384 }, result.ConvertAll(p => p.Algorithm));
 		Assert.Equal(new[] { true, false, true, false, false, false, false, false }, result.ConvertAll(p => p.Enabled));
 	}
 
-	// The default of an older version, never touched: it follows the new default, the new ones on at the end.
+	// The default before 2.0, never changed: it becomes the new default.
 	[Fact]
-	public void Migrate_UntouchedOldDefault_AppendsNewEnabled()
+	public void Migrate_UntouchedOldDefault_BecomesNewDefault()
 	{
 		var stored = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true));
 		var result = Migrate(stored);
-		Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(DefaultOrder2_0, result.ConvertAll(p => p.Algorithm));
 		Assert.All(result, p => Assert.True(p.Enabled));
 	}
 
@@ -70,7 +77,7 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true), (MLDSA65, true));
 		var result = Migrate(stored);
-		Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.RS256, MLDSA65, MLDSA87, MLDSA44, ES512, ES384 }, result.ConvertAll(p => p.Algorithm));
 		Assert.All(result, p => Assert.True(p.Enabled));
 	}
 
@@ -80,7 +87,7 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true), (PasskeyAlgorithm.RS256, false));
 		var result = Migrate(stored);
-		Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.RS256, MLDSA87, MLDSA65, MLDSA44, ES512, ES384 }, result.ConvertAll(p => p.Algorithm));
 		Assert.All(result, p => Assert.True(p.Enabled));
 	}
 
@@ -90,7 +97,7 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.RS256, true));
 		var result = Migrate(stored);
-		Assert.Equal(new[] { PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256, PasskeyAlgorithm.RS256, MLDSA65, MLDSA87, MLDSA44, ES384, ES512 }, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.ES256, PasskeyAlgorithm.RS256, MLDSA87, MLDSA65, MLDSA44, ES512, ES384 }, result.ConvertAll(p => p.Algorithm));
 		Assert.All(result, p => Assert.True(p.Enabled));
 	}
 
@@ -99,7 +106,7 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, false), (PasskeyAlgorithm.RS256, true));
 		var result = Migrate(stored);
-		Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(new[] { PasskeyAlgorithm.ES256, PasskeyAlgorithm.EdDSA, PasskeyAlgorithm.RS256, MLDSA87, MLDSA65, MLDSA44, ES512, ES384 }, result.ConvertAll(p => p.Algorithm));
 		Assert.Equal(new[] { true, false, true, false, false, false, false, false }, result.ConvertAll(p => p.Enabled));
 	}
 
@@ -118,7 +125,7 @@ public class SettingsMigrationTests
 		foreach (var stored in new[] { new List<AlgorithmPreference>(), null })
 		{
 			var result = Migrate(stored);
-			Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
+			Assert.Equal(DefaultOrder2_0, result.ConvertAll(p => p.Algorithm));
 			Assert.All(result, p => Assert.True(p.Enabled));
 		}
 	}
@@ -142,7 +149,7 @@ public class SettingsMigrationTests
 		var result = Migrate(stored);
 		Assert.Equal(stored.ConvertAll(p => p.Algorithm), result.GetRange(0, 6).ConvertAll(p => p.Algorithm));
 		Assert.Equal(stored.ConvertAll(p => p.Enabled), result.GetRange(0, 6).ConvertAll(p => p.Enabled));
-		Assert.Equal(new[] { (ES384, false), (ES512, false) }, result.GetRange(6, 2).ConvertAll(p => (p.Algorithm, p.Enabled)));
+		Assert.Equal(new[] { (ES512, false), (ES384, false) }, result.GetRange(6, 2).ConvertAll(p => (p.Algorithm, p.Enabled)));
 	}
 
 	// An enforced list is not widened to ML-DSA, so a website asking only for ML-DSA gets nothing,
@@ -191,17 +198,19 @@ public class SettingsMigrationTests
 	{
 		var stored = Prefs((PasskeyAlgorithm.EdDSA, false), (PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.RS256, false));
 		var result = Migrate(stored);
-		Assert.Equal(AlgorithmPreference.DefaultOrder, result.ConvertAll(p => p.Algorithm));
+		Assert.Equal(DefaultOrder2_0, result.ConvertAll(p => p.Algorithm));
 		Assert.All(result, p => Assert.True(p.Enabled));
 	}
 
-	// A stored 1.8 default list becomes the current default, and nothing else changes.
+	// A stored 1.8 settings default gets the 2.0 default list, and nothing else changes.
 	[Fact]
 	public void Migrate_OldDefaultSettings_BecomeDefaults()
 	{
 		var settings = new KeePassPasskeySettings { AlgorithmPreferences = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true)) };
 		new Migration_2_0_0().Apply(settings);
-		Assert.Equal(new KeePassPasskeySettings(), settings);
+		var expected = new KeePassPasskeySettings { AlgorithmPreferences = new List<AlgorithmPreference>() };
+		foreach (var a in DefaultOrder2_0) expected.AlgorithmPreferences.Add(new AlgorithmPreference(a, true));
+		Assert.Equal(expected, settings);
 	}
 
 	// Migrating twice gives the same result, so preview users can run it again with the final release.

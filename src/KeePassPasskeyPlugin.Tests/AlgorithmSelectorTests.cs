@@ -32,8 +32,8 @@ public class AlgorithmSelectorTests
 	[Fact]
 	public void PreferenceOrder_Default_IgnoresWebsiteOrder()
 	{
-		Assert.Equal(PasskeyAlgorithm.ES256,
-			AlgorithmSelector.Select(new[] { EdDSA, RS256, ES256 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+		Assert.Equal(PasskeyAlgorithm.RS256,
+			AlgorithmSelector.Select(new[] { ES256, EdDSA, RS256 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
 	}
 
 	[Fact]
@@ -78,19 +78,20 @@ public class AlgorithmSelectorTests
 	[Fact]
 	public void EmptyRequest_UsesWebAuthnDefaults()
 	{
-		Assert.Equal(PasskeyAlgorithm.ES256, AlgorithmSelector.Select(null!, AlgorithmSelectionMode.PreferenceOrder, Defaults));
-		var noEs256 = Prefs((PasskeyAlgorithm.ES256, false), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true));
-		Assert.Equal(PasskeyAlgorithm.RS256, AlgorithmSelector.Select(new int[0], AlgorithmSelectionMode.PreferenceOrder, noEs256));
+		Assert.Equal(PasskeyAlgorithm.RS256, AlgorithmSelector.Select(null!, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+		var noRs256 = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, false));
+		Assert.Equal(PasskeyAlgorithm.ES256, AlgorithmSelector.Select(new int[0], AlgorithmSelectionMode.PreferenceOrder, noRs256));
 	}
 
-	// By default ML-DSA is used only when the website offers nothing else this plugin supports.
 	[Fact]
-	public void PreferenceOrder_Default_UsesMLDsaOnlyAsLastChoice()
+	public void PreferenceOrder_Default_PrefersMLDsa()
 	{
-		Assert.Equal(PasskeyAlgorithm.ES256,
-			AlgorithmSelector.Select(new[] { (int)MLDSA65, ES256 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
 		Assert.Equal(MLDSA65,
+			AlgorithmSelector.Select(new[] { ES256, (int)MLDSA65 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+		Assert.Equal(MLDSA87,
 			AlgorithmSelector.Select(new[] { (int)MLDSA44, (int)MLDSA87, (int)MLDSA65 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
+		Assert.Equal(MLDSA65,
+			AlgorithmSelector.Select(new[] { (int)MLDSA44, (int)MLDSA65 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
 		Assert.Equal(MLDSA87,
 			AlgorithmSelector.Select(new[] { (int)MLDSA44, (int)MLDSA87 }, AlgorithmSelectionMode.PreferenceOrder, Defaults));
 	}

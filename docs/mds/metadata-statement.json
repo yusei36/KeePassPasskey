@@ -56,15 +56,7 @@
     "algorithms": [
       {
         "type": "public-key",
-        "alg": -7
-      },
-      {
-        "type": "public-key",
-        "alg": -8
-      },
-      {
-        "type": "public-key",
-        "alg": -257
+        "alg": -50
       },
       {
         "type": "public-key",
@@ -72,11 +64,11 @@
       },
       {
         "type": "public-key",
-        "alg": -50
+        "alg": -48
       },
       {
         "type": "public-key",
-        "alg": -48
+        "alg": -36
       },
       {
         "type": "public-key",
@@ -84,7 +76,15 @@
       },
       {
         "type": "public-key",
-        "alg": -36
+        "alg": -257
+      },
+      {
+        "type": "public-key",
+        "alg": -8
+      },
+      {
+        "type": "public-key",
+        "alg": -7
       }
     ]
   }
