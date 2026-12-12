@@ -168,7 +168,14 @@ runs:
         </script>
         EOF
 
+        # README links to repository files the site doesn't serve, so point them at GitHub.
+        branch=$(echo "${{ inputs.edit_path }}" | cut -d/ -f2)
+        repo_url="https://github.com/yusei36/KeePassPasskey/blob/$branch"
         printf -- '---\nurl: /\n---\n\n' > build/content/_index.md
-        fix_links < README.md >> build/content/_index.md
+        fix_links < README.md | sed \
+          -e "s#](LICENSE)#]($repo_url/LICENSE)#g" \
+          -e "s#](src/#]($repo_url/src/#g" \
+          -e "s#](docs/mds/#]($repo_url/docs/mds/#g" \
+          >> build/content/_index.md
 
         hugo --source build --minify --baseURL "${{ inputs.base_url }}"
