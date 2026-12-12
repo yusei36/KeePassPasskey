@@ -89,7 +89,7 @@ public class SettingsTolerantReadingTests
 	public void UnknownAlgorithmName_IsDropped()
 	{
 		var settings = SettingsStorage.ParseStored(
-			"{\"algorithmPreferences\":[{\"algorithm\":\"ES999\",\"enabled\":true},{\"algorithm\":\"ES256\",\"enabled\":true},{\"algorithm\":-35,\"enabled\":false}]}");
+			"{\"algorithmPreferences\":[{\"algorithm\":\"ES999\",\"enabled\":true},{\"algorithm\":\"ES256\",\"enabled\":true},{\"algorithm\":-37,\"enabled\":false}]}");
 		Assert.Equal(3, settings.AlgorithmPreferences.Count);
 		Assert.Equal(new[] { PasskeyAlgorithm.ES256 }, AlgorithmPreference.Sanitize(settings.AlgorithmPreferences).Select(p => p.Algorithm));
 	}
@@ -142,7 +142,7 @@ public class SettingsMergeTests
 	[Fact]
 	public void Merge_KeepsKeysNotSent_OverwritesSent_ReplacesListWhole()
 	{
-		const string stored = "{\"futureKey\":1,\"addPasskeyTag\":false,\"createPrfSecret\":false,\"algorithmPreferences\":[{\"algorithm\":\"ES256\",\"enabled\":true},{\"algorithm\":-35,\"enabled\":false}]}";
+		const string stored = "{\"futureKey\":1,\"addPasskeyTag\":false,\"createPrfSecret\":false,\"algorithmPreferences\":[{\"algorithm\":\"ES256\",\"enabled\":true},{\"algorithm\":-37,\"enabled\":false}]}";
 		var changes = JObject.Parse("{\"addPasskeyTag\":true,\"algorithmPreferences\":[{\"algorithm\":\"EdDSA\",\"enabled\":true}]}");
 		var merged = JObject.Parse(SettingsStorage.MergeJson(stored, changes));
 		Assert.Equal(1, (int)merged["futureKey"]!);
@@ -179,8 +179,8 @@ public class SettingsMergeTests
 
 public class AlgorithmKeepUnknownTests
 {
-	private const PasskeyAlgorithm ES384 = (PasskeyAlgorithm)(-35);
-	private const PasskeyAlgorithm ES512 = (PasskeyAlgorithm)(-36);
+	private const PasskeyAlgorithm PS256 = (PasskeyAlgorithm)(-37);
+	private const PasskeyAlgorithm PS384 = (PasskeyAlgorithm)(-38);
 
 	private static List<AlgorithmPreference> Prefs(params (PasskeyAlgorithm alg, bool enabled)[] items) =>
 		items.Select(i => new AlgorithmPreference(i.alg, i.enabled)).ToList();
@@ -193,24 +193,24 @@ public class AlgorithmKeepUnknownTests
 	[Fact]
 	public void UnchangedList_RoundTripsToCurrent()
 	{
-		var current = Prefs((ES384, true), (PasskeyAlgorithm.ES256, true), (ES512, false), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true));
+		var current = Prefs((PS256, true), (PasskeyAlgorithm.ES256, true), (PS384, false), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true));
 		AssertSame(current, AlgorithmPreference.KeepUnknown(AlgorithmPreference.Sanitize(current), current));
 	}
 
 	[Fact]
 	public void ReorderedList_KeepsUnknownAfterItsPredecessor()
 	{
-		var current = Prefs((PasskeyAlgorithm.ES256, true), (ES384, false), (PasskeyAlgorithm.EdDSA, true));
+		var current = Prefs((PasskeyAlgorithm.ES256, true), (PS256, false), (PasskeyAlgorithm.EdDSA, true));
 		var edited = Prefs((PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.ES256, false));
-		AssertSame(Prefs((PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.ES256, false), (ES384, false)),
+		AssertSame(Prefs((PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.ES256, false), (PS256, false)),
 			AlgorithmPreference.KeepUnknown(edited, current));
 	}
 
 	[Fact]
 	public void UnreadableAndRepeatedEntries_AreNotCarried()
 	{
-		var current = Prefs((PasskeyAlgorithm.ES256, true), (0, true), (ES384, true), (ES384, false));
-		AssertSame(Prefs((PasskeyAlgorithm.ES256, true), (ES384, true)),
+		var current = Prefs((PasskeyAlgorithm.ES256, true), (0, true), (PS256, true), (PS256, false));
+		AssertSame(Prefs((PasskeyAlgorithm.ES256, true), (PS256, true)),
 			AlgorithmPreference.KeepUnknown(Prefs((PasskeyAlgorithm.ES256, true)), current));
 	}
 }

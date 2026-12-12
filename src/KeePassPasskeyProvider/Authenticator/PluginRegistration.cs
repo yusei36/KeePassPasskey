@@ -195,7 +195,7 @@ internal static unsafe class PluginRegistration
 	/// Format: {1: ["FIDO_2_0", "FIDO_2_1"], 2: ["prf", "hmac-secret"],
 	///          3: h'AAGUID', 4: {rk:true,up:true,uv:true},
 	///          9: ["internal"], 10: [{alg:-7,type:"public-key"},{alg:-8,...},{alg:-257,...},
-	///          {alg:-49,...},{alg:-50,...},{alg:-48,...}]}
+	///          {alg:-49,...},{alg:-50,...},{alg:-48,...},{alg:-35,...},{alg:-36,...}]}
 	/// Keys sorted per CTAP2 canonical ordering.
 	/// </summary>
 	private static byte[] BuildAuthenticatorInfoCbor(byte[]? aaguidBytes = null)
