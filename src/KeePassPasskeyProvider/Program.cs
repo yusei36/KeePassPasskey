@@ -69,7 +69,10 @@ internal static class Program
 
 #if DEBUG
 		if (args.Any(a => string.Equals(a, "/promptdemo", StringComparison.OrdinalIgnoreCase)))
-			return App.Prompts.PromptDemo.Run();
+		{
+			var demoArgs = args.SkipWhile(a => !string.Equals(a, "/promptdemo", StringComparison.OrdinalIgnoreCase)).Skip(1).ToArray();
+			return App.Prompts.PromptDemo.Run(demoArgs.ElementAtOrDefault(0), demoArgs.ElementAtOrDefault(1));
+		}
 #endif
 
 		bool syncCredential = args.Any(a =>

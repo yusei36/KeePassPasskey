@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
+using KeePassPasskeyProvider.App.Prompts;
 using KeePassPasskeyProvider.Authenticator.Native;
 using KeePassPasskeyShared;
 using KeePassPasskeyShared.Ipc;
@@ -21,14 +22,14 @@ internal static class UserVerifierDispatcher
 	];
 
 	public static (int hr, DatabaseInfo? selectedDatabase, EntryTargetInfo? selectedEntry) VerifyForRegistration(
-		RegistrationVerification request, bool unlockedNow, CancellationToken cancellation)
+		RegistrationVerification request, PendingPrompt? pending, bool unlockedNow, CancellationToken cancellation)
 		=> DispatchRegistration(EffectiveMode(KeePassPasskeySettings.Current.RegistrationVerification, unlockedNow),
 			(IUserVerifier v, out DatabaseInfo? sel, out EntryTargetInfo? selEntry) =>
-				v.VerifyForRegistration(request, cancellation, out sel, out selEntry));
+				v.VerifyForRegistration(request, pending, cancellation, out sel, out selEntry));
 
-	public static int VerifyForSignIn(SignInVerification request, bool unlockedNow, CancellationToken cancellation)
+	public static int VerifyForSignIn(SignInVerification request, PendingPrompt? pending, bool unlockedNow, CancellationToken cancellation)
 		=> DispatchSignIn(EffectiveMode(KeePassPasskeySettings.Current.SignInVerification, unlockedNow),
-			v => v.VerifyForSignIn(request, cancellation));
+			v => v.VerifyForSignIn(request, pending, cancellation));
 
 	/// <summary>
 	/// Unlocking KeePass for this very request already verified the user, often with Windows Hello

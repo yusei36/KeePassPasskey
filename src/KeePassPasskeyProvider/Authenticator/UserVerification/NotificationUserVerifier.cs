@@ -1,5 +1,6 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
+using KeePassPasskeyProvider.App.Prompts;
 using System.Globalization;
 using Microsoft.Toolkit.Uwp.Notifications;
 using Windows.UI.Notifications;
@@ -33,7 +34,7 @@ internal sealed class NotificationUserVerifier : IUserVerifier
 		return true;
 	}
 
-	public int VerifyForRegistration(RegistrationVerification request, CancellationToken cancellation,
+	public int VerifyForRegistration(RegistrationVerification request, PendingPrompt? pending, CancellationToken cancellation,
 		out DatabaseInfo? selectedDatabase, out EntryTargetInfo? selectedEntry)
 	{
 		selectedDatabase = null;
@@ -81,7 +82,7 @@ internal sealed class NotificationUserVerifier : IUserVerifier
 		return HResults.S_OK;
 	}
 
-	public int VerifyForSignIn(SignInVerification request, CancellationToken cancellation)
+	public int VerifyForSignIn(SignInVerification request, PendingPrompt? pending, CancellationToken cancellation)
 	{
 		if (NotificationsDisabled()) return HResults.E_FAIL;
 

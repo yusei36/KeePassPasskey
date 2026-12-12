@@ -23,44 +23,54 @@ internal sealed class DialogUserVerifier : IUserVerifier
 		internal static readonly RegistrationChoice Cancelled = new(false, null, null);
 	}
 
-	public int VerifyForRegistration(RegistrationVerification request, CancellationToken cancellation,
+	public int VerifyForRegistration(RegistrationVerification request, PendingPrompt? pending, CancellationToken cancellation,
 		out DatabaseInfo? selectedDatabase, out EntryTargetInfo? selectedEntry)
 	{
 		selectedDatabase = null;
 		selectedEntry = null;
 
+		PromptWindow? shown = null;
 		var choice = PromptHost.Show(
 			tcs =>
 			{
-				var viewModel = new RegistrationPromptViewModel(request);
+				var viewModel = new RegistrationPromptViewModel(request) { StaysOpenOnConfirm = pending != null };
 				var window = new RegistrationPromptWindow(viewModel);
-				window.Closed += (_, _) => tcs.TrySetResult(viewModel.Approved
+				shown = window;
+				RegistrationChoice Result() => viewModel.Approved
 					? new RegistrationChoice(true, viewModel.TargetDatabase, viewModel.TargetEntry)
-					: RegistrationChoice.Cancelled);
+					: RegistrationChoice.Cancelled;
+				viewModel.Confirmed += (_, _) => tcs.TrySetResult(Result());
+				window.Closed += (_, _) => tcs.TrySetResult(Result());
 				return window;
 			},
 			OwnerWindow(request.RequestPtr), RegistrationChoice.Cancelled, cancellation);
 
 		if (!choice.Approved) return HResults.NTE_USER_CANCELLED;
+		if (shown != null) pending?.Attach(shown, cancellation);
 
 		selectedDatabase = choice.Database;
 		selectedEntry = choice.Entry;
 		return HResults.S_OK;
 	}
 
-	public int VerifyForSignIn(SignInVerification request, CancellationToken cancellation)
+	public int VerifyForSignIn(SignInVerification request, PendingPrompt? pending, CancellationToken cancellation)
 	{
+		PromptWindow? shown = null;
 		bool approved = PromptHost.Show(
 			tcs =>
 			{
-				var viewModel = new SignInPromptViewModel(request);
+				var viewModel = new SignInPromptViewModel(request) { StaysOpenOnConfirm = pending != null };
 				var window = new SignInPromptWindow(viewModel);
+				shown = window;
+				viewModel.Confirmed += (_, _) => tcs.TrySetResult(true);
 				window.Closed += (_, _) => tcs.TrySetResult(viewModel.Approved);
 				return window;
 			},
 			OwnerWindow(request.RequestPtr), false, cancellation);
 
-		return approved ? HResults.S_OK : HResults.NTE_USER_CANCELLED;
+		if (!approved) return HResults.NTE_USER_CANCELLED;
+		if (shown != null) pending?.Attach(shown, cancellation);
+		return HResults.S_OK;
 	}
 
 	private static unsafe nint OwnerWindow(nint pRequest)

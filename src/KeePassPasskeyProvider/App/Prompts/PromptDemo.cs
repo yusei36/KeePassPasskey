@@ -7,11 +7,19 @@ using KeePassPasskeyShared.Ipc;
 
 namespace KeePassPasskeyProvider.App.Prompts;
 
-/// <summary>Debug-only harness (<c>/promptdemo</c>): both prompts with sample data.</summary>
+/// <summary>Debug-only harness (<c>/promptdemo [language] [light|dark]</c>): both prompts with sample data.</summary>
 internal static class PromptDemo
 {
-	internal static int Run()
+	internal static int Run(string? language, string? theme)
 	{
+		if (language != null) Localization.AppLanguage.Apply(language);
+		Avalonia.Styling.ThemeVariant? variant = theme?.ToLowerInvariant() switch
+		{
+			"light" => Avalonia.Styling.ThemeVariant.Light,
+			"dark" => Avalonia.Styling.ThemeVariant.Dark,
+			_ => null,
+		};
+
 		// Stands in for the browser window a real ceremony hands us.
 		nint owner = Util.Win32Native.GetForegroundWindow();
 		Log.Info($"Demo owner window 0x{owner:X}", nameof(PromptDemo));
@@ -38,36 +46,55 @@ internal static class PromptDemo
 			Entry("e8", "db3", "Archive.kdbx", "Retired Account", hasPasskey: false, selected: false),
 		};
 
+		PromptWindow? shown = null;
 		var choice = PromptHost.Show<(bool Approved, string Target)>(
 			tcs =>
 			{
+				if (variant != null) Avalonia.Application.Current!.RequestedThemeVariant = variant;
 				var viewModel = new RegistrationPromptViewModel(new Authenticator.UserVerification.RegistrationVerification(
 					owner, Guid.NewGuid(), "example.com", "jordan@example.com",
-					databases, candidates, EnterpriseAttestationRequested: true));
+					databases, candidates, EnterpriseAttestationRequested: true)) { StaysOpenOnConfirm = true };
 				var window = new RegistrationPromptWindow(viewModel);
-				window.Closed += (_, _) => tcs.TrySetResult((
+				shown = window;
+				(bool, string) Result() => (
 					viewModel.Approved,
-					viewModel.TargetEntry?.EntryUuid ?? viewModel.TargetDatabase?.Name ?? "(none)"));
+					viewModel.TargetEntry?.EntryUuid ?? viewModel.TargetDatabase?.Name ?? "(none)");
+				viewModel.Confirmed += (_, _) => tcs.TrySetResult(Result());
+				window.Closed += (_, _) => tcs.TrySetResult(Result());
 				return window;
 			},
 			owner, (false, "(canceled)"), CancellationToken.None);
 
 		Log.Info($"Passkey creation prompt: approved={choice.Approved} target={choice.Target}", nameof(PromptDemo));
+		if (choice.Approved) SimulateKeePass(shown!, PendingDemoDuration);
 
 		bool signedIn = PromptHost.Show(
 			tcs =>
 			{
+				if (variant != null) Avalonia.Application.Current!.RequestedThemeVariant = variant;
 				var viewModel = new SignInPromptViewModel(new Authenticator.UserVerification.SignInVerification(
 					owner, Guid.NewGuid(), "example.com", "jordan@example.com",
-					EntryTitle: "Personal Email", DatabaseName: "Personal.kdbx"));
+					EntryTitle: "Personal Email", DatabaseName: "Personal.kdbx")) { StaysOpenOnConfirm = true };
 				var window = new SignInPromptWindow(viewModel);
+				shown = window;
+				viewModel.Confirmed += (_, _) => tcs.TrySetResult(true);
 				window.Closed += (_, _) => tcs.TrySetResult(viewModel.Approved);
 				return window;
 			},
 			owner, false, CancellationToken.None);
 
 		Log.Info($"Sign-in prompt: approved={signedIn}", nameof(PromptDemo));
+		if (signedIn) SimulateKeePass(shown!, PendingDemoDuration);
 		return 0;
+	}
+
+	private static readonly TimeSpan PendingDemoDuration = TimeSpan.FromSeconds(3);
+
+	private static void SimulateKeePass(PromptWindow window, TimeSpan duration)
+	{
+		using var pending = new PendingPrompt();
+		pending.Attach(window, CancellationToken.None);
+		Thread.Sleep(duration);
 	}
 
 	private static EntryMatchInfo Entry(string uuid, string dbId, string dbName, string title, bool hasPasskey, bool selected)

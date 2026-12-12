@@ -63,7 +63,7 @@
 
 			<!-- Create new / Add to existing -->
 			<Border Grid.Row="3" Margin="18 0 18 0" Padding="3" CornerRadius="6"
-							IsVisible="{Binding HasCandidates}"
+							IsVisible="{Binding HasCandidates}" IsEnabled="{Binding !IsPending}"
 							Background="{DynamicResource ControlFillColorSecondaryBrush}">
 				<Grid ColumnDefinitions="*,*">
 					<RadioButton Grid.Column="0" Classes="segment" GroupName="target"
@@ -75,7 +75,7 @@
 
 			<!-- Create a new entry -->
 			<StackPanel Grid.Row="4" Margin="18 16 18 4" Spacing="6"
-									IsVisible="{Binding IsCreateNew}">
+									IsVisible="{Binding IsCreateNew}" IsEnabled="{Binding !IsPending}">
 				<TextBlock Text="{x:Static loc:Strings.Prompt_Register_DatabaseLabel}" FontSize="12"
 									 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 				<ComboBox HorizontalAlignment="Stretch"
@@ -93,7 +93,7 @@
 
 			<!-- Save onto an existing entry -->
 			<StackPanel Grid.Row="4" Margin="18 14 18 4" Spacing="8"
-									IsVisible="{Binding IsAddToExisting}">
+									IsVisible="{Binding IsAddToExisting}" IsEnabled="{Binding !IsPending}">
 				<Grid ColumnDefinitions="*,6,Auto">
 					<TextBox Grid.Column="0" PlaceholderText="{x:Static loc:Strings.Prompt_Register_SearchPlaceholder}"
 									 Text="{Binding SearchText, Mode=TwoWay}" />
@@ -206,11 +206,20 @@
 				<Grid ColumnDefinitions="*,10,*">
 					<Button Grid.Column="0" Classes="accent" HorizontalAlignment="Stretch"
 									HorizontalContentAlignment="Center"
-									Content="{Binding ConfirmText}"
+									IsHitTestVisible="{Binding !IsPending}"
 									IsEnabled="{Binding CanConfirm}"
-									Command="{Binding ConfirmCommand}" />
+									Command="{Binding ConfirmCommand}">
+						<Panel>
+							<TextBlock x:Name="ConfirmLabel" Text="{Binding ConfirmText}" />
+							<fa:FAProgressRing IsIndeterminate="True" Width="12" Height="12" MinWidth="0" MinHeight="0"
+																 HorizontalAlignment="Left" Margin="-19 0 0 0"
+																 IsVisible="{Binding ShowsPendingProgress}"
+																 Foreground="{Binding #ConfirmLabel.Foreground}" />
+						</Panel>
+					</Button>
 					<Button Grid.Column="2" HorizontalAlignment="Stretch"
 									HorizontalContentAlignment="Center"
+									IsEnabled="{Binding !IsPending}"
 									Content="{x:Static loc:Strings.Common_Cancel}"
 									Command="{Binding CancelCommand}" />
 				</Grid>

@@ -25,6 +25,10 @@
 		<Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
 	</Style>
 
+	<Style Selector="Border.pending">
+		<Setter Property="Opacity" Value="0.5" />
+	</Style>
+
 	<!-- Segmented "Create new / Add to existing" switch -->
 	<Style Selector="RadioButton.segment">
 		<Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />

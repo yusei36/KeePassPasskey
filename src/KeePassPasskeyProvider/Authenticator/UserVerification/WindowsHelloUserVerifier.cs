@@ -1,5 +1,6 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
+using KeePassPasskeyProvider.App.Prompts;
 using KeePassPasskeyProvider.Authenticator.Native;
 using KeePassPasskeyProvider.Util;
 using KeePassPasskeyShared;
@@ -12,7 +13,7 @@ internal sealed class WindowsHelloUserVerifier : IUserVerifier
 {
 	public UserVerificationMode Mode => UserVerificationMode.WindowsHello;
 
-	public int VerifyForRegistration(RegistrationVerification request, CancellationToken cancellation,
+	public int VerifyForRegistration(RegistrationVerification request, PendingPrompt? pending, CancellationToken cancellation,
 		out DatabaseInfo? selectedDatabase, out EntryTargetInfo? selectedEntry)
 	{
 		selectedDatabase = null;
@@ -23,7 +24,7 @@ internal sealed class WindowsHelloUserVerifier : IUserVerifier
 	}
 
 	// The platform owns the Hello prompt and tears it down on its own cancel, so the token is unused.
-	public int VerifyForSignIn(SignInVerification request, CancellationToken cancellation)
+	public int VerifyForSignIn(SignInVerification request, PendingPrompt? pending, CancellationToken cancellation)
 		=> Verify(request.RequestPtr, request.UserName, SignInHint(request), request.TransactionId);
 
 	// Null means no entry was found, blank means the entry has one and it says nothing.

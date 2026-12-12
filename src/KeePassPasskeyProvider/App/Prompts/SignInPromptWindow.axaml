@@ -42,7 +42,7 @@
 
 			<!-- The credential Windows picked -->
 			<Border Grid.Row="2" Margin="18 0 18 4" Padding="12 10" CornerRadius="6"
-							BorderThickness="1"
+							BorderThickness="1" Classes.pending="{Binding IsPending}"
 							BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
 							Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
 				<Grid ColumnDefinitions="Auto,*">
@@ -77,10 +77,19 @@
 				<Grid ColumnDefinitions="*,10,*">
 					<Button Grid.Column="0" Classes="accent" HorizontalAlignment="Stretch"
 									HorizontalContentAlignment="Center"
-									Content="{Binding ConfirmText}"
-									Command="{Binding ConfirmCommand}" />
+									IsHitTestVisible="{Binding !IsPending}"
+									Command="{Binding ConfirmCommand}">
+						<Panel>
+							<TextBlock x:Name="ConfirmLabel" Text="{Binding ConfirmText}" />
+							<fa:FAProgressRing IsIndeterminate="True" Width="12" Height="12" MinWidth="0" MinHeight="0"
+																 HorizontalAlignment="Left" Margin="-19 0 0 0"
+																 IsVisible="{Binding ShowsPendingProgress}"
+																 Foreground="{Binding #ConfirmLabel.Foreground}" />
+						</Panel>
+					</Button>
 					<Button Grid.Column="2" HorizontalAlignment="Stretch"
 									HorizontalContentAlignment="Center"
+									IsEnabled="{Binding !IsPending}"
 									Content="{x:Static loc:Strings.Common_Cancel}"
 									Command="{Binding CancelCommand}" />
 				</Grid>

@@ -28,11 +28,18 @@ public abstract partial class PromptViewModelBase : ObservableObject, IDisposabl
 	[ObservableProperty] public partial double CountdownValue { get; set; } = 100;
 	[ObservableProperty] public partial string CountdownText { get; set; } = "";
 	[ObservableProperty] public partial string ConfirmText { get; set; } = Strings.Common_OK;
+	[ObservableProperty] public partial bool IsPending { get; set; }
+	[ObservableProperty] public partial bool ShowsPendingProgress { get; set; }
+
+	internal bool StaysOpenOnConfirm { get; init; }
 
 	/// <summary>True once the user confirmed; false for cancel, close and timeout alike.</summary>
 	public bool Approved { get; private set; }
 
 	public event EventHandler? CloseRequested;
+	public event EventHandler? Confirmed;
+
+	private static readonly TimeSpan PendingProgressDelay = TimeSpan.FromMilliseconds(300);
 
 	protected PromptViewModelBase()
 	{
@@ -63,13 +70,24 @@ public abstract partial class PromptViewModelBase : ObservableObject, IDisposabl
 	[RelayCommand]
 	private void Confirm()
 	{
-		if (!CanConfirm) return;
+		if (!CanConfirm || IsPending) return;
 		Approved = true;
+		if (StaysOpenOnConfirm)
+		{
+			_timer.Stop();
+			IsPending = true;
+			DispatcherTimer.RunOnce(() => ShowsPendingProgress = true, PendingProgressDelay);
+			Confirmed?.Invoke(this, EventArgs.Empty);
+			return;
+		}
 		CloseRequested?.Invoke(this, EventArgs.Empty);
 	}
 
 	[RelayCommand]
-	private void Cancel() => CloseRequested?.Invoke(this, EventArgs.Empty);
+	private void Cancel()
+	{
+		if (!IsPending) CloseRequested?.Invoke(this, EventArgs.Empty);
+	}
 
 	private void OnTick(object? sender, EventArgs e)
 	{
