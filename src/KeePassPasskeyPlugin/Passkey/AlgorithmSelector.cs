@@ -13,7 +13,6 @@ internal static class AlgorithmSelector
 	private static readonly int[] DefaultRequested = { (int)PasskeyAlgorithm.ES256, (int)PasskeyAlgorithm.RS256 };
 
 	// The first enabled algorithm the website asked for, in the order the mode selects; null when none.
-	// The preferences come migrated from SettingsStorage.Load.
 	internal static PasskeyAlgorithm? Select(IList<int> pubKeyCredParams, AlgorithmSelectionMode mode, IEnumerable<AlgorithmPreference> preferences)
 	{
 		var requested = pubKeyCredParams == null || pubKeyCredParams.Count == 0 ? DefaultRequested : pubKeyCredParams;

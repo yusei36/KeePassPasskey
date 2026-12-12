@@ -159,6 +159,7 @@ Keep in mind:
 
 - **The value is all or nothing.** It holds every KeePassPasskey setting at once, so enforcing it locks all of them. Settings left out of the JSON fall back to their defaults, with one exception: the Spoof AAGUID option is turned off unless the JSON sets `"allowAaguidSpoofing":true`.
 - **Users can't change them in the app.** The app's Settings page shows a **Settings enforced by KeePass** notice and grays out every setting stored in KeePass. A change saved by other means, such as an older version of the app, is stored in the user's configuration but not applied: KeePassPasskey keeps using the enforced values.
+- **An enforced `algorithmPreferences` list is used as it is.** Algorithms added by a later update aren't added to it, so new passkeys only use the algorithms it names.
 - The JSON must be valid and XML-escaped where needed (`&`, `<`).
 - **Users must not be able to write to the KeePass folder**, or they can edit the enforced file. That rules out enforcing settings for KeePass Portable in a user-writable location.
 

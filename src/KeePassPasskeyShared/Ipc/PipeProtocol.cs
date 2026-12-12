@@ -152,16 +152,18 @@ public sealed class UnlockDatabaseRequest : PipeRequestBase
 	public bool BringToFront { get; set; }
 }
 
-[JsonConverter(typeof(StringEnumConverter), typeof(SnakeCaseNamingStrategy))]
+[JsonConverter(typeof(TolerantEnumConverter), typeof(SnakeCaseNamingStrategy))]
 public enum PingStatus
 {
 	NotConnected,
 	Ready,
 	NoDatabase,
-	IncompatibleVersion
+	IncompatibleVersion,
+	// Never sent: a status from a newer plugin this build doesn't know.
+	Unknown,
 }
 
-[JsonConverter(typeof(StringEnumConverter), typeof(SnakeCaseNamingStrategy))]
+[JsonConverter(typeof(TolerantEnumConverter), typeof(SnakeCaseNamingStrategy))]
 public enum PipeErrorCode
 {
 	DbLocked,
@@ -170,6 +172,8 @@ public enum PipeErrorCode
 	InternalError,
 	UnsupportedAlgorithm,
 	IncompatibleVersion,
+	// Never sent: an error code from a newer peer this build doesn't know.
+	Unknown,
 }
 
 public class PipeResponseBase

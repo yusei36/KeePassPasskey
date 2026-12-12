@@ -2,12 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 
 namespace KeePassPasskeyShared.Settings;
 
 [Flags]
-[JsonConverter(typeof(StringEnumConverter))]
+[JsonConverter(typeof(SettingsEnumConverter))]
 public enum UserVerificationMode
 {
 	None = 0,

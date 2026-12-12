@@ -1,8 +1,9 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Serialization;
 
 namespace KeePassPasskeyShared.Settings;
 
@@ -38,15 +39,15 @@ public class KeePassPasskeySettings
 	public bool ResolveTitlePlaceholders { get; set; } = true;
 
 	[JsonProperty("newEntryGroupMode")]
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(SettingsEnumConverter))]
 	public PasskeyEntryGroupMode NewEntryGroupMode { get; set; } = PasskeyEntryGroupMode.PasskeysGroup;
 
 	[JsonProperty("excludeCredentialCheckMode")]
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(SettingsEnumConverter))]
 	public ExcludeCredentialCheckMode ExcludeCredentialCheckMode { get; set; } = ExcludeCredentialCheckMode.TargetDatabase;
 
 	[JsonProperty("algorithmSelectionMode")]
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(SettingsEnumConverter))]
 	public AlgorithmSelectionMode AlgorithmSelectionMode { get; set; } = AlgorithmSelectionMode.PreferenceOrder;
 
 	// Replace, not Auto: Json.NET would otherwise append the stored list to the initialized defaults.
@@ -57,7 +58,7 @@ public class KeePassPasskeySettings
 	public int NotificationVerificationTimeoutMilliseconds { get; set; } = 60_000;
 
 	[JsonProperty("logLevel")]
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(SettingsEnumConverter))]
 #if DEBUG
 	public LogLevel LogLevel { get; set; } = LogLevel.Debug;
 #else
@@ -89,6 +90,14 @@ public class KeePassPasskeySettings
 
 	[JsonProperty("allowAaguidSpoofing")]
 	public bool AllowAaguidSpoofing { get; set; } = true;
+
+	// A value this build can't read (an option from a newer version) keeps its default instead of failing all settings.
+	[OnError]
+	internal void OnError(StreamingContext context, ErrorContext errorContext)
+	{
+		Log.Debug("Setting kept at its default: " + errorContext.Error.Message);
+		errorContext.Handled = true;
+	}
 
 	// JSON-based comparison keeps Equals auto-maintaining: new fields are included
 	// automatically without needing to update this method. If performance ever becomes

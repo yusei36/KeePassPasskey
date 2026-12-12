@@ -68,6 +68,15 @@ public sealed class KeePassPasskeyExt : Plugin
 			return false;
 		}
 
+		try
+		{
+			settingsStorage.MigrateOnStartup();
+		}
+		catch (Exception ex)
+		{
+			Log.Error("Settings migration failed: " + ex.Message);
+		}
+
 		_host = host;
 
 		try

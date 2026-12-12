@@ -8,6 +8,7 @@ using KeePassPasskeyShared;
 using KeePassPasskeyShared.Ipc;
 using KeePassPasskeyShared.Localization;
 using KeePassPasskeyShared.Update;
+using Newtonsoft.Json.Linq;
 
 namespace KeePassPasskey.Update;
 
@@ -115,9 +116,7 @@ internal sealed class PluginUpdateChecker : IDisposable
 		// The checkbox rides along with whichever button was pressed, so it is answered on its own.
 		if (neverCheck)
 		{
-			var settings = _settingsStorage.Load();
-			settings.CheckForPluginUpdates = false;
-			_settingsStorage.Save(settings);
+			_settingsStorage.Merge(new JObject { [SettingsStorage.CheckForPluginUpdatesKey] = false });
 		}
 
 		if (choice == PluginUpdateChoice.SkipThisVersion)

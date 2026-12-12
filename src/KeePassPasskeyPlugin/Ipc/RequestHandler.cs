@@ -18,6 +18,7 @@ using KeePassPasskeyShared;
 using KeePassPasskeyShared.Ipc;
 using KeePassPasskeyShared.Passkey;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace KeePassPasskey.Ipc;
 
@@ -57,7 +58,7 @@ internal sealed class RequestHandler
 				MakeCredentialRequest r => HandleMakeCredential(r),
 				GetAssertionRequest r => HandleGetAssertion(r),
 				GetSettingsRequest r => HandleGetSettings(r),
-				SaveSettingsRequest r => HandleSaveSettings(r),
+				SaveSettingsRequest => HandleSaveSettings(json),
 				UnlockDatabaseRequest r => HandleUnlockDatabase(r),
 				_ => new PipeResponseBase { ErrorCode = PipeErrorCode.InternalError, ErrorMessage = "Unknown request type: " + req.Type }
 			};
@@ -294,10 +295,13 @@ internal sealed class RequestHandler
 		};
 	}
 
-	private SaveSettingsResponse HandleSaveSettings(SaveSettingsRequest req)
+	// Takes the raw request: typed, a setting the app didn't send would read as its default and overwrite the stored value.
+	private SaveSettingsResponse HandleSaveSettings(string json)
 	{
-		_settingsStorage.Save(req.Settings);
-		Log.Configure(Log.LogFilePath, req.Settings.LogLevel);
+		if (SettingsStorage.ParseObject(json)?["settings"] is not JObject changes)
+			return new SaveSettingsResponse { ErrorCode = PipeErrorCode.InternalError, ErrorMessage = "Request has no settings" };
+		_settingsStorage.Merge(changes);
+		Log.Configure(Log.LogFilePath, _settingsStorage.Load().LogLevel);
 		return new SaveSettingsResponse();
 	}
 

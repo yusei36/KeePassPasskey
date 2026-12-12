@@ -68,7 +68,7 @@ public class PipeClientMalformedResponseTests
 	}
 
 	[Fact]
-	public async Task UnknownErrorCode_YieldsInternalError_InsteadOfThrowing()
+	public async Task UnknownErrorCode_ReadsAsUnknown_NeverAsSuccess()
 	{
 		using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
 		{
@@ -78,8 +78,24 @@ public class PipeClientMalformedResponseTests
 			var response = await Task.Run(() => new PipeClient(pipeName: pipeName).SaveSettings(new SaveSettingsRequest()));
 
 			Assert.NotNull(response);
-			Assert.Equal(PipeErrorCode.InternalError, response!.ErrorCode);
-			Assert.Contains("incompatible", response.ErrorMessage, StringComparison.OrdinalIgnoreCase);
+			Assert.Equal(PipeErrorCode.Unknown, response!.ErrorCode);
+			await server;
+		}
+	}
+
+	[Fact]
+	public async Task UnknownPingStatus_ReadsAsUnknown()
+	{
+		using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+		{
+			var pipeName = NewPipeName();
+			var server = ServeOnce(pipeName, @"{""type"":""ping"",""status"":""future_status"",""version"":""9.0.0""}", cts.Token);
+
+			var response = await Task.Run(() => new PipeClient(pipeName: pipeName).Ping());
+
+			Assert.NotNull(response);
+			Assert.Equal(PingStatus.Unknown, response!.Status);
+			Assert.Null(response.ErrorCode);
 			await server;
 		}
 	}
@@ -90,7 +106,7 @@ public class PipeClientMalformedResponseTests
 		using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
 		{
 			var pipeName = NewPipeName();
-			var server = ServeOnce(pipeName, @"{""type"":""ping"",""status"":""nonsense_status""}", cts.Token);
+			var server = ServeOnce(pipeName, @"{""type"":""ping"",""status"":", cts.Token);
 
 			var response = await Task.Run(() => new PipeClient(pipeName: pipeName).Ping());
 

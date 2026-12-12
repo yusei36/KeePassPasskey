@@ -1,7 +1,6 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 
 namespace KeePassPasskeyShared.Settings;
 
@@ -9,7 +8,7 @@ namespace KeePassPasskeyShared.Settings;
 // excludeCredentials to prevent a second passkey being registered for an account it already knows.
 // Relaxing this lets the user keep duplicate passkeys (e.g. the same account across several
 // databases) even when the website asks not to.
-[JsonConverter(typeof(StringEnumConverter))]
+[JsonConverter(typeof(SettingsEnumConverter))]
 public enum ExcludeCredentialCheckMode
 {
 	// Never reject on excludeCredentials; always allow a duplicate passkey.

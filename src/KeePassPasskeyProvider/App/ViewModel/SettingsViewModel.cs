@@ -323,6 +323,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 	private static KeePassPasskeySettings WithConfigOnlySettings(KeePassPasskeySettings settings)
 	{
 		settings.AllowAaguidSpoofing = KeePassPasskeySettings.Current.AllowAaguidSpoofing;
+		settings.AlgorithmPreferences = AlgorithmPreference.KeepUnknown(settings.AlgorithmPreferences, KeePassPasskeySettings.Current.AlgorithmPreferences);
 		return settings;
 	}
 
