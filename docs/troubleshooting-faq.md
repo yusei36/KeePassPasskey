@@ -85,7 +85,7 @@ Then click **Register** in the KeePassPasskey app again.
 - Check that the plugin is installed: **Tools → Plugins** in KeePass should list `KeePassPasskey`.
 - If the plugin is listed but the indicator is still red, restart KeePass.
 - If it shows **Version mismatch** (yellow), the app and the plugin are on different but compatible versions. Passkeys keep working, but update the older one to get every feature. The **Diagnostics** page shows both versions.
-- If it shows **Incompatible version** (red), passkeys don't work until the older one is updated. The app tells you which one is older.
+- If it shows **Incompatible version** (red), one of them is older than the oldest version the other still supports. Passkeys don't work until it is updated. The app tells you which one is older.
 - **When the plugin is older**, KeePass offers the update at its next start. You can also get it anytime with **Tools → KeePassPasskey → Update Plugin from Installed App** in KeePass, or with **Install plugin** in the app. The new plugin comes from the installed app, so nothing is downloaded. See [Updates](user-guide.md#updates).
 - **When the app is older**, update it. Microsoft Store installs update themselves, and GitHub installs are updated by installing the newest release. KeePass then offers the matching plugin at its next start.
 

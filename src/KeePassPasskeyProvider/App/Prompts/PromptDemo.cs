@@ -104,6 +104,7 @@ internal static class PromptDemo
 			DatabaseId = dbId,
 			DatabaseName = dbName,
 			Title = title,
+			UserName = "",
 			HasPasskey = hasPasskey,
 			IsSelected = selected,
 		};

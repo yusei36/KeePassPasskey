@@ -29,7 +29,16 @@ public sealed class PipeClient
 	}
 
 	public PingResponse Ping()
-		=> Send<PingResponse>(new PingRequest());
+	{
+		var response = Send<PingResponse>(new PingRequest { Version = PipeConstants.Version });
+		if (response != null && response.ErrorCode == null && response.Status != null
+			&& PipeConstants.IsBelowPeerFloor(response.Version))
+		{
+			_logger?.Invoke($"Plugin {response.Version ?? "(no version)"} is below the minimum {PipeConstants.MinPeerVersion}");
+			response.Status = PingStatus.IncompatibleVersion;
+		}
+		return response;
+	}
 
 	public GetCredentialsResponse GetCredentials(GetCredentialsRequest request)
 		=> Send<GetCredentialsResponse>(request);

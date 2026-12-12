@@ -114,19 +114,19 @@ The plugin DLL isn't code-signed. If you use **AppLocker** DLL rules or **App Co
 
 ## Keeping the app and plugin versions matched
 
-The app and the plugin check each other's protocol version on every request:
+Since 2.0 the app and the plugin each work with older versions of the other only back to a minimum version. 2.0 works with 1.4 and newer. A later release may raise the minimum to a version that has been out for a few months.
 
-- **Version mismatch** (yellow): different but compatible versions. Passkeys keep working.
-- **Incompatible version** (red): passkey operations are blocked until the older side is updated.
+- **Version mismatch** (yellow): different versions, both at or above the minimum. Passkeys keep working.
+- **Incompatible version** (red): one side is below the minimum. Creating passkeys and signing in are blocked until it is updated.
 
-Most releases are compatible with the previous ones, but plan for the case where they aren't:
+A plugin that stays on an old version can be blocked once a later app release raises the minimum past it, so plan for updates:
 
 - **Users without administrator rights can't update a plugin under `C:\Program Files\`.** KeePass offers the update from the installed app at its next start, but writing to `Program Files` needs elevation. Without it the user sees an administrator prompt they can't complete.
 - **Store installs update the app on their own**, while the plugin only changes when someone copies it. Over time the app gets ahead of the plugin.
 
 The simplest setup is to **deploy the app and the plugin together** in the same job, with the plugin copied from the installed package as shown above, and to rerun that job whenever the app changes. With the Store channel, an Intune remediation script or a scheduled task that compares the two versions and copies the DLL works well. If that isn't practical, the GitHub channel gives you full control over when the app version changes.
 
-When IT owns plugin updates, turn off the in-KeePass update prompt so users aren't asked to do something they can't do (`checkForPluginUpdates`, see below).
+When IT owns plugin updates, turn off the in-KeePass update prompt so users aren't asked to do something they can't do (`checkForPluginUpdates`, see below). Then keep the plugin within a few months of the app, since a plugin held back longer may fall below the minimum of the next app release.
 
 ## Enabling the provider for each user
 

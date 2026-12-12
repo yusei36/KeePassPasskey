@@ -27,10 +27,13 @@ public static class PipeConstants
 	public const string LegacyPipeName = BaseName;
 
 	/// <summary>
-	/// Protocol version gating the ping handshake, independent of the product version.
-	/// Should be bumped for breaking pipe changes, doesn't need to be bumped for additive optional fields.
+	/// Frozen at 1 and never checked. Still sent on the ping because plugins up to 1.8 compare it exactly.
+	/// Compatibility is decided by <see cref="MinPeerVersion"/>.
 	/// </summary>
 	public const int ProtocolVersion = 1;
+
+	/// <summary>Oldest app or plugin version this build works with. When to raise it: AGENTS.md, "Versioning".</summary>
+	public const string MinPeerVersion = "1.4.0";
 
 	public static readonly string Version =
 		Assembly.GetExecutingAssembly()
@@ -58,6 +61,23 @@ public static class PipeConstants
 		var numeric = va.CompareTo(vb);
 		return numeric != 0 ? numeric : ComparePreRelease(PreReleaseTag(a), PreReleaseTag(b));
 	}
+
+	/// <summary>
+	/// Compares the numeric part only, so previews and Debug builds of the floor version pass.
+	/// A missing or unparseable version is below the floor.
+	/// </summary>
+	public static bool IsBelowPeerFloor(string peerVersion)
+	{
+#if DEBUG
+		if (System.Environment.GetEnvironmentVariable("KPP_IGNORE_PEER_FLOOR") == "1") return false;
+#endif
+		var peer = ParseNumericVersion(peerVersion);
+		return peer == null || Normalize(peer) < Normalize(ParseNumericVersion(MinPeerVersion));
+	}
+
+	// System.Version ranks "1.4" below "1.4.0", so missing parts are compared as 0.
+	private static System.Version Normalize(System.Version v)
+		=> new System.Version(v.Major, v.Minor, System.Math.Max(v.Build, 0), System.Math.Max(v.Revision, 0));
 
 	private static System.Version ParseNumericVersion(string version)
 	{

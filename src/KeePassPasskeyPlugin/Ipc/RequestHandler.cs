@@ -46,9 +46,6 @@ internal sealed class RequestHandler
 			return JsonConvert.SerializeObject(new PipeResponseBase { ErrorCode = PipeErrorCode.InternalError, ErrorMessage = "Failed to parse request: " + ex.Message });
 		}
 
-		var versionError = CheckProtocolVersion(req);
-		if (versionError != null) return JsonConvert.SerializeObject(versionError);
-
 		try
 		{
 			PipeResponseBase response = req switch
@@ -72,31 +69,27 @@ internal sealed class RequestHandler
 		}
 	}
 
-	/// <summary>Returns null when the request may proceed. Ping is exempt so a mismatched peer still learns our version.</summary>
-	internal static PipeResponseBase CheckProtocolVersion(PipeRequestBase req)
-	{
-		if (req is PingRequest || !req.ProtocolVersion.HasValue) return null;
-		if (req.ProtocolVersion.Value == PipeConstants.ProtocolVersion) return null;
-
-		return new PipeResponseBase
-		{
-			ErrorCode = PipeErrorCode.IncompatibleVersion,
-			ErrorMessage = $"Protocol version mismatch: client {req.ProtocolVersion.Value}, plugin {PipeConstants.ProtocolVersion}. Update KeePass and the passkey provider to the same version."
-		};
-	}
-
 	private PingResponse HandlePing(PingRequest req)
-		=> BuildPingResponse(req.ProtocolVersion ?? 0, IsDatabaseOpen());
+		=> BuildPingResponse(req.Version, IsDatabaseOpen());
 
-	internal static PingResponse BuildPingResponse(int clientProtocolVersion, bool databaseOpen)
+	// The app pings every few seconds, so a rejected version is logged once.
+	private static string _lastRejectedVersion;
+
+	internal static PingResponse BuildPingResponse(string clientVersion, bool databaseOpen)
 	{
-		var status = clientProtocolVersion != PipeConstants.ProtocolVersion
+		var status = PipeConstants.IsBelowPeerFloor(clientVersion)
 			? PingStatus.IncompatibleVersion
 			: databaseOpen ? PingStatus.Ready : PingStatus.NoDatabase;
+		if (status == PingStatus.IncompatibleVersion && clientVersion != _lastRejectedVersion)
+		{
+			_lastRejectedVersion = clientVersion;
+			Log.Warn($"App {clientVersion ?? "(no version)"} is below the minimum {PipeConstants.MinPeerVersion}");
+		}
 		return new PingResponse
 		{
 			Status = status,
 			ProtocolVersion = PipeConstants.ProtocolVersion,
+			Version = PipeConstants.Version,
 			PluginPath = PluginLocation.DirectoryPath,
 		};
 	}

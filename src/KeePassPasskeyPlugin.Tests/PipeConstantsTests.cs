@@ -43,4 +43,21 @@ public class PipeConstantsTests
 	{
 		Assert.Equal(expectedSign, Math.Sign(PipeConstants.CompareProductVersions(a, b)));
 	}
+
+	[Theory]
+	[InlineData("1.3.2", true)]
+	[InlineData("1.3.9+abc123", true)]
+	[InlineData("1.4.0", false)]
+	[InlineData("1.4", false)]                 // missing parts count as 0
+	[InlineData("1.4.0-rc1", false)]
+	[InlineData("1.4.0-dev+abc123", false)]
+	[InlineData("1.8.0", false)]
+	[InlineData("2.0.0-dev", false)]
+	[InlineData("unknown", true)]              // fails closed
+	[InlineData("", true)]
+	[InlineData(null, true)]
+	public void IsBelowPeerFloor_ComparesNumericPartAndFailsClosed(string? version, bool expected)
+	{
+		Assert.Equal(expected, PipeConstants.IsBelowPeerFloor(version!));
+	}
 }

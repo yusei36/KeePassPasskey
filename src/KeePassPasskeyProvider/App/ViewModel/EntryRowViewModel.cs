@@ -27,7 +27,7 @@ public sealed class EntryRowViewModel
 		Entry = entry;
 		Title = string.IsNullOrEmpty(entry.Title) ? Strings.Prompt_Entry_Untitled : entry.Title;
 		DatabaseName = string.IsNullOrEmpty(entry.DatabaseName) ? Strings.Prompt_Entry_UnnamedDatabase : entry.DatabaseName;
-		Subtitle = entry.UserName ?? "";
+		Subtitle = entry.UserName;
 		Letter = LetterTile.Letter(Title);
 		TileBrush = LetterTile.Brush(Title);
 		Icon = IconImage.FromBase64(entry.Icon);

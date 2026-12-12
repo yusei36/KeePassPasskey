@@ -12,7 +12,8 @@ using Newtonsoft.Json.Serialization;
 namespace KeePassPasskeyShared.Ipc;
 
 // All messages use length-prefixed framing: [4-byte LE uint32 length][UTF-8 JSON]
-// Breaking changes to these types require bumping PipeConstants.ProtocolVersion.
+// Never change a field's meaning in place: add the new shape next to the old one and delete the old
+// one once PipeConstants.MinPeerVersion has passed the release that added the new one.
 
 public static class PipeMessageTypes
 {
@@ -33,8 +34,7 @@ public abstract class PipeRequestBase
 	[JsonProperty("type")]
 	public abstract string Type { get; }
 
-	// Null means a peer predating this field, still allowed. Make it a plain int (no initializer,
-	// absent must not read as current) at the next ProtocolVersion bump, which strands those peers anyway.
+	// Not checked. Sent because plugins up to 1.8 reject a ping without it.
 	[JsonProperty("protocolVersion", NullValueHandling = NullValueHandling.Ignore)]
 	public int? ProtocolVersion { get; set; }
 }
@@ -43,8 +43,9 @@ public sealed class PingRequest : PipeRequestBase
 {
 	public override string Type => PipeMessageTypes.Ping;
 
+	// No initializer: an absent version must not read as our own.
 	[JsonProperty("version")]
-	public string Version { get; set; } = PipeConstants.Version;
+	public string Version { get; set; }
 }
 
 public sealed class GetCredentialsRequest : PipeRequestBase
@@ -194,7 +195,7 @@ public sealed class PingResponse : PipeResponseBase
 	public int ProtocolVersion { get; set; }
 
 	[JsonProperty("version")]
-	public string Version { get; set; } = PipeConstants.Version;
+	public string Version { get; set; }
 
 	/// <summary>Folder the plugin DLL was loaded from, so the app can offer to install/update it there.</summary>
 	[JsonProperty("pluginPath", NullValueHandling = NullValueHandling.Ignore)]
@@ -360,7 +361,7 @@ public sealed class EntryMatchInfo
 	[JsonProperty("isSelected")]
 	public bool IsSelected { get; set; }
 
-	[JsonProperty("userName", NullValueHandling = NullValueHandling.Ignore)]
+	[JsonProperty("userName")]
 	public string UserName { get; set; }
 
 	// Base64 PNG of the KeePass entry icon.

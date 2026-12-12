@@ -41,7 +41,7 @@ public class PipeClientMalformedResponseTests
 	}
 
 	// Serves one canned reply so PipeClient.Send can be driven end to end.
-	private static Task ServeOnce(string pipeName, string responseJson, CancellationToken ct)
+	private static Task ServeOnce(string pipeName, string responseJson, CancellationToken ct, Action<string>? onRequest = null)
 	{
 		return Task.Run(async () =>
 		{
@@ -53,7 +53,9 @@ public class PipeClientMalformedResponseTests
 				var lenBuf = new byte[4];
 				await ReadExactly(server, lenBuf, 4, ct);
 				int len = lenBuf[0] | (lenBuf[1] << 8) | (lenBuf[2] << 16) | (lenBuf[3] << 24);
-				await ReadExactly(server, new byte[len], len, ct);
+				var request = new byte[len];
+				await ReadExactly(server, request, len, ct);
+				onRequest?.Invoke(Encoding.UTF8.GetString(request));
 
 				var body = Encoding.UTF8.GetBytes(responseJson);
 				var outLen = BitConverter.GetBytes((uint)body.Length);
@@ -93,6 +95,59 @@ public class PipeClientMalformedResponseTests
 			var response = await Task.Run(() => new PipeClient(pipeName: pipeName).Ping());
 
 			Assert.NotNull(response);
+			Assert.Null(response!.Status);
+			Assert.Equal(PipeErrorCode.InternalError, response.ErrorCode);
+			await server;
+		}
+	}
+
+	[Theory]
+	[InlineData(@"{""type"":""ping"",""status"":""ready"",""protocolVersion"":1,""version"":""1.3.2""}", PingStatus.IncompatibleVersion)]
+	[InlineData(@"{""type"":""ping"",""status"":""no_database"",""protocolVersion"":1}", PingStatus.IncompatibleVersion)]
+	[InlineData(@"{""type"":""ping"",""status"":""ready"",""protocolVersion"":1,""version"":""1.4.0""}", PingStatus.Ready)]
+	[InlineData(@"{""type"":""ping"",""status"":""no_database"",""protocolVersion"":1,""version"":""1.8.0+abc""}", PingStatus.NoDatabase)]
+	public async Task Ping_RewritesStatusOnlyForPluginBelowFloor(string responseJson, PingStatus expected)
+	{
+		using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+		{
+			var pipeName = NewPipeName();
+			var server = ServeOnce(pipeName, responseJson, cts.Token);
+
+			var response = await Task.Run(() => new PipeClient(pipeName: pipeName).Ping());
+
+			Assert.Equal(expected, response!.Status);
+			await server;
+		}
+	}
+
+	[Fact]
+	public async Task Ping_SendsOwnVersion()
+	{
+		using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+		{
+			var pipeName = NewPipeName();
+			string? sent = null;
+			var server = ServeOnce(pipeName, @"{""type"":""ping"",""status"":""ready"",""version"":""1.8.0""}", cts.Token, json => sent = json);
+
+			await Task.Run(() => new PipeClient(pipeName: pipeName).Ping());
+			await server;
+
+			var request = (PingRequest)Newtonsoft.Json.JsonConvert.DeserializeObject<PipeRequestBase>(sent!)!;
+			Assert.Equal(PipeConstants.Version, request.Version);
+			Assert.Equal(1, request.ProtocolVersion);
+		}
+	}
+
+	[Fact]
+	public async Task Ping_ErrorResponse_IsNotRewritten()
+	{
+		using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+		{
+			var pipeName = NewPipeName();
+			var server = ServeOnce(pipeName, @"{""type"":""ping"",""errorCode"":""internal_error""}", cts.Token);
+
+			var response = await Task.Run(() => new PipeClient(pipeName: pipeName).Ping());
+
 			Assert.Null(response!.Status);
 			Assert.Equal(PipeErrorCode.InternalError, response.ErrorCode);
 			await server;

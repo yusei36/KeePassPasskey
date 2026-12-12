@@ -20,8 +20,9 @@ internal static class Notifier
 	public static void ShowPipeError(string failureTitle) =>
 		ShowError(failureTitle, Strings.Notify_Error_KeePassNotReady);
 
+	// The only hint why every create and sign-in fails, so it ignores the notification setting.
 	public static void ShowVersionMismatch(string failureTitle, string? appVersion, string? pluginVersion) =>
-		ShowError(failureTitle, VersionMismatchBody(appVersion, pluginVersion));
+		ShowError(failureTitle, VersionMismatchBody(appVersion, pluginVersion), evenIfDisabled: true);
 
 	public static void ShowPrfNeedsWindowsUpdate(string rpId)
 	{
@@ -60,9 +61,9 @@ internal static class Notifier
 		};
 	}
 
-	private static void ShowError(string title, string body)
+	private static void ShowError(string title, string body, bool evenIfDisabled = false)
 	{
-		if (!Enabled) return;
+		if (!Enabled && !evenIfDisabled) return;
 		try
 		{
 			new ToastContentBuilder()
