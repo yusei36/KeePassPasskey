@@ -2,76 +2,43 @@ name: Bug Report
 description: Report a bug or unexpected behavior
 labels: ["bug"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for taking the time to report a bug. Fill in as much detail as you can.
-
   - type: textarea
     id: description
     attributes:
-      label: Description
-      description: A clear description of what the bug is.
+      label: What went wrong?
+      description: What happened, and what did you expect instead? Include any error messages or screenshots that help. Hide personal details before posting.
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Steps to Reproduce
-      description: Step-by-step instructions to reproduce the issue.
+      label: Steps to reproduce
+      description: If you can't reproduce it consistently, tell us what you did just before it happened. Include the browser and website if relevant and you're comfortable sharing them.
       placeholder: |
-        1. Open browser and navigate to ...
-        2. Click "Sign in with passkey"
-        3. ...
+        1. Open KeePass and unlock the database.
+        2. In Edge, choose "Sign in with a passkey" on github.com.
+        3. Select KeePassPasskey in the Windows prompt.
     validations:
       required: true
 
   - type: textarea
-    id: expected
+    id: versions
     attributes:
-      label: Expected Behavior
-      description: What did you expect to happen?
-    validations:
-      required: true
-
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual Behavior
-      description: What actually happened?
-    validations:
-      required: true
-
-  - type: input
-    id: windows_version
-    attributes:
-      label: Windows Version
-      description: "Run: winver"
-      placeholder: "e.g. Windows 11 24H2 (26100)"
-    validations:
-      required: true
-
-  - type: input
-    id: keepass_version
-    attributes:
-      label: KeePass Version
-      placeholder: "e.g. 2.57.1"
-    validations:
-      required: true
-
-  - type: input
-    id: plugin_version
-    attributes:
-      label: KeePassPasskey Version
-      placeholder: "e.g. 1.7.0"
+      label: Versions
+      description: Run `winver` for the Windows version and OS build. The KeePassPasskey app shows both the app and plugin versions on the Diagnostics page. Include what you can find.
+      placeholder: |
+        Windows 11 24H2 (OS build 26100.9549)
+        KeePass 2.57.1
+        KeePassPasskey app 1.8.0
+        KeePassPasskey plugin 1.8.0
     validations:
       required: true
 
   - type: dropdown
     id: install_channel
     attributes:
-      label: Installed From
+      label: Installed from
       description: In the KeePassPasskey app, hover over the icon next to the app version on the Diagnostics page.
       options:
         - Microsoft Store release
@@ -80,41 +47,14 @@ body:
     validations:
       required: true
 
-  - type: input
-    id: browser
-    attributes:
-      label: Browser
-      placeholder: "e.g. Chrome 124, Edge 123, Firefox 125"
-    validations:
-      required: false
-
-  - type: input
-    id: website
-    attributes:
-      label: Website
-      description: The website or service where the issue occurred.
-      placeholder: "e.g. github.com, microsoft.com"
-    validations:
-      required: false
-
   - type: textarea
     id: logs
     attributes:
       label: Logs
       description: >-
-        Paste any relevant log output. In the KeePassPasskey app open the Diagnostics page,
-        pick the Provider.log or Plugin.log tab and use the copy button there. Read
-        through it before posting rather than pasting it wholesale: logs can contain the
-        websites you visited, user names and entry titles, and the Debug log level records
-        far more detail. Remove anything you wouldn't want to be public.
+        On the Diagnostics page, open `Provider.log` or `Plugin.log` and paste only the lines around the problem.
+        Issues are public. Review the lines first and remove sensitive details such as website domains,
+        user names and entry titles.
       render: text
-    validations:
-      required: false
-
-  - type: textarea
-    id: additional
-    attributes:
-      label: Additional Context
-      description: Any other information that might be relevant. If you have screenshots that help illustrate the issue, feel free to paste or drag them in here.
     validations:
       required: false

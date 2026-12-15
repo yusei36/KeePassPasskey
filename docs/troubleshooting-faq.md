@@ -113,7 +113,7 @@ Windows keeps its own copy of your passkeys to offer them in its sign-in prompt.
 - Check that **Windows credential cache** is on under **Settings → Expert**. With it off, passkeys never reach the sign-in prompt.
 - Make sure KeePass is running with your database open, then click **Sync now** on the app's **Diagnostics** page.
 - If that doesn't help, click **Clear** and then **Sync now** to rebuild the copy.
-- To report the problem, click **Write to log** on the **Diagnostics** page and attach `Provider.log`. User names aren't written to the log in full.
+- To report the problem, click **Write to log** on the **Diagnostics** page. Review the new lines in `Provider.log` and remove any sensitive details, including website domains, before sharing them publicly.
 
 ## Passkey prompts never show the Windows provider selection or KeePassPasskey
 
