@@ -135,7 +135,7 @@ The supported algorithms are **ES256**, **EdDSA**, **RS256**, **ES384**, **ES512
 
 ## Security
 
-- All signing happens inside KeePass, so private keys never cross the pipe. KeePass keeps them under its in-memory protection and decrypts them only for the signature itself, see [How is the private key protected?](docs/troubleshooting-faq.md#how-is-the-private-key-protected)
+- All signing happens inside KeePass, so private keys never cross the pipe. KeePass protects them in memory. See [How is the private key protected?](docs/troubleshooting-faq.md#how-is-the-private-key-protected)
 - The plugin accepts requests only from the installed MSIX app, checked by its package family name.
 - The app only talks to a pipe owned by the current Windows user, and the plugin warns at KeePass startup when its pipe name is already taken.
 - The pipe's ACL admits only the current user at medium integrity, so other users and lower-integrity processes can't connect.

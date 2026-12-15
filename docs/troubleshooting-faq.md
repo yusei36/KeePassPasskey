@@ -130,7 +130,7 @@ If a database is open and it still fails, look for errors in the log files.
 ## How is the private key protected?
 
 - The private key, the credential ID and the user handle are protected fields with KeePass's in-memory protection, like a KeePass password field.
-- To sign in, the plugin decrypts the private key inside KeePass only for the signature itself and overwrites the decrypted copy right afterward. Only the signature leaves KeePass. Copying or moving a passkey between entries never decrypts the key.
+- The plugin temporarily decrypts the private key inside KeePass to sign in or identify the signing algorithm. It clears the temporary buffers afterward. The private key never leaves KeePass. Copying or moving a passkey between entries never decrypts the key.
 - Windows' copy of your passkeys holds only the credential ID, website and user name, never the key.
 - All of this happens inside KeePass, so KeePass Portable works the same way.
 
