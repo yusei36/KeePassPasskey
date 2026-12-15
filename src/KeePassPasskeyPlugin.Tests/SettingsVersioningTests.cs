@@ -29,7 +29,7 @@ public class SettingsTolerantReadingTests
 
 	// Every enum setting, so a new one can't miss the tolerance.
 	[Fact]
-	public void EveryEnumSetting_ToleratesUnknownName()
+	public void EveryEnumSetting_ToleratesUnknownValues()
 	{
 		var defaults = new KeePassPasskeySettings();
 		var enumProperties = typeof(KeePassPasskeySettings).GetProperties()
@@ -38,7 +38,7 @@ public class SettingsTolerantReadingTests
 		foreach (var property in enumProperties)
 		{
 			string name = property.GetCustomAttribute<JsonPropertyAttribute>()!.PropertyName!;
-			foreach (string value in new[] { "\"NoSuchValue\"", "99" })
+			foreach (string value in new[] { "\"NoSuchValue\"", "99", "\"99\"" })
 			{
 				string json = $"{{\"{name}\":{value}}}";
 				Assert.Equal(property.GetValue(defaults), property.GetValue(SettingsStorage.ParseStored(json)));
@@ -48,19 +48,29 @@ public class SettingsTolerantReadingTests
 	}
 
 	// 4 would be a flag without WindowsHello or Notification, which acts like None.
-	[Fact]
-	public void UndefinedFlagsInteger_FallsBackToDefault()
+	[Theory]
+	[InlineData("4")]
+	[InlineData("5")]
+	[InlineData("\"4\"")]
+	[InlineData("\"5\"")]
+	public void UndefinedVerificationFlags_FallBackToDefault(string value)
 	{
-		var settings = SettingsStorage.ParseStored("{\"signInVerification\":4,\"registrationVerification\":5}");
-		Assert.Equal(UserVerificationMode.Both, settings.SignInVerification);
-		Assert.Equal(UserVerificationMode.Both, settings.RegistrationVerification);
+		string json = $"{{\"signInVerification\":{value},\"registrationVerification\":{value},\"createPrfSecret\":false}}";
+		foreach (var settings in new[] { SettingsStorage.ParseStored(json), SettingsStorage.ParseEnforced(json) })
+		{
+			Assert.Equal(UserVerificationMode.Both, settings.SignInVerification);
+			Assert.Equal(UserVerificationMode.Both, settings.RegistrationVerification);
+			Assert.False(settings.CreatePrfSecret);
+		}
 	}
 
 	// The enforced example in docs/corporate-deployment.md writes the verification modes as integers.
-	[Fact]
-	public void DefinedIntegers_AreRead()
+	[Theory]
+	[InlineData("1", "0")]
+	[InlineData("\"1\"", "\"0\"")]
+	public void DefinedIntegers_AreRead(string registration, string signIn)
 	{
-		const string json = "{\"registrationVerification\":1,\"signInVerification\":0,\"excludeCredentialCheckMode\":0}";
+		string json = $"{{\"registrationVerification\":{registration},\"signInVerification\":{signIn},\"excludeCredentialCheckMode\":0}}";
 		foreach (var settings in new[] { SettingsStorage.ParseStored(json), SettingsStorage.ParseEnforced(json) })
 		{
 			Assert.Equal(UserVerificationMode.WindowsHello, settings.RegistrationVerification);
