@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnet-ilrepack": {
+      "version": "2.0.44",
+      "commands": [ "ilrepack" ]
+    },
+    "nuget-license": {
+      "version": "4.0.9",
+      "commands": [ "nuget-license" ]
+    }
+  }
+}

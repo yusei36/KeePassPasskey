@@ -292,17 +292,28 @@ function Invoke-SignMsix([string]$MsixPath, [string]$Thumbprint) {
 	Invoke-SignFile -FilePath $MsixPath -Thumbprint $Thumbprint
 }
 
+$script:BuildToolsRestored = $false
+
+function Invoke-BuildTool([string]$Tool) {
+	Push-Location -LiteralPath $PSScriptRoot -ErrorAction Stop
+	try {
+		if (-not $script:BuildToolsRestored) {
+			& dotnet tool restore | Out-Host
+			if ($LASTEXITCODE -ne 0) { throw "dotnet tool restore failed with exit code $LASTEXITCODE" }
+			$script:BuildToolsRestored = $true
+		}
+		& dotnet tool run $Tool -- @args
+		if ($LASTEXITCODE -ne 0) { throw "$Tool failed with exit code $LASTEXITCODE" }
+	} finally {
+		Pop-Location
+	}
+}
+
 function Invoke-GenerateLicenseNotices {
 	param(
 		[string]$RepoRoot,
 		[string]$OutputFile
 	)
-	$toolList = & dotnet tool list --global 2>&1
-	if (-not ($toolList | Select-String 'nuget-license')) {
-		Write-Host "  Installing nuget-license..."
-		& dotnet tool install --global nuget-license --verbosity quiet
-		if ($LASTEXITCODE -ne 0) { throw "Failed to install nuget-license" }
-	}
 
 	# Test packages never ship, so they stay out of the notices
 	$projects = Get-ChildItem -Path "$RepoRoot\src" -Filter '*.csproj' -Recurse |
@@ -320,8 +331,7 @@ function Invoke-GenerateLicenseNotices {
 
 	foreach ($proj in $projects) {
 		$projName  = [IO.Path]::GetFileNameWithoutExtension($proj)
-		$lines     = & nuget-license -i $proj --include-transitive
-		if ($LASTEXITCODE -ne 0) { throw "nuget-license failed (exit $LASTEXITCODE) for $(Split-Path $proj -Leaf)" }
+		$lines     = Invoke-BuildTool nuget-license -i $proj --include-transitive
 		$dataLines = @($lines | Where-Object { $_ })
 
 		$result.Add('')
@@ -332,8 +342,7 @@ function Invoke-GenerateLicenseNotices {
 			foreach ($line in $dataLines) { $result.Add([string]$line) }
 		}
 
-		$jsonLines = & nuget-license -i $proj --include-transitive -o Json
-		if ($LASTEXITCODE -ne 0) { throw "nuget-license JSON pass failed for $(Split-Path $proj -Leaf)" }
+		$jsonLines = Invoke-BuildTool nuget-license -i $proj --include-transitive -o Json
 		($jsonLines | ConvertFrom-Json) | ForEach-Object {
 			$key = "$($_.PackageId)_$($_.PackageVersion)"
 			if (-not $seenPkgs.ContainsKey($key)) { $seenPkgs[$key] = $_ }
@@ -484,13 +493,6 @@ function Invoke-ILRepack {
 		[string]$Configuration
 	)
 
-	$toolList = & dotnet tool list --global 2>&1
-	if (-not ($toolList | Select-String 'dotnet-ilrepack')) {
-		Write-Host "  Installing dotnet-ilrepack..."
-		& dotnet tool install --global dotnet-ilrepack --verbosity quiet
-		if ($LASTEXITCODE -ne 0) { throw "Failed to install dotnet-ilrepack" }
-	}
-
 	$primaryDll = Join-Path $BuildDir 'KeePassPasskey.dll'
 	if (-not (Test-Path $primaryDll)) { throw "Primary DLL not found: $primaryDll" }
 
@@ -512,8 +514,7 @@ function Invoke-ILRepack {
 	$frameworkDir = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319'
 	$repackArgs = @("/lib:$frameworkDir", "/internalize", "/out:$mergedDll") + $primaryDll + $secondaryDlls
 
-	& ilrepack @repackArgs
-	if ($LASTEXITCODE -ne 0) { throw "ILRepack failed with exit code $LASTEXITCODE" }
+	Invoke-BuildTool ilrepack @repackArgs
 
 	Move-Item $mergedDll $primaryDll -Force
 
