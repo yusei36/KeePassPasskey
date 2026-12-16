@@ -10,7 +10,7 @@ using Xunit;
 
 namespace KeePassPasskeyPlugin.Tests;
 
-// The algorithm list of settings saved before 2.0, through Migration_2_0_0.
+// The algorithm list of settings saved before 2.0, through NewAlgorithmsMigration.
 public class SettingsMigrationTests
 {
 	private const int PS256 = -37;
@@ -37,7 +37,7 @@ public class SettingsMigrationTests
 	private static List<AlgorithmPreference> Migrate(List<AlgorithmPreference>? stored)
 	{
 		var settings = new KeePassPasskeySettings { AlgorithmPreferences = stored! };
-		new Migration_2_0_0().Apply(settings);
+		new NewAlgorithmsMigration().Apply(settings);
 		return settings.AlgorithmPreferences;
 	}
 
@@ -207,7 +207,7 @@ public class SettingsMigrationTests
 	public void Migrate_OldDefaultSettings_BecomeDefaults()
 	{
 		var settings = new KeePassPasskeySettings { AlgorithmPreferences = Prefs((PasskeyAlgorithm.ES256, true), (PasskeyAlgorithm.EdDSA, true), (PasskeyAlgorithm.RS256, true)) };
-		new Migration_2_0_0().Apply(settings);
+		new NewAlgorithmsMigration().Apply(settings);
 		var expected = new KeePassPasskeySettings { AlgorithmPreferences = new List<AlgorithmPreference>() };
 		foreach (var a in DefaultOrder2_0) expected.AlgorithmPreferences.Add(new AlgorithmPreference(a, true));
 		Assert.Equal(expected, settings);

@@ -372,17 +372,16 @@ public class SettingsStartupMigrationTests
 	}
 
 	[Fact]
-	public void MigrationList_IsAscendingFinalAndNamedByVersion()
+	public void MigrationList_IsInReleaseOrderAndFinal()
 	{
 		SettingsVersion? previous = null;
 		foreach (var migration in SettingsMigration.Migrations)
 		{
-			Assert.Equal("Migration_" + migration.Version.Replace('.', '_'), migration.GetType().Name);
 			var version = SettingsVersion.Parse(migration.Version);
 			Assert.NotNull(version);
 			Assert.False(version.Value.IsPrerelease);
 			Assert.DoesNotContain("+", migration.Version);
-			if (previous != null) Assert.True(previous.Value.CompareTo(version.Value) < 0);
+			if (previous != null) Assert.True(previous.Value.CompareTo(version.Value) <= 0);
 			previous = version;
 		}
 	}

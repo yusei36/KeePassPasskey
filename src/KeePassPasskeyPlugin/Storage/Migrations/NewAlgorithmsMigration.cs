@@ -7,7 +7,7 @@ using KeePassPasskeyShared.Settings;
 
 namespace KeePassPasskey.Storage.Migrations;
 
-internal sealed class Migration_2_0_0 : ISettingsMigration
+internal sealed class NewAlgorithmsMigration : ISettingsMigration
 {
 	private static readonly PasskeyAlgorithm[] DefaultOrderBefore2_0 =
 	{

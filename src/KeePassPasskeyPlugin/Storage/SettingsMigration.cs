@@ -11,10 +11,10 @@ namespace KeePassPasskey.Storage;
 
 internal static class SettingsMigration
 {
-	// In release order. Never edit one whose final release has shipped: settings stamped with it don't run it again.
+	// In release order, several per release allowed. Never edit one whose final release has shipped: settings stamped with it don't run it again.
 	internal static IReadOnlyList<ISettingsMigration> Migrations { get; } = new ISettingsMigration[]
 	{
-		new Migration_2_0_0(),
+		new NewAlgorithmsMigration(),
 	};
 
 	internal sealed class Result
