@@ -174,7 +174,16 @@ The settings that matter most:
 | `newPasskeyBackupEligible`, `newPasskeyBackupState` | `true` | `true`, `false` | The backup flags written to new passkeys, see [Backup flags](#backup-flags-and-attestation) |
 | `logLevel` | `Info` | `Off`, `Error`, `Warn`, `Info`, `Debug` | Log verbosity |
 | `notificationVerificationTimeoutMilliseconds` | `60000` | number | How long the confirmation prompt waits |
+| `createPrfSecret` | `true` | `true`, `false` | Whether new passkeys get a secret for the [PRF extension](user-guide.md#prf-extension), which websites use to derive an encryption key |
+| `algorithmSelectionMode` | `0` | `0` list order, `1` website's order | How the signing algorithm of a new passkey is picked, see [Signing algorithms](user-guide.md#signing-algorithms) |
+| `algorithmPreferences` | every algorithm, on | list, see below | The signing algorithms new passkeys may use, in order |
 | `allowAaguidSpoofing` | `false` when enforced, otherwise `true` | `true`, `false` | `false` removes the [Spoof AAGUID](user-guide.md#spoof-aaguid) option, so new passkeys always report KeePassPasskey's own AAGUID. A value a user already applied is reset to the default the next time KeePass opens or saves a database. This setting has no control in the app and can only be set in the configuration file. Enforcing the settings turns it off unless the enforced JSON sets it to `true` |
+
+`algorithmPreferences` lists each algorithm as `{"algorithm":<id>,"enabled":true|false}`, in order of preference. Write the algorithm as its COSE number, which every version of KeePassPasskey reads: `-50` ML-DSA-87, `-49` ML-DSA-65, `-48` ML-DSA-44, `-36` ES512, `-35` ES384, `-257` RS256, `-8` EdDSA, `-7` ES256. For example, to allow only EdDSA and ES256, in that order:
+
+```json
+"algorithmPreferences":[{"algorithm":-8,"enabled":true},{"algorithm":-7,"enabled":true}]
+```
 
 The full list of settings is described in [Settings](user-guide.md#settings) in the User Guide.
 

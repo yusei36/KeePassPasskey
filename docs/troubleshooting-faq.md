@@ -136,7 +136,7 @@ If a database is open and it still fails, look for errors in the log files.
 
 ## Can I use my passkeys with KeePassXC?
 
-Yes. KeePassPasskey uses KeePassXC's `KPEX_PASSKEY_*` fields and key format (see [Passkey entry format](user-guide.md#passkey-entry-format)), so KeePassXC, KeePassDX and other apps that use the format can use passkeys created here, and the other way round. If KeePassPasskey ever stops working on your PC, open the same database in one of them and keep signing in, without creating your passkeys again.
+Yes. KeePassPasskey uses KeePassXC's `KPEX_PASSKEY_*` fields and key format (see [Passkey entry format](user-guide.md#passkey-entry-format)), so KeePassXC, KeePassDX and other apps that use the format can use passkeys created here, and the other way round, as long as the app supports the passkey's [signing algorithm](user-guide.md#signing-algorithms). Not every app supports ML-DSA, ES384 or ES512 yet, and the [Passkey Algorithm column](user-guide.md#showing-the-signing-algorithm) shows which one a passkey uses. If KeePassPasskey ever stops working on your PC, open the same database in one of them and keep signing in, without creating your passkeys again.
 
 ## How do I uninstall KeePassPasskey completely?
 

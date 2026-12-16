@@ -51,7 +51,7 @@ When a website or app asks you to create a passkey, Windows asks where to save i
 
 **Step 1: Click Change to select a different provider**
 
-Windows shows a "Saving your passkey" dialog. If KeePassPasskey isn't listed as the destination, click **Change**.
+Windows shows a "Save your passkey" dialog. If KeePassPasskey isn't listed as the destination, click **Change**.
 
 <img src="images/passkey-creation-step1.png" width="450" alt="Windows Save your passkey dialog showing the destination with the Change button">
 
@@ -327,7 +327,7 @@ If your passkeys aren't offered at sign-in, see [The website says there are no p
 **PRF extension.** Some websites and apps also derive an encryption key from a passkey (the PRF extension), for example to unlock an encrypted vault without a password. KeePassPasskey supports it, with three conditions:
 
 - Windows passes the result back only with the **October 2026 Windows update (KB5127648)** or later. On an older build signing in works, but without PRF, and KeePassPasskey shows a notification once. The **PRF extension** row on the [Diagnostics](#diagnostics) page shows whether your Windows supports it.
-- Only passkeys created by this version or later, while **PRF secret for new passkeys** is on, have a PRF secret. For a passkey created earlier, create a new passkey on that website if you want to use PRF there.
+- Only passkeys created by KeePassPasskey 2.0 or later, while **PRF secret for new passkeys** is on, have a PRF secret. For a passkey created earlier, create a new passkey on that website if you want to use PRF there.
 - The secret is the `KPEX_PASSKEY_PRF` field of the entry, in the same format KeePassDX uses, so a passkey gives the same result in both. Data a website encrypted with it can only be decrypted again with that exact secret: don't delete or edit the field, and keep backups of your database.
 
 ## FAQ & Troubleshooting

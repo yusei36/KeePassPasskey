@@ -15,8 +15,8 @@ A KeePass plugin that makes KeePass a native passkey provider in Windows 11. Web
 
 **Passkey limitations:**
 
-- No enterprise attestation, see [limitations](docs/user-guide.md#limitations)
-- The PRF extension needs the October 2026 Windows update (KB5127648) or later, see [PRF extension](docs/user-guide.md#prf-extension)
+- [PRF extension](docs/user-guide.md#prf-extension) needs the October 2026 Windows update (KB5127648) or later
+- No [enterprise attestation](docs/user-guide.md#limitations)
 
 ## How it works
 
@@ -59,7 +59,7 @@ The installed app shows the prompt you confirm during a request. Opened from the
 
 Windows only offers passkeys it knows about. When you open or save a database, the website and user name of each passkey (never the key) go to the Windows credential cache.
 
-The entries use KeePassXC's `KPEX_PASSKEY_*` fields, so KeePassXC can use them, and KeePassPasskey can use KeePassXC's passkeys.
+The entries use KeePassXC's `KPEX_PASSKEY_*` fields, so KeePassXC can use them if it supports their [signing algorithm](docs/user-guide.md#signing-algorithms), and KeePassPasskey can use KeePassXC's passkeys.
 
 The project has two parts:
 
@@ -139,6 +139,8 @@ The supported algorithms are **ES256**, **EdDSA**, **RS256**, **ES384**, **ES512
 - The plugin accepts requests only from the installed MSIX app, checked by its package family name.
 - The app only talks to a pipe owned by the current Windows user, and the plugin warns at KeePass startup when its pipe name is already taken.
 - The pipe's ACL admits only the current user at medium integrity, so other users and lower-integrity processes can't connect.
+
+To report a security issue, see [SECURITY.md](SECURITY.md).
 
 ## AAGUID
 
