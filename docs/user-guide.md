@@ -79,11 +79,11 @@ The passkey is now an entry in the **Passkeys** group of that database.
 
 If you already have an entry for the website, for example with your password, KeePassPasskey can save the new passkey to that entry instead of creating a new one.
 
-When there are matching entries, the dialog shows a **New entry** / **Existing entry** switch above the database list. Switch to **Existing entry**, pick an entry and click **Create passkey**. The list can be searched and filtered, and the entry selected in KeePass comes first. Picking an entry that already has a passkey shows a warning, because saving replaces it.
+When there are matching entries, the dialog shows a **New entry** / **Existing entry** switch above the database list. Switch to **Existing entry**, pick an entry and click **Create passkey**. The search and the filter work within the matching entries, and the entry selected in KeePass comes first. Picking an entry that already has a passkey shows a warning, because saving replaces it.
 
 <img src="images/passkey-creation-add-existing.png" width="400" alt="KeePassPasskey dialog on Existing entry, listing matching entries with the search box, the filter button and the replace warning">
 
-An entry matches when it already has a passkey for this website, or when its **URL** field points to the same website (the same domain or a subdomain). A replaced passkey stays in the entry's **History** tab, so you can restore it.
+An entry matches when it already has a passkey for this website, or when its **URL** field points to the same website (the same domain, a subdomain or a parent domain, so `https://example.com` matches a passkey for `login.example.com`). A replaced passkey stays in the entry's **History** tab, so you can restore it.
 
 This is controlled by the **Offer to save to an existing entry** setting (on by default). Turn it off to always create new entries.
 

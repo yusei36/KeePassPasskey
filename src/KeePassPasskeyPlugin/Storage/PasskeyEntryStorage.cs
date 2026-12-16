@@ -359,11 +359,10 @@ internal sealed class PasskeyEntryStorage
 	}
 
 	// Finds existing entries a passkey could be attached to: entries already tagged with this
-	// RP id, or ordinary login entries whose URL host matches the RP id (host == rpId or a
-	// subdomain). Each result carries whether it already holds a passkey so the UI can label it.
-	// Results are ranked so the most relevant survive the picker's item cap: the entry the user
-	// has selected in KeePass first, then RP-id matches, then URL-host-only matches; enumeration
-	// order is preserved within each group.
+	// RP id, or ordinary login entries whose URL host matches the RP id (host == rpId, a
+	// subdomain or a parent domain). Each result carries whether it already holds a passkey so
+	// the UI can label it. Ranked: the entry the user has selected in KeePass first, then RP-id
+	// matches, then URL host matches, then parent-domain matches, enumeration order within each.
 	internal List<EntryMatchInfo> FindMatchingEntries(string rpId)
 	{
 		if (string.IsNullOrEmpty(rpId)) return new List<EntryMatchInfo>();
@@ -386,9 +385,11 @@ internal sealed class PasskeyEntryStorage
 				bool rpMatch = entry.Strings.Exists(FieldRelyingParty)
 					&& string.Equals(entry.Strings.ReadSafe(FieldRelyingParty), rpId, StringComparison.OrdinalIgnoreCase);
 
-				bool urlMatch = RpIdMatcher.UrlHostMatchesRpId(entry.Strings.ReadSafe(PwDefs.UrlField), rpId);
+				string url = entry.Strings.ReadSafe(PwDefs.UrlField);
+				bool urlMatch = RpIdMatcher.UrlHostMatchesRpId(url, rpId);
+				bool parentMatch = !urlMatch && RpIdMatcher.UrlHostIsParentOfRpId(url, rpId);
 
-				if (!rpMatch && !urlMatch) continue;
+				if (!rpMatch && !urlMatch && !parentMatch) continue;
 
 				string uuidHex = entry.Uuid.ToHexString();
 				bool isSelected = selectedUuids.Contains(uuidHex);
@@ -405,7 +406,7 @@ internal sealed class PasskeyEntryStorage
 					Icon = UI.KeePassIcons.EncodeEntryIcon(_host, db, entry),
 				};
 
-				int rank = isSelected ? 0 : (rpMatch ? 1 : 2);
+				int rank = isSelected ? 0 : rpMatch ? 1 : urlMatch ? 2 : 3;
 				ranked.Add((rank, info));
 			}
 		}

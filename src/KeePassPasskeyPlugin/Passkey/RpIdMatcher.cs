@@ -27,6 +27,17 @@ internal static class RpIdMatcher
 			|| host.EndsWith("." + rpId, StringComparison.OrdinalIgnoreCase);
 	}
 
+	// A host without a dot (a bare top-level domain) would match every RP id below it.
+	internal static bool UrlHostIsParentOfRpId(string url, string rpId)
+	{
+		if (string.IsNullOrEmpty(rpId)) return false;
+
+		var host = TryGetHost(url);
+		if (string.IsNullOrEmpty(host) || host.IndexOf('.') < 0) return false;
+
+		return rpId.EndsWith("." + host, StringComparison.OrdinalIgnoreCase);
+	}
+
 	/// <summary>
 	/// Extracts the host from a URL, accepting values with or without a scheme (a bare
 	/// "github.com/login" is treated as "https://github.com/login"). Port, path and query are

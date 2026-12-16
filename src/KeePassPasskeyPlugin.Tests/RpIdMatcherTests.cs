@@ -34,10 +34,36 @@ public class RpIdMatcherTests
 	[InlineData("https://mygithub.com", "github.com")]        // suffix but not at a label boundary
 	[InlineData("https://github.com.evil.com", "github.com")] // rpId is a middle label, not the host suffix
 	[InlineData("https://gitlab.com", "github.com")]          // unrelated
-	[InlineData("https://example.com", "login.example.com")]  // parent host does not match subdomain rpId (one-way)
+	[InlineData("https://example.com", "login.example.com")]  // parent host is UrlHostIsParentOfRpId's case
 	public void UrlHostMatchesRpId_Lookalikes_DoNotMatch(string url, string rpId)
 	{
 		Assert.False(RpIdMatcher.UrlHostMatchesRpId(url, rpId));
+	}
+
+	[Theory]
+	[InlineData("https://example.com/", "auth.example.com")]
+	[InlineData("example.com", "auth.example.com")]
+	[InlineData("https://example.com", "login.eu.example.com")]
+	[InlineData("HTTPS://Example.COM", "AUTH.example.com")]
+	public void UrlHostIsParentOfRpId_ParentDomain_Matches(string url, string rpId)
+	{
+		Assert.True(RpIdMatcher.UrlHostIsParentOfRpId(url, rpId));
+	}
+
+	[Theory]
+	[InlineData("https://example.com", "example.com")]      // same host is UrlHostMatchesRpId's case
+	[InlineData("https://www.example.com", "example.com")]  // subdomain
+	[InlineData("https://mail.example.com", "auth.example.com")] // sibling
+	[InlineData("https://ample.com", "auth.example.com")]   // suffix but not at a label boundary
+	[InlineData("https://com", "auth.example.com")]         // bare top-level domain
+	[InlineData("https://localhost", "app.localhost")]     // host without a dot
+	[InlineData("https://example.com.example.net", "auth.example.com")]
+	[InlineData(null, "auth.example.com")]
+	[InlineData("https://example.com", null)]
+	[InlineData("https://example.com", "")]
+	public void UrlHostIsParentOfRpId_Others_DoNotMatch(string? url, string? rpId)
+	{
+		Assert.False(RpIdMatcher.UrlHostIsParentOfRpId(url!, rpId!));
 	}
 
 	[Theory]
