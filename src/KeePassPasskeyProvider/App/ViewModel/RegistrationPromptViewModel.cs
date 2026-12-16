@@ -40,6 +40,8 @@ public sealed partial class RegistrationPromptViewModel : PromptViewModelBase
 	public IReadOnlyList<DatabaseInfo> Databases { get; }
 	public ObservableCollection<EntryGroupViewModel> Groups { get; } = [];
 	public bool HasCandidates { get; }
+	public int CandidateCount => _allRows.Count;
+	public string AddToExistingAutomationName => $"{Strings.Prompt_Register_AddToExisting}, {CandidateCount}";
 	public bool ShowAttestationHint { get; }
 	public bool ShowsReplaceWarning => IsAddToExisting && SelectedEntry?.HasPasskey == true;
 
