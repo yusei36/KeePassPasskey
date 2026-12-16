@@ -80,7 +80,7 @@ public sealed partial class RegistrationPromptViewModel : PromptViewModelBase
 
 		RebuildGroups();
 
-		// Candidates arrive ranked best first (entry selected in KeePass, then RP-id, then URL host).
+		// Candidates arrive ranked best first (entry selected in KeePass, then RP id, URL host, parent domain).
 		if (Groups.Count > 0 && Groups[0].Items.Count > 0)
 			Groups[0].SelectedItem = Groups[0].Items[0];
 	}
