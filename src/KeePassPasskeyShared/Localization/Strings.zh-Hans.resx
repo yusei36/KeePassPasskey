@@ -499,10 +499,10 @@
     <value>检查插件更新</value>
   </data>
   <data name="App_Settings_PrfSecret_Description" xml:space="preserve">
-    <value>开启时，每个新通行密钥都会获得一个用于PRF扩展的机密，网站可借助该扩展派生加密密钥，例如用于解锁密码库。Windows不会告知应用网站是否请求了该扩展。关闭时，新通行密钥不会获得机密。已有机密的通行密钥会保留其机密。</value>
+    <value>开启后，每个新的通行密钥都会生成一个PRF秘密值。网站可以使用PRF扩展派生加密密钥，可用于解锁密码库等场景。Windows不会向本应用反馈网站是否需要PRF扩展。关闭后，新建通行密钥时不会同时生成PRF秘密值，已生成的秘密值不会被删除。</value>
   </data>
   <data name="App_Settings_PrfSecret_Header" xml:space="preserve">
-    <value>新通行密钥的PRF机密</value>
+    <value>为新通行密钥生成PRF秘密值</value>
   </data>
   <data name="App_Settings_RefreshInterval_Description" xml:space="preserve">
     <value>应用对提供程序状态的检测频率</value>
@@ -778,10 +778,10 @@
     <value>算法</value>
   </data>
   <data name="KeePass_Details_BackupEligible_Tooltip" xml:space="preserve">
-    <value>仅用于告知网站此通行密钥是否可同步到其他设备。</value>
+    <value>仅供网站参考，向网站反馈此通行密钥能否同步到其他设备。</value>
   </data>
   <data name="KeePass_Details_BackupState_Tooltip" xml:space="preserve">
-    <value>仅用于告知网站此通行密钥是否被视为已备份。</value>
+    <value>仅供网站参考，向网站反馈此通行密钥是否已备份。</value>
   </data>
   <data name="KeePass_Details_CopyAll_Button" xml:space="preserve">
     <value>全部复制</value>
@@ -796,7 +796,7 @@
     <value>标志</value>
   </data>
   <data name="KeePass_Details_Flags_Tooltip" xml:space="preserve">
-    <value>网站获取的此通行密钥相关信息，在创建时设定。</value>
+    <value>新建通行密钥时写入的信息，供网站读取。</value>
   </data>
   <data name="KeePass_Details_No" xml:space="preserve">
     <value>否</value>
@@ -811,7 +811,7 @@
     <value>不可用</value>
   </data>
   <data name="KeePass_Details_Prf_Tooltip" xml:space="preserve">
-    <value>此通行密钥是否支持PRF扩展。网站可借助该扩展从此通行密钥派生加密密钥。</value>
+    <value>此通行密钥的PRF扩展支持状态，PRF扩展可以让网站派生加密密钥。</value>
   </data>
   <data name="KeePass_Details_Title" xml:space="preserve">
     <value>通行密钥详细信息</value>
@@ -1008,7 +1008,7 @@
     <value>未在设置中启用此网站所需的签名算法。</value>
   </data>
   <data name="Notify_Prf_NeedsUpdate_Message" xml:space="preserve">
-    <value>{0}请求了PRF扩展，该扩展需要2026年10月的Windows更新（KB5127648）或更高版本。可以登入，但无法使用PRF。</value>
+    <value>{0}请求了PRF扩展，该扩展需要Windows的2026年10月（KB5127648）及以后的更新。您可以登入，但无法使用PRF扩展。</value>
   </data>
   <data name="Notify_Title_CreateFailed" xml:space="preserve">
     <value>通行密钥创建失败</value>
