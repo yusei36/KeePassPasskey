@@ -58,10 +58,10 @@
 								 Source="{Binding CredentialIcon}" />
 					<StackPanel Grid.Column="1" Margin="10 0 0 0" VerticalAlignment="Center" Spacing="2">
 						<TextBlock Text="{Binding CredentialTitle}" FontSize="13" FontWeight="SemiBold"
-											 TextTrimming="CharacterEllipsis" />
+											 TextWrapping="Wrap" MaxLines="8" TextTrimming="CharacterEllipsis" />
 						<TextBlock Text="{Binding CredentialSubtitle}" FontSize="11.5"
 											 IsVisible="{Binding HasCredentialSubtitle}"
-											 TextTrimming="CharacterEllipsis"
+											 TextWrapping="Wrap" MaxLines="8" TextTrimming="CharacterEllipsis"
 											 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 						<TextBlock Text="{Binding CredentialDatabase}" FontSize="11"
 											 IsVisible="{Binding HasCredentialDatabase}"

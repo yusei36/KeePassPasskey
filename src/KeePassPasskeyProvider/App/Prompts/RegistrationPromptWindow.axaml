@@ -40,9 +40,10 @@
 				<StackPanel Grid.Column="1" Margin="12 0 0 0" VerticalAlignment="Center" Spacing="2">
 					<TextBlock Text="{Binding SiteHeadline}" FontSize="14" FontWeight="SemiBold"
 										 TextWrapping="Wrap" />
-					<TextBlock Text="{Binding SiteSubhead}" IsVisible="{Binding HasSiteSubhead}"
-										 FontSize="12" TextTrimming="CharacterEllipsis"
-										 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					<ScrollViewer MaxHeight="128" AllowAutoHide="False" IsVisible="{Binding HasSiteSubhead}">
+						<TextBlock Margin="0 0 16 0" Text="{Binding SiteSubhead}" FontSize="12" TextWrapping="Wrap"
+											 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					</ScrollViewer>
 				</StackPanel>
 			</Grid>
 
