@@ -48,7 +48,7 @@ public class AuthenticatorDataTests
 	[InlineData(false, false, 0x05)]
 	[InlineData(true, false, 0x0D)]
 	[InlineData(true, true, 0x1D)]
-	[InlineData(false, true, 0x05)] // a synced passkey must be sync-eligible, so BS alone is dropped
+	[InlineData(false, true, 0x05)]
 	public void BackupFlags_NeverSetStateWithoutEligibility(bool eligible, bool state, byte expected)
 	{
 		Assert.Equal(expected, AuthenticatorData.BuildForAuthentication(RpId, 0, eligible, state)[32]);
