@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using FluentAvalonia.UI.Controls;
@@ -31,6 +32,9 @@ public partial class MainWindow : FAAppWindow
 		// FAAppWindow.Icon (the title bar image) replaces the window icon with one bitmap; give Windows the multi-size .ico back.
 		using (var ico = AssetLoader.Open(new Uri("avares://KeePassPasskeyProvider/Resources/app-icon.ico")))
 			((Window)this).Icon = new WindowIcon(ico);
+		// FAAppWindow can leave the title bar background unset (seen in light mode), and an unset background isn't hit-testable, so only the icon and title would drag.
+		TitleBar.BackgroundColor = Colors.Transparent;
+		TitleBar.InactiveBackgroundColor = Colors.Transparent;
 		DataContext = viewModel;
 		viewModel.PropertyChanged += OnViewModelPropertyChanged;
 		NavView.SelectionChanged += NavView_SelectionChanged;
