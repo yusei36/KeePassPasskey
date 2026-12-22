@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using KeePassPasskeyShared;
 using KeePassPasskeyProvider.Authenticator.Native;
 using KeePassPasskeyShared.Ipc;
+using KeePassPasskeyShared.Passkey;
 using KeePassPasskeyShared.Settings;
 
 namespace KeePassPasskeyProvider.Authenticator;
@@ -329,6 +330,7 @@ internal static unsafe class CredentialCache
 
 		var result = new List<ManagedCredentialDetails>(credentials.Count);
 		var seen = new HashSet<string>(StringComparer.Ordinal);
+		var listNames = PasskeyListNames.Build(credentials);
 		foreach (var c in credentials)
 		{
 			if (string.IsNullOrEmpty(c.CredentialId) || string.IsNullOrEmpty(c.RpId))
@@ -356,7 +358,7 @@ internal static unsafe class CredentialCache
 
 			string rpId = c.RpId;
 			string rpName = c.RpId; // use rpId as rpName
-			string userName = c.UserName ?? string.Empty;
+			string userName = listNames[c.CredentialId];
 			string dispName = !string.IsNullOrEmpty(c.Title) ? c.Title : c.RpId;
 
 			result.Add(new ManagedCredentialDetails(credId, rpId, rpName, userId, userName, dispName));
