@@ -328,9 +328,8 @@ internal static unsafe class CredentialCache
 	{
 		if (credentials == null) return [];
 
-		var result = new List<ManagedCredentialDetails>(credentials.Count);
+		var valid = new List<(CredentialInfo Info, byte[] CredentialId, byte[] UserId)>(credentials.Count);
 		var seen = new HashSet<string>(StringComparer.Ordinal);
-		var listNames = PasskeyListNames.Build(credentials);
 		foreach (var c in credentials)
 		{
 			if (string.IsNullOrEmpty(c.CredentialId) || string.IsNullOrEmpty(c.RpId))
@@ -356,14 +355,17 @@ internal static unsafe class CredentialCache
 				continue;
 			}
 
-			string rpId = c.RpId;
-			string rpName = c.RpId; // use rpId as rpName
-			string userName = listNames[c.CredentialId];
-			string dispName = !string.IsNullOrEmpty(c.Title) ? c.Title : c.RpId;
-
-			result.Add(new ManagedCredentialDetails(credId, rpId, rpName, userId, userName, dispName));
+			valid.Add((c, credId, userId));
 		}
-		return result;
+
+		var listNames = PasskeyListNames.Build(valid.Select(v => v.Info));
+		return valid.Select(v => new ManagedCredentialDetails(
+			v.CredentialId,
+			v.Info.RpId,
+			RpName: v.Info.RpId,
+			v.UserId,
+			listNames[v.Info.CredentialId],
+			PasskeyListNames.SinglePasskeyName(v.Info))).ToList();
 	}
 
 	/// <summary>Reads the cache and frees the native array. Returns the underlying HRESULT.</summary>

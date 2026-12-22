@@ -1142,9 +1142,6 @@ Vuoi riprovare?</value>
   <data name="Prompt_Toast_TagSelected" xml:space="preserve">
     <value>selezionata</value>
   </data>
-  <data name="Prompt_WindowsHello_NoTitle" xml:space="preserve">
-    <value>(senza titolo)</value>
-  </data>
   <data name="Tray_Menu_Exit" xml:space="preserve">
     <value>Esci</value>
   </data>

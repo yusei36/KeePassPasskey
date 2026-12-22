@@ -1142,9 +1142,6 @@ Czy spróbować ponownie?</value>
   <data name="Prompt_Toast_TagSelected" xml:space="preserve">
     <value>zaznaczony</value>
   </data>
-  <data name="Prompt_WindowsHello_NoTitle" xml:space="preserve">
-    <value>(bez tytułu)</value>
-  </data>
   <data name="Tray_Menu_Exit" xml:space="preserve">
     <value>Zakończ</value>
   </data>

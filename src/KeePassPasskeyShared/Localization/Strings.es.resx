@@ -1142,9 +1142,6 @@ La entrada en sí no se elimina. La clave de paso permanece en el historial de l
   <data name="Prompt_Toast_TagSelected" xml:space="preserve">
     <value>seleccionada</value>
   </data>
-  <data name="Prompt_WindowsHello_NoTitle" xml:space="preserve">
-    <value>(sin título)</value>
-  </data>
   <data name="Tray_Menu_Exit" xml:space="preserve">
     <value>Salir</value>
   </data>

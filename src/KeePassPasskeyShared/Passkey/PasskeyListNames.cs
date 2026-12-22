@@ -9,11 +9,7 @@ namespace KeePassPasskeyShared.Passkey;
 
 public static class PasskeyListNames
 {
-	/// <summary>
-	/// The user name to list each passkey under, by credential id. Windows' passkey selection shows
-	/// only the user name, so the entry title goes into it where the user name alone doesn't tell
-	/// passkeys of one website apart or is empty.
-	/// </summary>
+	// Windows' passkey selection shows only the user name field, so the title goes in there when it's needed.
 	public static Dictionary<string, string> Build(IEnumerable<CredentialInfo> credentials)
 	{
 		var names = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -22,7 +18,7 @@ public static class PasskeyListNames
 			.GroupBy(c => c.CredentialId, StringComparer.Ordinal)
 			.Select(g => g.First());
 
-		foreach (var sameName in unique.GroupBy(c => (c.RpId ?? "").ToUpperInvariant() + "\n" + UserName(c).ToUpperInvariant()))
+		foreach (var sameName in unique.GroupBy(c => (c.RpId ?? "").ToUpperInvariant() + "\n" + NameFor(UserName(c), Title(c), addTitle: false).ToUpperInvariant()))
 		{
 			bool titlesDiffer = sameName.Select(Title).Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1;
 			foreach (var c in sameName)
@@ -31,9 +27,16 @@ public static class PasskeyListNames
 		return names;
 	}
 
+	// When a website asks for one certain passkey, Windows shows only the display name field.
+	public static string SinglePasskeyName(CredentialInfo c)
+	{
+		string name = NameFor(UserName(c), Title(c), addTitle: true);
+		return name.Length > 0 ? name : c.RpId ?? "";
+	}
+
 	private static string NameFor(string userName, string title, bool addTitle)
 	{
-		if (title.Length == 0) return userName;
+		if (title.Length == 0 || string.Equals(title, userName, StringComparison.OrdinalIgnoreCase)) return userName;
 		if (userName.Length == 0) return title;
 		return addTitle ? $"{userName} | {title}" : userName;
 	}

@@ -40,10 +40,24 @@ public class PasskeyListNamesTests
 		=> Assert.Equal(new[] { "Work", "Private", "" }, Names(Passkey("1", "", "Work"), Passkey("2", null, "Private"), Passkey("3", "", "")));
 
 	[Fact]
+	public void TitleOfAPasskeyWithoutUserName_CountsAsItsName()
+		=> Assert.Equal(new[] { "bob", "bob | Work" }, Names(Passkey("1", "", "bob"), Passkey("2", "bob", "Work")));
+
+	[Fact]
 	public void NoTitle_KeepsTheUserName()
 		=> Assert.Equal(new[] { "bob", "bob | Work" }, Names(Passkey("1", "bob", null), Passkey("2", "bob", "Work")));
 
 	[Fact]
 	public void LineBreaks_BecomeSpaces()
 		=> Assert.Equal(new[] { "a b", "c d" }, Names(Passkey("1", "", "a\nb"), Passkey("2", "c\td", "Work")));
+
+	[Theory]
+	[InlineData("bob", "Work", "bob | Work")]
+	[InlineData("bob", "", "bob")]
+	[InlineData("bob", "Bob", "bob")]
+	[InlineData("", "Work", "Work")]
+	[InlineData(null, null, "example.com")]
+	[InlineData("b\nob", "Wo\trk", "b ob | Wo rk")]
+	public void SinglePasskeyName_ShowsUserNameAndTitle(string? userName, string? title, string expected)
+		=> Assert.Equal(expected, PasskeyListNames.SinglePasskeyName(Passkey("1", userName, title)));
 }

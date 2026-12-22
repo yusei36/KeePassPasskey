@@ -25,15 +25,7 @@ internal sealed class WindowsHelloUserVerifier : IUserVerifier
 
 	// The platform owns the Hello prompt and tears it down on its own cancel, so the token is unused.
 	public int VerifyForSignIn(SignInVerification request, PendingPrompt? pending, CancellationToken cancellation)
-		=> Verify(request.RequestPtr, request.UserName, SignInHint(request), request.TransactionId);
-
-	// Null means no entry was found, blank means the entry has one and it says nothing.
-	private static string SignInHint(SignInVerification request) => request.EntryTitle switch
-	{
-		null => request.RpId,
-		var title when string.IsNullOrWhiteSpace(title) => Strings.Prompt_WindowsHello_NoTitle,
-		var title => title,
-	};
+		=> Verify(request.RequestPtr, request.UserName, DisplayText.WebsiteAndTitle(request.RpId, request.EntryTitle ?? ""), request.TransactionId);
 
 	private static unsafe int Verify(nint pRequest, string username, string displayHint, Guid transactionId)
 	{

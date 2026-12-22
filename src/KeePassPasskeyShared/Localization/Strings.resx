@@ -1203,9 +1203,6 @@ Try again?</value>
     <value>selected</value>
     <comment>Tag after an entry name in a list, e.g. "Mail [selected]"</comment>
   </data>
-  <data name="Prompt_WindowsHello_NoTitle" xml:space="preserve">
-    <value>(untitled)</value>
-  </data>
   <data name="Tray_Menu_Exit" xml:space="preserve">
     <value>Exit</value>
   </data>

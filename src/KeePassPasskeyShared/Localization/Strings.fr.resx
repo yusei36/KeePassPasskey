@@ -1142,9 +1142,6 @@ Réessayer ?</value>
   <data name="Prompt_Toast_TagSelected" xml:space="preserve">
     <value>sélectionnée</value>
   </data>
-  <data name="Prompt_WindowsHello_NoTitle" xml:space="preserve">
-    <value>(sans titre)</value>
-  </data>
   <data name="Tray_Menu_Exit" xml:space="preserve">
     <value>Quitter</value>
   </data>
