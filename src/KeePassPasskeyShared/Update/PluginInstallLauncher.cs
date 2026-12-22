@@ -4,6 +4,7 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using KeePassPasskeyShared.Localization;
 
 namespace KeePassPasskeyShared.Update;
@@ -66,12 +67,21 @@ public static class PluginInstallLauncher
 			};
 		}
 
+		if (IsUnsafeElevatedTarget(targetDirectory))
+		{
+			return new PluginInstallOutcome
+			{
+				Result = PluginInstallResult.TargetInvalid,
+				Error = Strings.Common_Install_Error_NotKeePassFolder,
+			};
+		}
+
 		try
 		{
 			var process = Process.Start(new ProcessStartInfo
 			{
 				FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "cmd.exe"),
-				Arguments = "/c \"\"" + scriptPath + "\" " + action + " \"" + targetDirectory + "\"\"",
+				Arguments = BuildElevatedArguments(scriptPath, action, targetDirectory),
 				UseShellExecute = true,
 				Verb = "runas",
 				WindowStyle = ProcessWindowStyle.Hidden,
@@ -120,6 +130,15 @@ public static class PluginInstallLauncher
 				return Strings.Common_Install_Error_WriteFailed;
 		}
 	}
+
+	// /d and /v:off: no startup command, no delayed expansion.
+	internal static string BuildElevatedArguments(string scriptPath, string action, string targetDirectory) =>
+		"/d /v:off /c \"\"" + scriptPath + "\" " + action + " \"" + targetDirectory + "\"\"";
+
+	// A lone '%' passes through literally; a '%...%' pair would be expanded, and '"' cannot occur in a real path.
+	internal static bool IsUnsafeElevatedTarget(string path) =>
+		!string.IsNullOrEmpty(path)
+		&& (path.Contains('"') || path.Count(c => c == '%') > 1);
 
 	private const int ERROR_CANCELLED = 1223;
 }
