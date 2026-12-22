@@ -246,7 +246,10 @@ internal sealed class PasskeyEntryStorage
 
 		_host.MainWindow.BeginInvoke(new MethodInvoker(() =>
 		{
-			_host.MainWindow.UpdateUI(false, null, true, null, true, null, true);
+			// UpdateUI's own bSetModified marks only the active database, and KeePass closes an unmarked one without asking to save.
+			foreach (var db in affected)
+				db.Modified = true;
+			_host.MainWindow.UpdateUI(false, null, true, null, true, null, false);
 			if (KeePass.Program.Config.Application.AutoSaveAfterEntryEdit)
 			{
 				foreach (var db in affected)
