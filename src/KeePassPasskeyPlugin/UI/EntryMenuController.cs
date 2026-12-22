@@ -158,10 +158,10 @@ internal sealed class EntryMenuController : IDisposable
 		var entry = GetSingleSelectedEntry();
 		bool hasSource = _sourceEntry != null && _sourceDb != null && _sourceDb.IsOpen;
 
-		_cutItem.Enabled = true;
-		_copyItem.Enabled = true;
-		_pasteItem.Enabled = hasSource && entry != null && !ReferenceEquals(entry, _sourceEntry);
 		bool hasPasskey = entry != null && PasskeyEntryStorage.EntryHasPasskey(entry);
+		_cutItem.Enabled = hasPasskey;
+		_copyItem.Enabled = hasPasskey;
+		_pasteItem.Enabled = hasSource && entry != null && !ReferenceEquals(entry, _sourceEntry);
 		_removeItem.Enabled = hasPasskey;
 		_detailsItem.Enabled = hasPasskey;
 
