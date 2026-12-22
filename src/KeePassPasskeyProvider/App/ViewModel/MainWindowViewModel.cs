@@ -91,10 +91,17 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
 		DoRefresh();
 
-		var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(KeePassPasskeySettings.Current.StatusRefreshIntervalMilliseconds) };
-		timer.Tick += (_, _) => DoRefresh();
+		var timer = new DispatcherTimer { Interval = StatusRefreshInterval };
+		timer.Tick += (_, _) =>
+		{
+			timer.Interval = StatusRefreshInterval;
+			DoRefresh();
+		};
 		timer.Start();
 	}
+
+	private static TimeSpan StatusRefreshInterval =>
+		TimeSpan.FromMilliseconds(Math.Max(1000, KeePassPasskeySettings.Current.StatusRefreshIntervalMilliseconds));
 
 	private async Task RegisterAsync()
 	{
