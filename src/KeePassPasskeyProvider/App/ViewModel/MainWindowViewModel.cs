@@ -51,6 +51,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
 	private readonly PipeClient _pipeClient = new(msg => Log.Debug(msg, nameof(PipeClient)));
 
+	// A field, since a watcher nothing references is garbage collected and stops raising events.
+	private static FileSystemWatcher? _settingsWatcher;
+
 	public MainWindowViewModel(bool autoRegisterSucceeded = true)
 	{
 		_autoregisterError = !autoRegisterSucceeded;
@@ -67,22 +70,24 @@ public sealed partial class MainWindowViewModel : ObservableObject
 		SetupGuide.TrayStateChanged += (_, _) => RaiseTrayStateChanged();
 
 		Directory.CreateDirectory(AppPaths.SettingsDir);
-		var settingsWatcher = new FileSystemWatcher(AppPaths.SettingsDir)
+		_settingsWatcher = new FileSystemWatcher(AppPaths.SettingsDir)
 		{
 			Filter = SettingsCache.SettingsFileName,
 			NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName,
 			EnableRaisingEvents = true,
 		};
-		void ReloadSettings(object? _, FileSystemEventArgs __)
+		void ReloadSettings(object? _, FileSystemEventArgs __) => Dispatcher.UIThread.Post(() =>
 		{
+			// An unsaved log level is already in the file and must not become Current, or Reset can't undo it.
+			if (Settings.HasUnsavedChanges) return;
 			var updated = SettingsCache.TryLoad();
 			if (updated == null) return;
 			KeePassPasskeySettings.Current = updated;
-			Dispatcher.UIThread.Post(Settings.ReloadFromCurrent);
-		}
-		settingsWatcher.Changed += ReloadSettings;
-		settingsWatcher.Created += ReloadSettings;
-		settingsWatcher.Renamed += (s, e) => ReloadSettings(s, e);
+			Settings.ReloadFromCurrent();
+		});
+		_settingsWatcher.Changed += ReloadSettings;
+		_settingsWatcher.Created += ReloadSettings;
+		_settingsWatcher.Renamed += (s, e) => ReloadSettings(s, e);
 
 		DoRefresh();
 
