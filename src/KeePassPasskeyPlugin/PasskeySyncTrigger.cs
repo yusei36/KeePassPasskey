@@ -21,16 +21,14 @@ internal sealed class PasskeySyncTrigger : IDisposable
 
 	private readonly IPluginHost _host;
 	private readonly PasskeyEntryStorage _storage;
-	private readonly SettingsStorage _settingsStorage;
 	private readonly Timer _debounceTimer;
 	private string _lastSignature = string.Empty;
 	private bool _disposed;
 
-	internal PasskeySyncTrigger(IPluginHost host, PasskeyEntryStorage storage, SettingsStorage settingsStorage)
+	internal PasskeySyncTrigger(IPluginHost host, PasskeyEntryStorage storage)
 	{
 		_host = host;
 		_storage = storage;
-		_settingsStorage = settingsStorage;
 
 		_debounceTimer = new Timer { Interval = DebounceMs };
 		_debounceTimer.Tick += OnDebounceTick;
@@ -71,13 +69,8 @@ internal sealed class PasskeySyncTrigger : IDisposable
 		_debounceTimer.Stop();
 		try
 		{
-			if (!_settingsStorage.Load().IsCredentialSyncEnabled)
-			{
-				Log.Debug("Credential sync disabled, skipping the trigger");
-				return;
-			}
-
 			_lastSignature = ComputeSignatureSafe();
+			// Also with credential sync off: the provider refreshes its cached settings on this run.
 			Task.Run((Action)LaunchProviderSync);
 		}
 		catch (Exception ex)

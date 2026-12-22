@@ -91,7 +91,7 @@ public sealed class KeePassPasskeyExt : Plugin
 			if (_pipeServer.Start())
 			{
 				// Drive Windows credential-cache sync from KeePass database/passkey events.
-				_syncTrigger = new PasskeySyncTrigger(_host, passkeyStorage, settingsStorage);
+				_syncTrigger = new PasskeySyncTrigger(_host, passkeyStorage);
 			}
 			else
 			{
