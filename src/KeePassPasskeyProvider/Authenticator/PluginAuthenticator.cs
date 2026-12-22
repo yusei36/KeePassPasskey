@@ -126,7 +126,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 				using var pendingPrompt = new PendingPrompt();
 				var (hrUv, targetDatabase, targetEntry) = UserVerifierDispatcher.VerifyForRegistration(
 					new RegistrationVerification((nint)pRequest, pRequest->transactionId, rpIdUtf8,
-						userNameStr, databases, candidates, enterpriseAttestation),
+						DisplayText.SingleLine(userNameStr), databases, candidates, enterpriseAttestation),
 					pendingPrompt, unlockedNow, cts.Token);
 				Log.Info($"UserVerification hr=0x{hrUv:X8} selectedDb={LogRedaction.Id(targetDatabase?.Id)} targetEntry={LogRedaction.Id(targetEntry?.EntryUuid)}");
 				if (hrUv < 0) return hrUv;
@@ -251,14 +251,14 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 
 				// 4. User verification
 				var entry = LookupCredential(rpIdUtf8, allowList);
-				string uvUsername = entry?.UserName ?? string.Empty;
+				string uvUsername = DisplayText.SingleLine(entry?.UserName ?? string.Empty);
 				Log.Info($"Credential lookup userName={LogRedaction.Text(uvUsername)} title={LogRedaction.Text(entry?.Title)}");
 
 				using var pendingPrompt = new PendingPrompt();
 				int hrUv = UserVerifierDispatcher.VerifyForSignIn(
 					new SignInVerification((nint)pRequest, pRequest->transactionId, rpIdUtf8, uvUsername,
 						// Null only when there is no entry, so a titleless one stays tellable from none.
-						entry == null ? null : entry.Title ?? "", entry?.DatabaseName, entry?.Icon),
+						entry == null ? null : DisplayText.SingleLine(entry.Title ?? ""), entry?.DatabaseName, entry?.Icon),
 					pendingPrompt, unlockedNow, cts.Token);
 				Log.Info($"UserVerification hr=0x{hrUv:X8}");
 				if (hrUv < 0) return hrUv;
