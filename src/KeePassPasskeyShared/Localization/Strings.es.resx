@@ -1028,6 +1028,9 @@ La entrada en sí no se elimina. La clave de paso permanece en el historial de l
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Entrada existente</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Algoritmo de firma: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>como {0}</value>
   </data>
@@ -1057,9 +1060,6 @@ La entrada en sí no se elimina. La clave de paso permanece en el historial de l
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} quiere crear una clave de paso</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Se creará una entrada nueva para este sitio web.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Ninguna entrada coincide con tu búsqueda.</value>

@@ -1028,6 +1028,9 @@ Czy spróbować ponownie?</value>
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Istniejący wpis</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Algorytm podpisu: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>jako {0}</value>
   </data>
@@ -1057,9 +1060,6 @@ Czy spróbować ponownie?</value>
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>Witryna {0} chce utworzyć klucz dostępu</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Dla tej witryny zostanie utworzony nowy wpis.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Brak wpisów pasujących do wyszukiwania.</value>

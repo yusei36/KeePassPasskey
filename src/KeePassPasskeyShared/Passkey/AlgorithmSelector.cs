@@ -2,18 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.Generic;
 using System.Linq;
-using KeePassPasskeyShared.Passkey;
 using KeePassPasskeyShared.Settings;
 
-namespace KeePassPasskey.Passkey;
+namespace KeePassPasskeyShared.Passkey;
 
-internal static class AlgorithmSelector
+public static class AlgorithmSelector
 {
 	// WebAuthn's default when a website sends an empty pubKeyCredParams.
 	private static readonly int[] DefaultRequested = { (int)PasskeyAlgorithm.ES256, (int)PasskeyAlgorithm.RS256 };
 
 	// The first enabled algorithm the website asked for, in the order the mode selects; null when none.
-	internal static PasskeyAlgorithm? Select(IList<int> pubKeyCredParams, AlgorithmSelectionMode mode, IEnumerable<AlgorithmPreference> preferences)
+	public static PasskeyAlgorithm? Select(IList<int> pubKeyCredParams, AlgorithmSelectionMode mode, IEnumerable<AlgorithmPreference> preferences)
 	{
 		var requested = pubKeyCredParams == null || pubKeyCredParams.Count == 0 ? DefaultRequested : pubKeyCredParams;
 		var enabled = AlgorithmPreference.Sanitize(preferences).Where(p => p.Enabled).Select(p => p.Algorithm).ToList();

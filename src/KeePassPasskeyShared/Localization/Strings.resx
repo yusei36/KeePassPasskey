@@ -1076,6 +1076,10 @@ Try again?</value>
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Existing entry</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Signing algorithm: {0}</value>
+    <comment>{0} = algorithm name, e.g. ML-DSA-65</comment>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>as {0}</value>
     <comment>{0} = user name</comment>
@@ -1107,9 +1111,6 @@ Try again?</value>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} wants to create a passkey</value>
     <comment>{0} = website</comment>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>A new entry will be created for this website.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>No entries match your search.</value>

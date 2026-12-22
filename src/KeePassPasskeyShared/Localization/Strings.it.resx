@@ -1028,6 +1028,9 @@ Vuoi riprovare?</value>
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Voce esistente</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Algoritmo di firma: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>come {0}</value>
   </data>
@@ -1057,9 +1060,6 @@ Vuoi riprovare?</value>
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} vuole creare una passkey</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Verrà creata una nuova voce per questo sito web.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Nessuna voce corrisponde alla ricerca.</value>

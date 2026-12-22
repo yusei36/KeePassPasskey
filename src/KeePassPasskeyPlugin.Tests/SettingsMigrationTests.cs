@@ -1,7 +1,6 @@
 ﻿// SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.Generic;
-using KeePassPasskey.Passkey;
 using KeePassPasskey.Storage;
 using KeePassPasskey.Storage.Migrations;
 using KeePassPasskeyShared.Passkey;

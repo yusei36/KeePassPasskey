@@ -1028,6 +1028,9 @@
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>既存のエントリ</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>署名アルゴリズム: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>{0} として</value>
   </data>
@@ -1057,9 +1060,6 @@
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} がパスキーの作成を求めています</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>この Web サイト用に新しいエントリが作成されます。</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>検索に一致するエントリがありません。</value>

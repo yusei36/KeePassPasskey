@@ -1025,6 +1025,9 @@ Erneut versuchen?</value>
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Vorhandener Eintrag</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Signaturalgorithmus: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>als {0}</value>
   </data>
@@ -1054,9 +1057,6 @@ Erneut versuchen?</value>
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} möchte einen Passkey erstellen</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Für diese Website wird ein neuer Eintrag angelegt.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Keine Einträge passen zu Ihrer Suche.</value>

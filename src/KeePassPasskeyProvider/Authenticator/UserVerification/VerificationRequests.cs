@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (C) 2026 Uwe Koegel
 // SPDX-License-Identifier: GPL-3.0-or-later
 using KeePassPasskeyShared.Ipc;
+using KeePassPasskeyShared.Passkey;
 
 namespace KeePassPasskeyProvider.Authenticator.UserVerification;
 
@@ -13,7 +14,8 @@ internal sealed record RegistrationVerification(
 	string UserName,
 	IReadOnlyList<DatabaseInfo> Databases,
 	IReadOnlyList<EntryMatchInfo> CandidateEntries,
-	bool EnterpriseAttestationRequested);
+	bool EnterpriseAttestationRequested,
+	PasskeyAlgorithm? Algorithm = null);
 
 /// <summary>What a verifier needs to confirm a sign-in ceremony.</summary>
 /// <param name="RequestPtr">The platform's WEBAUTHN_PLUGIN_OPERATION_REQUEST, for the owner window.</param>

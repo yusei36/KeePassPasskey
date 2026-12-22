@@ -1028,6 +1028,9 @@ Deseja tentar novamente?</value>
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Entrada existente</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Algoritmo de assinatura: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>como {0}</value>
   </data>
@@ -1057,9 +1060,6 @@ Deseja tentar novamente?</value>
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} quer criar uma chave de acesso</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Uma nova entrada será criada para este site.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Nenhuma entrada corresponde à sua pesquisa.</value>

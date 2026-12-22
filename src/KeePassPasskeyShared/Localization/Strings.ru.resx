@@ -1028,6 +1028,9 @@
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Существующая запись</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Алгоритм подписи: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>как {0}</value>
   </data>
@@ -1057,9 +1060,6 @@
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>Сайт {0} хочет создать ключ доступа</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Для этого сайта будет создана новая запись.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Записи не найдены.</value>

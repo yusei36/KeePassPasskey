@@ -1028,6 +1028,9 @@
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>已有记录</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>签名算法：{0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>用户名：{0}</value>
   </data>
@@ -1057,9 +1060,6 @@
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0}请求创建通行密钥</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>将为此网站创建一条新记录。</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>找不到相关的记录。</value>

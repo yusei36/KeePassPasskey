@@ -4,6 +4,7 @@
 using KeePassPasskeyProvider.App.ViewModel;
 using KeePassPasskeyShared;
 using KeePassPasskeyShared.Ipc;
+using KeePassPasskeyShared.Passkey;
 
 namespace KeePassPasskeyProvider.App.Prompts;
 
@@ -53,7 +54,7 @@ internal static class PromptDemo
 				if (variant != null) Avalonia.Application.Current!.RequestedThemeVariant = variant;
 				var viewModel = new RegistrationPromptViewModel(new Authenticator.UserVerification.RegistrationVerification(
 					owner, Guid.NewGuid(), "example.com", "jordan@example.com",
-					databases, candidates, EnterpriseAttestationRequested: true)) { StaysOpenOnConfirm = true };
+					databases, candidates, EnterpriseAttestationRequested: true, PasskeyAlgorithm.MLDSA65)) { StaysOpenOnConfirm = true };
 				var window = new RegistrationPromptWindow(viewModel);
 				shown = window;
 				(bool, string) Result() => (

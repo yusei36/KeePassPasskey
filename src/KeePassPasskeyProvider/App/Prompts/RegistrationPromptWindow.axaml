@@ -44,6 +44,17 @@
 						<TextBlock Margin="0 0 16 0" Text="{Binding SiteSubhead}" FontSize="12" TextWrapping="Wrap"
 											 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 					</ScrollViewer>
+					<StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Left"
+											Background="Transparent" IsVisible="{Binding HasAlgorithm}"
+											ToolTip.Tip="{Binding AlgorithmDescription}"
+											AutomationProperties.AccessibilityView="Content"
+											AutomationProperties.Name="{Binding AlgorithmDescription}">
+						<fa:FAFontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8D7;" FontSize="12"
+													 Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+						<TextBlock Text="{Binding AlgorithmName}" FontSize="11.5"
+													 AutomationProperties.AccessibilityView="Raw"
+													 Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+					</StackPanel>
 				</StackPanel>
 			</Grid>
 
@@ -104,8 +115,6 @@
 						</DataTemplate>
 					</ComboBox.ItemTemplate>
 				</ComboBox>
-				<TextBlock Text="{x:Static loc:Strings.Prompt_Register_NewEntryHint}" FontSize="11.5"
-									 Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
 			</StackPanel>
 
 			<!-- Save onto an existing entry -->

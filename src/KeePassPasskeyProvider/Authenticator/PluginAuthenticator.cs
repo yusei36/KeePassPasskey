@@ -6,6 +6,7 @@ using System.Text;
 using KeePassPasskeyShared;
 using KeePassPasskeyProvider.Authenticator.Native;
 using KeePassPasskeyShared.Ipc;
+using KeePassPasskeyShared.Passkey;
 using KeePassPasskeyShared.Settings;
 using KeePassPasskeyProvider.Util;
 using KeePassPasskeyProvider.Authenticator.Prf;
@@ -122,16 +123,19 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 						candidates = matchResponse.Entries;
 				}
 
+				// 3e. Pick the algorithm to show in the registration prompt.
+				var pubKeyCredParams = ExtractPubKeyCredParams(pDecoded->WebAuthNCredentialParameters);
+				var algorithm = AlgorithmSelector.Select(pubKeyCredParams,
+					KeePassPasskeySettings.Current.AlgorithmSelectionMode, KeePassPasskeySettings.Current.AlgorithmPreferences);
+
 				// 4. User verification
 				using var pendingPrompt = new PendingPrompt();
 				var (hrUv, targetDatabase, targetEntry) = UserVerifierDispatcher.VerifyForRegistration(
 					new RegistrationVerification((nint)pRequest, pRequest->transactionId, rpIdUtf8,
-						DisplayText.SingleLine(userNameStr), databases, candidates, enterpriseAttestation),
+						DisplayText.SingleLine(userNameStr), databases, candidates, enterpriseAttestation, algorithm),
 					pendingPrompt, unlockedNow, cts.Token);
 				Log.Info($"UserVerification hr=0x{hrUv:X8} selectedDb={LogRedaction.Id(targetDatabase?.Id)} targetEntry={LogRedaction.Id(targetEntry?.EntryUuid)}");
 				if (hrUv < 0) return hrUv;
-
-				var pubKeyCredParams = ExtractPubKeyCredParams(pDecoded->WebAuthNCredentialParameters);
 
 				var request = new MakeCredentialRequest
 				{

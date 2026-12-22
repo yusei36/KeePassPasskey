@@ -1028,6 +1028,9 @@ Wil je het opnieuw proberen?</value>
   <data name="Prompt_Register_AddToExisting" xml:space="preserve">
     <value>Bestaand item</value>
   </data>
+  <data name="Prompt_Register_Algorithm" xml:space="preserve">
+    <value>Handtekeningalgoritme: {0}</value>
+  </data>
   <data name="Prompt_Register_AsUser" xml:space="preserve">
     <value>als {0}</value>
   </data>
@@ -1057,9 +1060,6 @@ Wil je het opnieuw proberen?</value>
   </data>
   <data name="Prompt_Register_Headline" xml:space="preserve">
     <value>{0} wil een wachtwoordsleutel maken</value>
-  </data>
-  <data name="Prompt_Register_NewEntryHint" xml:space="preserve">
-    <value>Een nieuw item wordt gemaakt voor deze website.</value>
   </data>
   <data name="Prompt_Register_NoMatches" xml:space="preserve">
     <value>Geen items die overeenkomen met de zoekopdracht.</value>

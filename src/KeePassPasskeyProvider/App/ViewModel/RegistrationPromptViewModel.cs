@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using KeePassPasskeyProvider.App.Utils;
 using KeePassPasskeyProvider.Authenticator.UserVerification;
 using KeePassPasskeyShared.Ipc;
+using KeePassPasskeyShared.Passkey;
 
 namespace KeePassPasskeyProvider.App.ViewModel;
 
@@ -43,6 +44,9 @@ public sealed partial class RegistrationPromptViewModel : PromptViewModelBase
 	public int CandidateCount => _allRows.Count;
 	public string AddToExistingAutomationName => $"{Strings.Prompt_Register_AddToExisting}, {CandidateCount}";
 	public bool ShowAttestationHint { get; }
+	public string AlgorithmName { get; }
+	public string AlgorithmDescription { get; }
+	public bool HasAlgorithm => AlgorithmName.Length > 0;
 	public bool ShowsReplaceWarning => IsAddToExisting && SelectedEntry?.HasPasskey == true;
 
 	public bool IsFiltered => Filter != PasskeyFilter.All;
@@ -69,6 +73,8 @@ public sealed partial class RegistrationPromptViewModel : PromptViewModelBase
 		WindowTitle = Strings.Prompt_Register_Title;
 		ConfirmText = Strings.Prompt_Register_ConfirmButton;
 		ShowAttestationHint = request.EnterpriseAttestationRequested;
+		AlgorithmName = request.Algorithm?.DisplayName() ?? "";
+		AlgorithmDescription = Localizer.Format(Strings.Prompt_Register_Algorithm, AlgorithmName);
 		SetSite(Localizer.Format(Strings.Prompt_Register_Headline, request.RpId),
 			request.UserName.Length > 0 ? Localizer.Format(Strings.Prompt_Register_AsUser, request.UserName) : "", request.RpId);
 
