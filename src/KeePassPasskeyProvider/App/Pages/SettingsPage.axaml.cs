@@ -68,7 +68,7 @@ public partial class SettingsPage : UserControl
 		StripSecondsSuffix(tb);
 
 		// Subscribe a one-shot LostFocus on the inner TextBox so it fires
-		// directly on the TextBox â€” BEFORE the bubbled event reaches NumberBox
+		// directly on the TextBox, BEFORE the bubbled event reaches NumberBox
 		// and triggers ValidateInput.
 		void OnLostFocus(object? s, RoutedEventArgs _)
 		{

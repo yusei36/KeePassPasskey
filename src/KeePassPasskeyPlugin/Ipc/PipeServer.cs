@@ -18,8 +18,8 @@ using Microsoft.Win32.SafeHandles;
 namespace KeePassPasskey.Ipc;
 
 /// <summary>
-/// Named pipe server that listens on \\.\pipe\ + <see cref="PipeConstants.LegacyPipeName"/>, or on
-/// <see cref="PipeConstants.PipeName"/> when another user's KeePass already holds the legacy name.
+/// Named pipe server that listens on \\.\pipe\ + <see cref="PipeConstants.PipeName"/>, and also on
+/// <see cref="PipeConstants.LegacyPipeName"/> when that name is free.
 /// Each connection is handled on a thread pool thread.
 /// Messages are length-prefixed: [4-byte LE uint32 length][UTF-8 JSON body].
 /// </summary>
