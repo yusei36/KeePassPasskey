@@ -27,9 +27,6 @@ internal static class AuthenticatorIdentity
 	/// <summary>The effective AAGUID as 16 bytes in RFC 4122 big-endian order.</summary>
 	public static byte[] EffectiveAaguidBytes => PluginConstants.AaguidToRfc4122Bytes(EffectiveAaguid);
 
-	/// <summary>True when a valid spoof AAGUID is stored, i.e. the effective value differs from the default.</summary>
-	public static bool IsAaguidSpoofed => EffectiveAaguid != DefaultAaguid;
-
 	/// <summary>
 	/// With spoofing turned off by configuration, puts the default back in Windows and drops the stored
 	/// override. Only acts once, since the store is empty afterwards.

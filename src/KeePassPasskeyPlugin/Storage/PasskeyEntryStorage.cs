@@ -335,11 +335,6 @@ internal sealed class PasskeyEntryStorage
 		return results;
 	}
 
-	internal PasskeyCredential FindByRpIdAndCredentialId(string rpId, string credentialId)
-	{
-		return FindByRpIdAndCredentialIds(rpId, new List<string> { credentialId }).FirstOrDefault();
-	}
-
 	internal List<PasskeyCredential> FindByRpIdAndCredentialIds(string rpId, List<string> credentialIds)
 	{
 		var results = new List<PasskeyCredential>();
@@ -486,25 +481,6 @@ internal sealed class PasskeyEntryStorage
 			Log.Warn($"Couldn't parse entry UUID {LogRedaction.Id(hex)}: {ex.Message}", nameof(ParseEntryUuid));
 			return null;
 		}
-	}
-
-	internal bool HasCredentialForRpId(string rpId, string credentialIdBase64Url)
-	{
-		foreach (var db in GetSearchDatabases())
-		{
-			foreach (var entry in db.RootGroup.GetEntries(true))
-			{
-				if (!IsSearchable(entry)) continue;
-				if (!entry.Strings.Exists(FieldCredentialId)) continue;
-				var entryCredId = entry.Strings.ReadSafe(FieldCredentialId);
-				if (!string.Equals(entryCredId, credentialIdBase64Url, StringComparison.Ordinal)) continue;
-				if (!entry.Strings.Exists(FieldRelyingParty)) continue;
-				var entryRpId = entry.Strings.ReadSafe(FieldRelyingParty);
-				if (string.Equals(entryRpId, rpId, StringComparison.OrdinalIgnoreCase))
-					return true;
-			}
-		}
-		return false;
 	}
 
 	internal List<PasskeyCredential> GetAllCredentials()

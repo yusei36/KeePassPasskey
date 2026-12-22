@@ -56,9 +56,6 @@ internal static class PluginConstants
 	/// <summary>Provider log file name</summary>
 	public const string ProviderLogFileName = "Provider.log";
 
-	/// <summary>AAGUID as 16 bytes in RFC 4122 big-endian order, for use in authenticatorData and CBOR.</summary>
-	public static readonly byte[] KeePassPasskeyProviderAaguidBytes = AaguidToRfc4122Bytes(KeePassPasskeyProviderAaguid);
-
 	/// <summary>Converts a GUID to 16 bytes in RFC 4122 big-endian order (authenticatorData / CBOR layout).</summary>
 	internal static byte[] AaguidToRfc4122Bytes(Guid guid)
 	{

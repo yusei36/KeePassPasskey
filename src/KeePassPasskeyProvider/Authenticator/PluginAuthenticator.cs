@@ -31,9 +31,6 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 
 	private readonly PipeClient _pipeClient = new PipeClient(msg => Log.Debug(msg, nameof(PipeClient)));
 
-	// null = unknown (first call), true = last ping succeeded, false = last ping failed
-	private static bool? _lastPingReady;
-
 	/// <summary>
 	/// IPluginAuthenticator.MakeCredential implementation.
 	/// Decodes the CBOR request, verifies the signature, forwards to KeePass plugin,
@@ -385,7 +382,6 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 			bool ready = response?.Status == PingStatus.Ready;
 			Log.Info($"pipeOk={response != null} status={response?.Status} ready={ready} clientVersion={PipeConstants.Version} serverVersion={response?.Version}");
 
-			_lastPingReady = ready;
 			*pLockStatus = ready ? PluginLockStatus.PluginUnlocked : PluginLockStatus.PluginLocked;
 			return HResults.S_OK;
 		}

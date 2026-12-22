@@ -69,14 +69,6 @@ internal static class ProviderPackageLocator
 #endif
 	};
 
-	internal static bool IsOfficialPackageFamilyName(string packageFamilyName)
-	{
-		foreach (var channel in KnownChannels)
-			if (string.Equals(channel.PackageFamilyName, packageFamilyName, StringComparison.OrdinalIgnoreCase))
-				return true;
-		return false;
-	}
-
 	internal static List<ProviderPackage> FindInstalledPackages(Action<string> onWarn = null)
 	{
 		var packages = new List<ProviderPackage>();
@@ -141,16 +133,6 @@ internal static class ProviderPackageLocator
 	// itself current while the GitHub package waits for the user to download the next one.
 	private static bool BeatsOnChannel(ProviderPackage candidate, ProviderPackage best) =>
 		candidate.SelfUpdating && !best.SelfUpdating;
-
-	internal static ProviderPackage FindByPackageFamilyName(string packageFamilyName, Action<string> onWarn = null)
-	{
-		if (!IsOfficialPackageFamilyName(packageFamilyName))
-			return null;
-		foreach (var package in FindInstalledPackages(onWarn))
-			if (string.Equals(package.PackageFamilyName, packageFamilyName, StringComparison.OrdinalIgnoreCase))
-				return package;
-		return null;
-	}
 
 	private static string[] FindPackageFullNames(string packageFamilyName, Action<string> onWarn)
 	{
