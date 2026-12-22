@@ -435,13 +435,23 @@
 								<ui:FASettingsExpanderItem IsEnabled="{Binding !SettingsEnforced}">
 										<ui:FASettingsExpanderItem.Content>
 												<StackPanel Spacing="8" Margin="0 4">
-														<StackPanel Spacing="2">
-																<TextBlock Text="{x:Static loc:Strings.App_Settings_Algorithms_Header}" />
-																<TextBlock Text="{x:Static loc:Strings.App_Settings_Algorithms_Description}"
-																					 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-																					 FontSize="12"
-																					 TextWrapping="Wrap" />
-														</StackPanel>
+														<Grid ColumnDefinitions="*,Auto">
+																<StackPanel Spacing="2">
+																		<TextBlock Text="{x:Static loc:Strings.App_Settings_Algorithms_Header}" />
+																		<TextBlock Text="{x:Static loc:Strings.App_Settings_Algorithms_Description}"
+																							 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+																							 FontSize="12"
+																							 TextWrapping="Wrap" />
+																</StackPanel>
+																<Button Grid.Column="1"
+																				Command="{Binding ResetAlgorithmsCommand}"
+																				IsEnabled="{Binding CanResetAlgorithms}"
+																				ToolTip.Tip="{x:Static loc:Strings.App_Settings_ResetToDefaultsTooltip}"
+																				VerticalAlignment="Top"
+																				Margin="16 0 0 0">
+																		<ui:FAFontIcon Glyph="&#xE75C;" FontSize="16" FontFamily="Segoe Fluent Icons" />
+																</Button>
+														</Grid>
 														<Grid ColumnDefinitions="*,Auto" MinHeight="32">
 																<TextBlock Text="{x:Static loc:Strings.App_Settings_Algorithms_OrderLabel}"
 																					 VerticalAlignment="Center" Margin="0 0 16 0" />

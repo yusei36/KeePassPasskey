@@ -105,6 +105,15 @@ public sealed partial class SettingsViewModel : ObservableObject
 		CheckForUnsavedChanges();
 	}
 
+	[RelayCommand]
+	private void ResetAlgorithms()
+	{
+		var defaults = new KeePassPasskeySettings();
+		AlgorithmSelectionMode = defaults.AlgorithmSelectionMode;
+		LoadAlgorithmPreferences(defaults.AlgorithmPreferences);
+		CheckForUnsavedChanges();
+	}
+
 	private void LoadAlgorithmPreferences(IEnumerable<AlgorithmPreference> stored)
 	{
 		foreach (var item in AlgorithmPreferences)
@@ -294,6 +303,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
 	[ObservableProperty] public partial bool HasNonDefaultSettings { get; set; }
 	[ObservableProperty] public partial bool CanResetToDefaults { get; set; }
+	[ObservableProperty] public partial bool CanResetAlgorithms { get; set; }
 	[ObservableProperty][NotifyPropertyChangedFor(nameof(CanSave))] public partial bool IsSaving { get; set; }
 	[ObservableProperty][NotifyPropertyChangedFor(nameof(CanSave))] public partial bool HasUnsavedChanges { get; set; }
 	public bool CanSave => HasUnsavedChanges && !IsSaving && !SettingsEnforced;
@@ -317,6 +327,9 @@ public sealed partial class SettingsViewModel : ObservableObject
 		HasUnsavedChanges = !current.Equals(KeePassPasskeySettings.Current);
 		HasNonDefaultSettings = !current.Equals(defaults);
 		CanResetToDefaults = HasNonDefaultSettings && !KeePassPasskeySettings.Current.Equals(defaults) && !SettingsEnforced;
+		CanResetAlgorithms = AlgorithmSelectionMode != defaults.AlgorithmSelectionMode
+			|| AlgorithmPreferences.Any(p => !p.Enabled)
+			|| !AlgorithmPreferences.Select(p => p.Algorithm).SequenceEqual(AlgorithmPreference.DefaultOrder);
 	}
 
 	// Settings without a control on this page pass through unchanged, so a save never resets them.
