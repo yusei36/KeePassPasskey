@@ -366,6 +366,18 @@ internal static unsafe class CredentialCache
 			if (string.IsNullOrEmpty(c.CredentialId) || string.IsNullOrEmpty(c.RpId))
 				continue;
 
+			byte[] credId, userId;
+			try
+			{
+				credId = Base64Url.Decode(c.CredentialId);
+				userId = string.IsNullOrEmpty(c.UserHandle) ? [] : Base64Url.Decode(c.UserHandle);
+			}
+			catch (FormatException)
+			{
+				Log.Warn($"Skipping credential for rpId={c.RpId}, its credential ID or user handle is not base64url");
+				continue;
+			}
+
 			// Windows keys the cache on the credential id, so one passkey held by several entries
 			// is still one row; offering it twice is rejected with NTE_EXISTS.
 			if (!seen.Add(c.CredentialId))
@@ -374,8 +386,6 @@ internal static unsafe class CredentialCache
 				continue;
 			}
 
-			byte[] credId = Base64Url.Decode(c.CredentialId);
-			byte[] userId = string.IsNullOrEmpty(c.UserHandle) ? [] : Base64Url.Decode(c.UserHandle);
 			string rpId = c.RpId;
 			string rpName = c.RpId; // use rpId as rpName
 			string userName = c.UserName ?? string.Empty;
