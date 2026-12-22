@@ -48,8 +48,7 @@ internal sealed class PasskeyEntryStorage
 
 		var entry = new PwEntry(true, true);
 		entry.IconId = PwIcon.MultiKeys;
-		entry.Strings.Set(PwDefs.UserNameField, new ProtectedString(false, credential.Username ?? ""));
-		entry.Strings.Set(PwDefs.UrlField, new ProtectedString(false, credential.Origin ?? ""));
+		FillLoginFields(entry, credential.Username, credential.Origin);
 		entry.Strings.Set(PwDefs.PasswordField, new ProtectedString(true, ""));
 
 		ApplyPasskeyFields(entry, credential);
@@ -114,11 +113,7 @@ internal sealed class PasskeyEntryStorage
 		if (settings.AddPasskeyTag)
 			entry.AddTag(PasskeyTagName);
 
-		// Only fill URL/UserName when empty so the user's existing login data is preserved.
-		if (string.IsNullOrEmpty(entry.Strings.ReadSafe(PwDefs.UrlField)) && !string.IsNullOrEmpty(credential.Origin))
-			entry.Strings.Set(PwDefs.UrlField, new ProtectedString(false, credential.Origin));
-		if (string.IsNullOrEmpty(entry.Strings.ReadSafe(PwDefs.UserNameField)) && !string.IsNullOrEmpty(credential.Username))
-			entry.Strings.Set(PwDefs.UserNameField, new ProtectedString(false, credential.Username));
+		FillLoginFields(entry, credential.Username, credential.Origin);
 
 		entry.Touch(true);
 
@@ -151,10 +146,7 @@ internal sealed class PasskeyEntryStorage
 		ApplyPasskeyFields(targetEntry, credential);
 		if (settings.AddPasskeyTag)
 			targetEntry.AddTag(PasskeyTagName);
-		if (string.IsNullOrEmpty(targetEntry.Strings.ReadSafe(PwDefs.UrlField)) && !string.IsNullOrEmpty(sourceUrl))
-			targetEntry.Strings.Set(PwDefs.UrlField, new ProtectedString(false, sourceUrl));
-		if (string.IsNullOrEmpty(targetEntry.Strings.ReadSafe(PwDefs.UserNameField)) && !string.IsNullOrEmpty(credential.Username))
-			targetEntry.Strings.Set(PwDefs.UserNameField, new ProtectedString(false, credential.Username));
+		FillLoginFields(targetEntry, credential.Username, sourceUrl);
 		targetEntry.Touch(true);
 
 		if (removeFromSource)
@@ -236,6 +228,14 @@ internal sealed class PasskeyEntryStorage
 			entry.Strings.Set(FieldPrf, credential.PrfSecret.WithProtection(true));
 		else
 			entry.Strings.Remove(FieldPrf);
+	}
+
+	internal static void FillLoginFields(PwEntry entry, string userName, string url)
+	{
+		if (string.IsNullOrEmpty(entry.Strings.ReadSafe(PwDefs.UserNameField)))
+			entry.Strings.Set(PwDefs.UserNameField, new ProtectedString(false, NeutralizePlaceholders(userName ?? "").Replace("%", "")));
+		if (string.IsNullOrEmpty(entry.Strings.ReadSafe(PwDefs.UrlField)))
+			entry.Strings.Set(PwDefs.UrlField, new ProtectedString(false, NeutralizePlaceholders(url ?? "")));
 	}
 
 	// Refreshes the UI and (when auto-save is on) saves each affected database.
