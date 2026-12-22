@@ -100,12 +100,16 @@ internal sealed class RequestHandler
 		if (!IsDatabaseOpen())
 			return new GetCredentialsResponse { ErrorCode = PipeErrorCode.DbLocked, ErrorMessage = "No database open" };
 
-		var all = _passkeyStorage.GetAllCredentials();
+		return BuildCredentialsResponse(req, _passkeyStorage.GetAllCredentials(), nameDatabases: OpenDatabaseCount() > 1);
+	}
+
+	internal static GetCredentialsResponse BuildCredentialsResponse(
+		GetCredentialsRequest req, List<PasskeyCredential> all, bool nameDatabases)
+	{
 		var infos = new List<CredentialInfo>(all.Count);
-		bool nameDatabases = OpenDatabaseCount() > 1;
 		foreach (var c in all)
 		{
-			if (!string.IsNullOrEmpty(req.RpId) && c.RelyingParty != req.RpId)
+			if (!string.IsNullOrEmpty(req.RpId) && !string.Equals(c.RelyingParty, req.RpId, StringComparison.OrdinalIgnoreCase))
 				continue;
 			if (req.AllowCredentials != null && req.AllowCredentials.Count > 0
 				&& !req.AllowCredentials.Contains(c.CredentialId))

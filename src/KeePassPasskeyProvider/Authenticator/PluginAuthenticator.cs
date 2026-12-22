@@ -250,15 +250,15 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 				if (hrReady < HResults.S_OK) return hrReady;
 
 				// 4. User verification
-				var entry = LookupCredential(rpIdUtf8, allowList);
-				string uvUsername = DisplayText.SingleLine(entry?.UserName ?? string.Empty);
-				Log.Info($"Credential lookup userName={LogRedaction.Text(uvUsername)} title={LogRedaction.Text(entry?.Title)}");
+				int hrLookup = LookupCredential(rpIdUtf8, allowList, out var entry);
+				if (entry == null) return hrLookup;
+				string uvUsername = DisplayText.SingleLine(entry.UserName ?? string.Empty);
+				Log.Info($"Credential lookup userName={LogRedaction.Text(uvUsername)} title={LogRedaction.Text(entry.Title)}");
 
 				using var pendingPrompt = new PendingPrompt();
 				int hrUv = UserVerifierDispatcher.VerifyForSignIn(
 					new SignInVerification((nint)pRequest, pRequest->transactionId, rpIdUtf8, uvUsername,
-						// Null only when there is no entry, so a titleless one stays tellable from none.
-						entry == null ? null : DisplayText.SingleLine(entry.Title ?? ""), entry?.DatabaseName, entry?.Icon),
+						DisplayText.SingleLine(entry.Title ?? ""), entry.DatabaseName, entry.Icon),
 					pendingPrompt, unlockedNow, cts.Token);
 				Log.Info($"UserVerification hr=0x{hrUv:X8}");
 				if (hrUv < 0) return hrUv;
@@ -268,7 +268,7 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 				{
 					RpId = rpIdUtf8,
 					ClientDataHash = clientDataHashB64,
-					AllowCredentials = allowList,
+					AllowCredentials = [entry.CredentialId],
 				};
 				PrfBridge.ApplyTo(request, prfEval);
 
@@ -504,15 +504,34 @@ public sealed class PluginAuthenticator : IPluginAuthenticator
 	/// The KeePass entry behind the credential, for the sign-in prompt's card. The Windows cache only
 	/// carries the user name, and it is a mirror that can lag behind a renamed entry.
 	/// </summary>
-	private CredentialInfo? LookupCredential(string rpId, List<string> allowList)
+	private int LookupCredential(string rpId, List<string> allowList, out CredentialInfo? entry)
 	{
+		entry = null;
 		var response = _pipeClient.GetCredentials(new GetCredentialsRequest { RpId = rpId, AllowCredentials = allowList });
-		var credentials = response?.Credentials;
-		if (credentials == null || credentials.Count == 0) return null;
+		if (response == null)
+		{
+			Log.Warn("Pipe request failed");
+			Notifier.ShowPipeError(Strings.Notify_Title_SignInFailed);
+			return HResults.E_FAIL;
+		}
+
+		if (response.ErrorCode != null)
+		{
+			Log.Warn($"KeePass error code={response.ErrorCode}, message={response.ErrorMessage}");
+			Notifier.ShowGetAssertionError(rpId, "", response.ErrorCode, response.ErrorMessage);
+			return MapErrorCode(response.ErrorCode);
+		}
 
 		// With no allow list the platform picked a credential it does not name, so there is nothing to
-		// match on and the first is as good a guess as any. The plugin picks the one it signs with.
-		return credentials[0];
+		// match on and the first is as good a guess as any.
+		entry = response.Credentials?.FirstOrDefault(c => !string.IsNullOrEmpty(c.CredentialId));
+		if (entry == null)
+		{
+			Log.Warn("No matching passkey in the open databases");
+			Notifier.ShowGetAssertionError(rpId, "", PipeErrorCode.NotFound);
+			return HResults.NTE_NOT_FOUND;
+		}
+		return HResults.S_OK;
 	}
 
 	internal static unsafe byte[] CopyBytes(uint cb, byte* pb)
