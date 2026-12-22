@@ -3,6 +3,7 @@
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Threading;
 
 namespace KeePassPasskeyShared;
 
@@ -19,6 +20,10 @@ public static class Log
 
 	private static readonly object _lock = new object();
 	private const long MaxLogBytes = 1 * 1024 * 1024; // 1 MB
+
+	// The app, the COM server and /synccredential write the same file.
+	private const int MaxAttempts = 10;
+	private const int SharingViolation = unchecked((int)0x80070020);
 
 	public static LogLevel MinLevel => _minLevel;
 	public static string LogFilePath => _logFilePath;
@@ -48,19 +53,28 @@ public static class Log
 		string line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [{label}] {member}: {message}";
 		lock (_lock)
 		{
-			try
+			for (int attempt = 1; attempt <= MaxAttempts; attempt++)
 			{
-				if (File.Exists(_logFilePath) && new FileInfo(_logFilePath).Length >= MaxLogBytes)
+				try
 				{
-					// File.Move overload with overwrite is not available in .NET Framework 4.8
-					if (File.Exists(_bakPath)) File.Delete(_bakPath);
-					File.Move(_logFilePath, _bakPath);
+					if (File.Exists(_logFilePath) && new FileInfo(_logFilePath).Length >= MaxLogBytes)
+					{
+						// File.Move overload with overwrite is not available in .NET Framework 4.8
+						if (File.Exists(_bakPath)) File.Delete(_bakPath);
+						File.Move(_logFilePath, _bakPath);
+					}
+					File.AppendAllText(_logFilePath, line + Environment.NewLine);
+					return;
 				}
-				File.AppendAllText(_logFilePath, line + Environment.NewLine);
-			}
-			catch
-			{
-				// Logging must never throw.
+				catch (IOException ex) when (ex.HResult == SharingViolation && attempt < MaxAttempts)
+				{
+					Thread.Sleep(1);
+				}
+				catch
+				{
+					// Logging must never throw.
+					return;
+				}
 			}
 		}
 	}
