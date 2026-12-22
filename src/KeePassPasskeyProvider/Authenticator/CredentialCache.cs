@@ -164,22 +164,11 @@ internal static unsafe class CredentialCache
 			? ParseKeePassCredentials(response?.Credentials)
 			: [];
 
-		uint cExisting = 0;
-		WebAuthnPluginCredentialDetails* pExisting = null;
-		int hrGet = WebAuthnPluginApi.WebAuthNPluginAuthenticatorGetAllCredentials(
-			pluginClsid, &cExisting, &pExisting);
+		int hrGet = ReadCache(pluginClsid, out var existingList);
 		if (hrGet < HResults.S_OK)
 		{
 			write($"GetAllCredentials failed hr=0x{hrGet:X8}");
 			return;
-		}
-
-		var existingList = new List<ManagedCredentialDetails>();
-		if (pExisting != null)
-		{
-			for (uint i = 0; i < cExisting; i++)
-				existingList.Add(ManagedCredentialDetails.FromNative(&pExisting[i]));
-			WebAuthnPluginApi.WebAuthNPluginAuthenticatorFreeCredentialDetailsArray(cExisting, pExisting);
 		}
 
 		write($"Windows cache ({existingList.Count}):");
@@ -214,19 +203,8 @@ internal static unsafe class CredentialCache
 		var kpCredentials = ParseKeePassCredentials(response.Credentials);
 
 		// 3. Get Windows cache
-		uint cExisting = 0;
-		WebAuthnPluginCredentialDetails* pExisting = null;
-		int hrGet = WebAuthnPluginApi.WebAuthNPluginAuthenticatorGetAllCredentials(
-			pluginClsid, &cExisting, &pExisting);
+		int hrGet = ReadCache(pluginClsid, out var existingList);
 		if (hrGet < HResults.S_OK) Log.Error($"GetAllCredentials hr=0x{hrGet:X8}");
-
-		// Collect existing entries as managed objects for comparison
-		var existingList = new List<ManagedCredentialDetails>();
-		if (hrGet >= HResults.S_OK && cExisting > 0 && pExisting != null)
-		{
-			for (uint i = 0; i < cExisting; i++)
-				existingList.Add(ManagedCredentialDetails.FromNative(&pExisting[i]));
-		}
 
 		// 4. Diff. Identity is credentialId + rpId (what Windows keys on), the display fields are
 		// payload. Each credential claims one row, so a leftover duplicate row ends up in toRemove.
@@ -261,19 +239,9 @@ internal static unsafe class CredentialCache
 
 		toRemove.AddRange(unclaimed);
 
-		// 5. Apply - remove first (pExisting pointers still valid), then free, then add
-		if (toRemove.Count > 0)
-		{
-			ApplyRemove(pluginClsid, toRemove);
-		}
-
-		if (pExisting != null)
-			WebAuthnPluginApi.WebAuthNPluginAuthenticatorFreeCredentialDetailsArray(cExisting, pExisting);
-
-		if (toAdd.Count > 0)
-		{
-			ApplyAdd(pluginClsid, toAdd);
-		}
+		// 5. Apply - remove first, since a changed credential is removed and added again
+		ApplyRemove(pluginClsid, toRemove);
+		ApplyAdd(pluginClsid, toAdd);
 
 		Log.Info($"Sync done: removed={toRemove.Count} added={toAdd.Count} unchanged={unchanged}");
 		return true;
