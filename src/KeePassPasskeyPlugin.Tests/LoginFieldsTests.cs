@@ -7,6 +7,7 @@ using KeePassLib.Security;
 using KeePassLib.Serialization;
 using KeePassPasskey.Passkey;
 using KeePassPasskey.Storage;
+using KeePassPasskeyShared.Settings;
 using Xunit;
 
 namespace KeePassPasskeyPlugin.Tests;
@@ -19,6 +20,9 @@ public class LoginFieldsTests
 	[InlineData("{{NOTES}}", "NOTES")]
 	[InlineData("alice %OS%", "alice OS")]
 	[InlineData("%{OS}%", "OS")]
+	[InlineData("%%OS%%", "OS")]
+	[InlineData("alice 100%", "alice 100%")]
+	[InlineData("alice\r\nnext\tlast\u0085", "alicenextlast")]
 	[InlineData(null, "")]
 	public void FillLoginFields_WritesTheUserNameWithoutPlaceholders(string? userName, string expected)
 	{
@@ -34,6 +38,7 @@ public class LoginFieldsTests
 	[InlineData("{REF:N@T:Other}")]
 	[InlineData("{{NOTES}}")]
 	[InlineData("%OS%")]
+	[InlineData("%%OS%%")]
 	public void FillLoginFields_LeavesNothingForKeePassToExpand(string userName)
 	{
 		var db = new PwDatabase();
@@ -58,6 +63,17 @@ public class LoginFieldsTests
 		var stored = entry.Strings.ReadSafe(PwDefs.UserNameField);
 		Assert.Equal(stored, SprEngine.Compile(stored, context));
 		Assert.Equal(stored, SprEngine.Compile("{USERNAME}", context));
+	}
+
+	[Theory]
+	[InlineData("Shop", "Shop (Passkey)")]
+	[InlineData("100% Shop", "100% Shop (Passkey)")]
+	[InlineData("Shop {NOTES} %OS%\n", "Shop NOTES OS (Passkey)")]
+	public void BuildTitle_WritesTheWebsiteNameAsPlainText(string rpName, string expected)
+	{
+		var credential = new PasskeyCredential { RpName = rpName, RelyingParty = "example.com" };
+
+		Assert.Equal(expected, PasskeyEntryStorage.BuildTitle(new KeePassPasskeySettings(), credential, new PwEntry(true, true), null!));
 	}
 
 	[Fact]

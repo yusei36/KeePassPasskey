@@ -233,7 +233,7 @@ internal sealed class PasskeyEntryStorage
 	internal static void FillLoginFields(PwEntry entry, string userName, string url)
 	{
 		if (string.IsNullOrEmpty(entry.Strings.ReadSafe(PwDefs.UserNameField)))
-			entry.Strings.Set(PwDefs.UserNameField, new ProtectedString(false, NeutralizePlaceholders(userName ?? "").Replace("%", "")));
+			entry.Strings.Set(PwDefs.UserNameField, new ProtectedString(false, ToPlainText(userName ?? "")));
 		if (string.IsNullOrEmpty(entry.Strings.ReadSafe(PwDefs.UrlField)))
 			entry.Strings.Set(PwDefs.UrlField, new ProtectedString(false, NeutralizePlaceholders(url ?? "")));
 	}
@@ -259,8 +259,8 @@ internal sealed class PasskeyEntryStorage
 	}
 
 	// Builds the title from the template. Placeholders are compiled first (when enabled), then the
-	// untrusted {RP_NAME} is spliced in last with its braces stripped so it can never act as one.
-	private static string BuildTitle(KeePassPasskeySettings settings, PasskeyCredential credential, PwEntry entry, PwDatabase db)
+	// untrusted {RP_NAME} is spliced in last as plain text so it can never act as one.
+	internal static string BuildTitle(KeePassPasskeySettings settings, PasskeyCredential credential, PwEntry entry, PwDatabase db)
 	{
 		var template = settings.EntryTitleTemplate;
 		if (string.IsNullOrEmpty(template))
@@ -270,7 +270,7 @@ internal sealed class PasskeyEntryStorage
 			template = CompileTitle(template, entry, db);
 
 		var rpName = !string.IsNullOrEmpty(credential.RpName) ? credential.RpName : credential.RelyingParty;
-		return ReplaceIgnoreCase(template, RpNameToken, NeutralizePlaceholders(rpName ?? ""));
+		return ReplaceIgnoreCase(template, RpNameToken, ToPlainText(rpName ?? ""));
 	}
 
 	// Compiles a title's placeholders against a sanitized clone, so field values resolve as inert
@@ -285,6 +285,13 @@ internal sealed class PasskeyEntryStorage
 	// Removes placeholder braces so the text cannot be parsed as a KeePass placeholder.
 	private static string NeutralizePlaceholders(string value) =>
 		value.Replace("{", "").Replace("}", "");
+
+	// A single % stays, KeePass doesn't expand it.
+	private static string ToPlainText(string value)
+	{
+		value = new string(NeutralizePlaceholders(value).Where(c => !char.IsControl(c)).ToArray());
+		return value.IndexOf('%') == value.LastIndexOf('%') ? value : value.Replace("%", "");
+	}
 
 	// Lightweight copy used only for title compilation: just the string fields SprEngine reads
 	// under Deref ({USERNAME}, {URL}, {S:...}; {REF:...} resolves via the database). Protected
