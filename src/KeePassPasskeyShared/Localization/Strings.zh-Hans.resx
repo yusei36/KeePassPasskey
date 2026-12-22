@@ -450,9 +450,6 @@
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>此翻译是自动生成的，尚未经过母语者审阅。</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0}（尚未审阅）</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>跟随Windows语言</value>
   </data>

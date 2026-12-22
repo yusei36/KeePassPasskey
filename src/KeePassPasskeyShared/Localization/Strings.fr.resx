@@ -450,9 +450,6 @@ Groupe sélectionné : le groupe sélectionné dans KeePass au moment de la cr�
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>Cette traduction a été générée automatiquement et n'a pas encore été relue par un locuteur natif.</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (traduction non relue)</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Utiliser la langue de Windows</value>
   </data>

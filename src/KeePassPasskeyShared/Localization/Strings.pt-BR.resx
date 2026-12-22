@@ -450,9 +450,6 @@ Grupo selecionado: o grupo selecionado no KeePass ao criar a chave de acesso.</v
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>Esta tradução foi criada automaticamente e ainda não foi revisada por um falante nativo.</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (ainda não revisado)</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Usar o idioma do Windows</value>
   </data>

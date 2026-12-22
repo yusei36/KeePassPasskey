@@ -450,9 +450,6 @@ Gruppo selezionato: il gruppo selezionato in KeePass al momento della creazione 
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>Questa traduzione è stata creata automaticamente e non è ancora stata rivista da un madrelingua.</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (da revisionare)</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Usa la lingua di Windows</value>
   </data>

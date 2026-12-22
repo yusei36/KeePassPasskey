@@ -450,9 +450,6 @@
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>この翻訳は自動的に作成されたもので、まだネイティブ スピーカーによるレビューを受けていません。</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (未レビュー)</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Windows の言語を使用</value>
   </data>

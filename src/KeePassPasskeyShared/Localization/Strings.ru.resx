@@ -450,9 +450,6 @@
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>Этот перевод создан автоматически и еще не проверен носителем языка.</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (перевод еще не проверен)</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Использовать язык Windows</value>
   </data>

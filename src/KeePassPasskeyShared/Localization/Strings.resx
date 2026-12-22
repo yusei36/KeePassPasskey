@@ -461,10 +461,6 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>This translation was created automatically and hasn't been reviewed by a native speaker yet.</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (not yet reviewed)</value>
-    <comment>{0} = name of a language in that language, e.g. Français</comment>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Use Windows language</value>
   </data>

@@ -450,9 +450,6 @@ Groep kiezen: selecteer de groep in KeePass bij het maken van de wachtwoordsleut
   <data name="App_Settings_Language_NotReviewed" xml:space="preserve">
     <value>Deze vertaling is automatisch gemaakt en is nog niet gecontroleerd door een moedertaalspreker.</value>
   </data>
-  <data name="App_Settings_Language_OptionNotReviewed" xml:space="preserve">
-    <value>{0} (nog niet gecontroleerd)</value>
-  </data>
   <data name="App_Settings_Language_OptionSystem" xml:space="preserve">
     <value>Windows-taal gebruiken</value>
   </data>
