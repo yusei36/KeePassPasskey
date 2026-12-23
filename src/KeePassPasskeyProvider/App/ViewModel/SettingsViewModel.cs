@@ -476,8 +476,10 @@ public sealed partial class SettingsViewModel : ObservableObject
 	// Background reload (cache file changed): never clobber unsaved edits.
 	internal void ReloadFromCurrent()
 	{
-		if (HasUnsavedChanges) return;
-		LoadFromCurrent();
+		if (HasUnsavedChanges)
+			CheckForUnsavedChanges();
+		else
+			LoadFromCurrent();
 	}
 
 	[ObservableProperty] public partial bool IsLoading { get; set; }

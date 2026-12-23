@@ -78,10 +78,10 @@ public sealed partial class MainWindowViewModel : ObservableObject
 		};
 		void ReloadSettings(object? _, FileSystemEventArgs __) => Dispatcher.UIThread.Post(() =>
 		{
-			// An unsaved log level is already in the file and must not become Current, or Reset can't undo it.
-			if (Settings.HasUnsavedChanges) return;
 			var updated = SettingsCache.TryLoad();
 			if (updated == null) return;
+			// An unsaved log level is already in the file and must not become Current, or Reset can't undo it.
+			if (Settings.HasUnsavedChanges) updated.LogLevel = KeePassPasskeySettings.Current.LogLevel;
 			KeePassPasskeySettings.Current = updated;
 			Settings.ReloadFromCurrent();
 		});
