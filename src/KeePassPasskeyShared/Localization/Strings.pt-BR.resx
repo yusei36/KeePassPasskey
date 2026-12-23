@@ -601,7 +601,7 @@ Grupo selecionado: o grupo selecionado no KeePass ao criar a chave de acesso.</v
     <value>Windows Hello (PIN, impressão digital ou rosto)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Compartilha com o Windows o site e o nome de usuário das suas chaves de acesso (nunca as chaves em si), para que o Windows possa oferecê-las quando você entrar. Se a opção estiver desativada, o Windows não conhece suas chaves de acesso e o login falha na maioria dos sites.</value>
+    <value>Compartilha com o Windows os metadados das suas chaves de acesso (nunca as chaves em si), para que o Windows possa oferecê-las quando você entrar. Se a opção estiver desativada, o Windows não conhece suas chaves de acesso e o login falha na maioria dos sites.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Cache de credenciais do Windows</value>

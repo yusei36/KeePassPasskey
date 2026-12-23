@@ -601,7 +601,7 @@
     <value>Windows Hello (PIN、指紋、顔)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>パスキーの Web サイトとユーザー名を Windows と共有します (鍵そのものは共有しません)。これにより、サインイン時に Windows がパスキーを候補として表示できます。オフの場合、Windows はパスキーを認識できず、ほとんどの Web サイトでサインインできません。</value>
+    <value>パスキーのメタデータを Windows と共有します (鍵そのものは共有しません)。これにより、サインイン時に Windows がパスキーを候補として表示できます。オフの場合、Windows はパスキーを認識できず、ほとんどの Web サイトでサインインできません。</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Windows の資格情報キャッシュ</value>

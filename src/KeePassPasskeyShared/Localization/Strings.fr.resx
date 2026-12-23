@@ -601,7 +601,7 @@ Groupe sélectionné : le groupe sélectionné dans KeePass au moment de la cr�
     <value>Windows Hello (code PIN, empreinte digitale ou visage)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Partager avec Windows le site web et le nom d'utilisateur de vos clés d'accès (jamais les clés elles-mêmes), afin que Windows puisse les proposer lorsque vous vous connectez. Si cette option est désactivée, Windows ne connaît pas vos clés d'accès et la connexion échoue sur la plupart des sites web.</value>
+    <value>Partager avec Windows les métadonnées de vos clés d'accès (jamais les clés elles-mêmes), afin que Windows puisse les proposer lorsque vous vous connectez. Si cette option est désactivée, Windows ne connaît pas vos clés d'accès et la connexion échoue sur la plupart des sites web.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Cache d'identifiants Windows</value>

@@ -601,7 +601,7 @@ Gruppo selezionato: il gruppo selezionato in KeePass al momento della creazione 
     <value>Windows Hello (PIN, impronta digitale o volto)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Condivide con Windows il sito web e il nome utente delle tue passkey (mai le chiavi stesse), in modo che Windows possa proporle quando accedi. Se l'opzione è disattivata, Windows non conosce le tue passkey e l'accesso non riesce sulla maggior parte dei siti web.</value>
+    <value>Condivide con Windows i metadati delle tue passkey (mai le chiavi stesse), in modo che Windows possa proporle quando accedi. Se l'opzione è disattivata, Windows non conosce le tue passkey e l'accesso non riesce sulla maggior parte dei siti web.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Cache delle credenziali di Windows</value>

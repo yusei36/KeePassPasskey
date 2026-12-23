@@ -247,7 +247,7 @@ Settings for unusual setups. Leave them at their defaults unless you need someth
 
 #### Windows credential cache
 
-On by default. Shares the website and user name of each passkey with Windows (never the key), so Windows can offer them in its sign-in prompt. Turning it off removes them from Windows right away, and sign-in then fails on most websites. Leave it on. It only exists for the rare case where KeePassPasskey should be installed but stay invisible to Windows.
+On by default. Shares the [metadata](troubleshooting-faq.md#how-is-the-private-key-protected) of your passkeys with Windows (never the keys themselves), so Windows can offer them in its sign-in prompt. Turning it off removes them from Windows right away, and sign-in then fails on most websites. Leave it on. It only exists for the rare case where KeePassPasskey should be installed but stay invisible to Windows.
 
 #### Backup flags
 

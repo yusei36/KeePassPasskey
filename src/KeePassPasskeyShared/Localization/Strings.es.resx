@@ -601,7 +601,7 @@ Grupo seleccionado: el grupo seleccionado en KeePass al crear la clave de paso.<
     <value>Windows Hello (PIN, huella digital o reconocimiento facial)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Compartir con Windows el sitio web y el nombre de usuario de tus claves de paso (nunca las claves en sí), para que Windows pueda ofrecerlas cuando inicies sesión. Si está desactivado, Windows no conoce tus claves de paso y el inicio de sesión falla en la mayoría de los sitios web.</value>
+    <value>Compartir con Windows los metadatos de tus claves de paso (nunca las claves en sí), para que Windows pueda ofrecerlas cuando inicies sesión. Si está desactivado, Windows no conoce tus claves de paso y el inicio de sesión falla en la mayoría de los sitios web.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Caché de credenciales de Windows</value>

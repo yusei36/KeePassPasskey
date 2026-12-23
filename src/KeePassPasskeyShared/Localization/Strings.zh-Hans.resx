@@ -601,7 +601,7 @@
     <value>Windows Hello（PIN、指纹或人脸）</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>与Windows共享现有通行密钥的网址和用户名（绝不会泄露密钥本身），以便在登入时提供相关的通行密钥。关闭后，Windows将无法得知通行密钥的具体情况，大多数网站的登入将会失败。</value>
+    <value>与Windows共享现有通行密钥的元数据（绝不会泄露密钥本身），以便在登入时提供相关的通行密钥。关闭后，Windows将无法得知通行密钥的具体情况，大多数网站的登入将会失败。</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Windows凭据缓存</value>

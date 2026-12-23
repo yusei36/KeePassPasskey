@@ -601,7 +601,7 @@
     <value>Windows Hello (ПИН-код, отпечаток пальца или лицо)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Передает в Windows сайт и имя пользователя для каждого вашего ключа доступа (сами ключи никогда не передаются), чтобы Windows могла предлагать их при входе. Если параметр отключен, Windows не знает о ваших ключах доступа и вход на большинстве сайтов не удается.</value>
+    <value>Передает в Windows метаданные ваших ключей доступа (сами ключи никогда не передаются), чтобы Windows могла предлагать их при входе. Если параметр отключен, Windows не знает о ваших ключах доступа и вход на большинстве сайтов не удается.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Кэш учетных данных Windows</value>

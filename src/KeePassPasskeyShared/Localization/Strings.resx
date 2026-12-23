@@ -612,7 +612,7 @@ Selected group: the group selected in KeePass when creating the passkey.</value>
     <value>Windows Hello (PIN, fingerprint, or face)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Share the website and user name of your passkeys with Windows (never the keys themselves), so Windows can offer them when you sign in. When off, Windows doesn't know about your passkeys and sign-in fails on most websites.</value>
+    <value>Share the metadata of your passkeys with Windows (never the keys themselves), so Windows can offer them when you sign in. When off, Windows doesn't know about your passkeys and sign-in fails on most websites.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Windows credential cache</value>

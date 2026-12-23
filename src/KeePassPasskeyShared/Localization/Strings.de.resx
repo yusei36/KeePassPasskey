@@ -598,7 +598,7 @@ Ausgewählte Gruppe: die beim Erstellen des Passkeys in KeePass ausgewählte Gru
     <value>Windows Hello (PIN, Fingerabdruck oder Gesicht)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Überträgt Website und Benutzername Ihrer Passkeys an Windows (nie die Schlüssel selbst), damit Windows sie bei der Anmeldung anbieten kann. Ausgeschaltet kennt Windows Ihre Passkeys nicht, und die Anmeldung schlägt auf den meisten Websites fehl.</value>
+    <value>Überträgt die Metadaten Ihrer Passkeys an Windows (nie die Schlüssel selbst), damit Windows sie bei der Anmeldung anbieten kann. Ausgeschaltet kennt Windows Ihre Passkeys nicht, und die Anmeldung schlägt auf den meisten Websites fehl.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Windows Cache</value>

@@ -13,7 +13,7 @@ KeePassPasskey consists of two parts, which are deployed separately:
 
 Both must be present, and both must be on compatible versions (see [Keeping the app and plugin versions matched](#keeping-the-app-and-plugin-versions-matched)).
 
-Passkeys are stored in the KeePass database (KDBX) as ordinary entries. Nothing is stored in the cloud, and neither part makes network connections of its own. The only data that leaves KeePass is passkey metadata (credential ID, website and user name, never the private key) written to the Windows credential cache so Windows can offer the passkeys in its sign-in dialogs.
+Passkeys are stored in the KeePass database (KDBX) as ordinary entries. Nothing is stored in the cloud, and neither part makes network connections of its own. The app writes only passkey metadata (credential ID, user handle, website, user name and entry title) to the Windows credential cache so Windows can offer the passkeys in its sign-in dialogs. The private key never leaves KeePass.
 
 ## Prerequisites
 

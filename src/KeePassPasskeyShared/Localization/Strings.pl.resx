@@ -601,7 +601,7 @@ Wybrana grupa: grupa wybrana w programie KeePass podczas tworzenia klucza dostę
     <value>Windows Hello (kod PIN, odcisk palca lub twarz)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Udostępnia systemowi Windows witryny i nazwy użytkowników powiązane z kluczami dostępu (nigdy samych kluczy), aby system Windows mógł proponować klucze dostępu podczas logowania. Gdy opcja jest wyłączona, system Windows nie wie o kluczach dostępu i logowanie do większości witryn kończy się niepowodzeniem.</value>
+    <value>Udostępnia systemowi Windows metadane kluczy dostępu (samych kluczy nigdy nie udostępnia), aby system Windows mógł proponować klucze dostępu podczas logowania. Gdy opcja jest wyłączona, system Windows nie wie o kluczach dostępu i logowanie do większości witryn kończy się niepowodzeniem.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Pamięć podręczna poświadczeń systemu Windows</value>

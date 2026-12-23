@@ -57,7 +57,7 @@ the passkey is a normal entry`")]
 
 The installed app shows the prompt you confirm during a request. Opened from the Start menu, it shows the status and settings and installs the plugin. It doesn't run permanently.
 
-Windows only offers passkeys it knows about. When you open or save a database, the website and user name of each passkey (never the key) go to the Windows credential cache.
+Windows only offers passkeys it knows about. When you open or save a database, the [metadata](docs/troubleshooting-faq.md#how-is-the-private-key-protected) of each passkey (never the key) goes to the Windows credential cache.
 
 The entries use KeePassXC's `KPEX_PASSKEY_*` fields, so KeePassXC can use them if it supports their [signing algorithm](docs/user-guide.md#signing-algorithms), and KeePassPasskey can use KeePassXC's passkeys.
 

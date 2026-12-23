@@ -601,7 +601,7 @@ Groep kiezen: selecteer de groep in KeePass bij het maken van de wachtwoordsleut
     <value>Windows Hello (pincode, vingerafdruk of gezicht)</value>
   </data>
   <data name="App_Settings_WindowsCache_Description" xml:space="preserve">
-    <value>Deel de website en gebruikersnaam van de wachtwoordsleutels met Windows (nooit de sleutels zelf), zodat Windows ze kan aanbieden wanneer je je aanmeldt. Als deze optie is uitgeschakeld, kent Windows de wachtwoordsleutels niet en mislukt het aanmelden bij de meeste websites.</value>
+    <value>Deel de metagegevens van de wachtwoordsleutels met Windows (nooit de sleutels zelf), zodat Windows ze kan aanbieden wanneer je je aanmeldt. Als deze optie is uitgeschakeld, kent Windows de wachtwoordsleutels niet en mislukt het aanmelden bij de meeste websites.</value>
   </data>
   <data name="App_Settings_WindowsCache_Header" xml:space="preserve">
     <value>Windows-referentiecache</value>
