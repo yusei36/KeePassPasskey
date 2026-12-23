@@ -89,7 +89,7 @@ public sealed class PipeClient
 				_logger?.Invoke($">> {LogRedaction.Json(requestJson)}");
 				WriteMessage(pipe, requestBytes);
 
-				byte[] responseBytes = ReadMessage(pipe);
+				byte[] responseBytes = ReadMessage(pipe, request.Type);
 				string responseJson = Encoding.UTF8.GetString(responseBytes);
 				_logger?.Invoke($"<< {LogRedaction.Json(responseJson)}");
 				return JsonConvert.DeserializeObject<TResponse>(responseJson);
@@ -145,14 +145,17 @@ public sealed class PipeClient
 		pipe.Flush();
 	}
 
-	private static byte[] ReadMessage(NamedPipeClientStream pipe)
+	private static byte[] ReadMessage(NamedPipeClientStream pipe, string requestType)
 	{
 		byte[] lenBuf = new byte[4];
 		ReadExact(pipe, lenBuf, 4);
 		uint length = (uint)(lenBuf[0] | (lenBuf[1] << 8) | (lenBuf[2] << 16) | (lenBuf[3] << 24));
 
 		if (length == 0 || length > MaxMessageBytes)
+		{
+			Log.Warn($"Invalid {requestType} response length: {length} bytes, the limit is {MaxMessageBytes}", nameof(PipeClient));
 			throw new IOException($"PipeClient: invalid message length {length}");
+		}
 
 		byte[] buf = new byte[length];
 		ReadExact(pipe, buf, (int)length);
