@@ -8,13 +8,22 @@
   "authenticatorVersion": 1,
   "protocolFamily": "fido2",
   "schema": 3,
-  "upv": [],
+  "upv": [
+    {
+      "major": 1,
+      "minor": 1
+    },
+    {
+      "major": 1,
+      "minor": 0
+    }
+  ],
   "authenticationAlgorithms": [
-    "ed25519_eddsa_sha512_raw",
     "secp256r1_ecdsa_sha256_raw",
-    "rsassa_pkcsv15_sha256_raw",
+    "secp521r1_ecdsa_sha512_raw",
     "secp384r1_ecdsa_sha384_raw",
-    "secp521r1_ecdsa_sha512_raw"
+    "rsassa_pkcsv15_sha256_raw",
+    "ed25519_eddsa_sha512_raw"
   ],
   "publicKeyAlgAndEncodings": [
     "cose"
@@ -57,18 +66,6 @@
       "internal"
     ],
     "algorithms": [
-      {
-        "type": "public-key",
-        "alg": -50
-      },
-      {
-        "type": "public-key",
-        "alg": -49
-      },
-      {
-        "type": "public-key",
-        "alg": -48
-      },
       {
         "type": "public-key",
         "alg": -36
